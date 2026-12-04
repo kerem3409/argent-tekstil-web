@@ -989,3 +989,12 @@ html.intro-active, body.intro-active { overflow: hidden; }
   .main-nav a { font-size: 15px; }
   .header-cta { padding-inline: 18px; font-size: 14px; }
 }
+
+/* Language switch */
+.main-nav .lang-switch { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.main-nav .lang-switch::after { display: none; }
+@media (max-width: 1024px) {
+  .main-nav .lang-switch { padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: clamp(1.1rem, 4vw, 1.5rem); }
+}
+.main-nav .lang-full { display: none; }
+@media (max-width: 1024px) { .main-nav .lang-full { display: inline; font-weight: 400; } }

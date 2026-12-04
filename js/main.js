@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const EN = document.documentElement.lang === 'en';
+  const t = (tr, en) => (EN ? en : tr);
   const body = document.body;
   const root = document.documentElement;
   const header = document.querySelector('.site-header');
@@ -38,8 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (nav && !nav.querySelector('.mobile-nav-cta')) {
     const mobileCta = document.createElement('a');
     mobileCta.className = 'mobile-nav-cta';
-    mobileCta.href = 'iletisim.html#teklif';
-    mobileCta.textContent = 'TEKLİF AL';
+    mobileCta.href = t('iletisim.html#teklif', 'contact.html#teklif');
+    mobileCta.textContent = t('TEKLİF AL', 'GET A QUOTE');
     nav.appendChild(mobileCta);
   }
 
@@ -47,14 +49,14 @@ document.addEventListener('DOMContentLoaded', () => {
     body.classList.remove('menu-open');
     root.classList.remove('menu-open');
     menuButton?.setAttribute('aria-expanded', 'false');
-    menuButton?.setAttribute('aria-label', 'Menüyü aç');
+    menuButton?.setAttribute('aria-label', t('Menüyü aç', 'Open menu'));
   };
 
   menuButton?.addEventListener('click', () => {
     const isOpen = body.classList.toggle('menu-open');
     root.classList.toggle('menu-open', isOpen);
     menuButton.setAttribute('aria-expanded', String(isOpen));
-    menuButton.setAttribute('aria-label', isOpen ? 'Menüyü kapat' : 'Menüyü aç');
+    menuButton.setAttribute('aria-label', isOpen ? t('Menüyü kapat', 'Close menu') : t('Menüyü aç', 'Open menu'));
   });
   nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
   document.addEventListener('keydown', event => {
@@ -109,20 +111,20 @@ document.addEventListener('DOMContentLoaded', () => {
       ? productSelect.selectedOptions[0]?.textContent?.trim()
       : value('product');
     const lines = [
-      '*ARGENT TEKSTİL - YENİ ÜRETİM TALEBİ*',
+      t('*ARGENT TEKSTİL - YENİ ÜRETİM TALEBİ*', '*ARGENT TEKSTIL - NEW PRODUCTION REQUEST*'),
       '',
-      `Ad Soyad: ${value('name')}`
+      `${t('Ad Soyad', 'Name')}: ${value('name')}`
     ];
 
-    if (value('company')) lines.push(`Firma / Marka: ${value('company')}`);
-    lines.push(`Telefon: ${value('phone')}`);
-    if (value('email')) lines.push(`E-posta: ${value('email')}`);
-    lines.push(`Ürün Grubu: ${productLabel}`);
+    if (value('company')) lines.push(`${t('Firma / Marka', 'Company / Brand')}: ${value('company')}`);
+    lines.push(`${t('Telefon', 'Phone')}: ${value('phone')}`);
+    if (value('email')) lines.push(`${t('E-posta', 'Email')}: ${value('email')}`);
+    lines.push(`${t('Ürün Grubu', 'Product Group')}: ${productLabel}`);
     if (requestedProduct === 'oversize' && value('product') === 'sifir-yaka') {
-      lines.push('Kalıp talebi: Oversize');
+      lines.push(t('Kalıp talebi: Oversize', 'Fit: Oversized'));
     }
-    if (value('quantity')) lines.push(`Tahmini Adet: ${value('quantity')}`);
-    lines.push('', 'Mesaj:', value('message'));
+    if (value('quantity')) lines.push(`${t('Tahmini Adet', 'Estimated Quantity')}: ${value('quantity')}`);
+    lines.push('', t('Mesaj:', 'Message:'), value('message'));
     return lines;
   };
 
@@ -136,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
   form?.querySelector('[data-send-email]')?.addEventListener('click', () => {
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const lines = buildMessage();
-    const subject = `Üretim Talebi - ${String(new FormData(form).get('name') || '').trim()}`;
+    const subject = `${t('Üretim Talebi', 'Production Request')} - ${String(new FormData(form).get('name') || '').trim()}`;
     const mailUrl = `mailto:argenttekstil@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.slice(2).join('\n'))}`;
     window.location.href = mailUrl;
   });
