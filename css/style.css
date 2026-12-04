@@ -1053,3 +1053,5 @@ html.intro-active, body.intro-active { overflow: hidden; }
 
 .footer-col .footer-title { margin: 0 0 20px; color: #85867f; font-family: "DM Sans", sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .1em; line-height: 1.4; text-transform: uppercase; }
 @media (max-width: 768px) { .footer-col .footer-title { margin-bottom: 14px; } }
+
+.service-group__note { max-width: 720px; margin: 10px 0 0; color: var(--muted); font-size: 1.02rem; }

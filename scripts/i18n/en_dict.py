@@ -1,4 +1,11 @@
 T = {
+'Evet. Komple üretimin yanında fason üretim de yapıyoruz. Kesim, dikim, nakış, baskı veya ütü-paketleme gibi üretim sürecinin hangi aşamasına ihtiyacınız varsa, yalnızca o aşama için de hizmet verebiliriz.': 'Yes. Alongside full production we also do contract (CMT) work. Whichever stage of production you need, such as cutting, sewing, embroidery, printing or pressing and packing, we can provide that stage on its own.',
+'Kalıp, kumaş ve aksesuar araştırmasından numune ve planlamaya; kesimden ütü-paketlemeye kadar tüm süreci tek ekiple yürütüyoruz. İsterseniz sadece ihtiyacınız olan aşama için fason hizmet de veriyoruz. Üretim Efeler / Aydın’daki kendi tesisimizde, aylık 15.000 adet kapasiteyle yapılır.': 'From pattern, fabric and trim research to sampling and planning, and from cutting to pressing and packing, one team runs the whole process. If you prefer, we also take on single stages as contract work. Production takes place at our own facility in Efeler, Aydın, with a capacity of 15,000 pieces a month.',
+'Bu hizmetleri komple üretimin parçası olarak verdiğimiz gibi, fason olarak tek tek de veriyoruz: sadece kesim, sadece dikim, sadece nakış ya da baskı.': 'We offer these services as part of full production and also individually as contract work: cutting only, sewing only, embroidery or printing only.',
+'Komple Üretimde': 'In Full Production',
+'Kumaştan pakete komple üretim siparişlerinde şu adımlar da sürecin içindedir:': 'Full production orders, from fabric to packaging, also include these steps:',
+'Argent Tekstil’in kendi tesisinde yaptığı hizmetler: kesim, dikim, nakış, baskı, ütü ve paketleme. Aydın Efeler’de komple veya fason tekstil üretimi.': 'In-house services at Argent Tekstil: cutting, sewing, embroidery, printing, pressing and packing. Full-package or contract apparel production in Aydın, Turkey.',
+'Fason Üretim (kesim, dikim, nakış, baskı)': 'Contract Work (cutting, sewing, embroidery, printing)',
 'Kendi Markanız İçin Teklif Alın': 'Get a Private Label Quote',
 'Kendi Markanız (Private Label)': 'Private Label (Your Own Brand)',
 'Kendi Markanız: Private Label Tekstil Üretimi | Argent Tekstil': 'Private Label Apparel Manufacturing | Argent Tekstil',
