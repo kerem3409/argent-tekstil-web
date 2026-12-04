@@ -259,7 +259,7 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 500; }
 .footer-col h3 { margin-bottom: 20px; color: #85867f; font-family: "DM Sans"; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
 .footer-col a, .footer-col span { display: block; margin: 10px 0; color: #d2d2cb; font-size: .9rem; }
 .footer-col a:hover { color: white; }
-.footer-bottom { display: flex; justify-content: space-between; padding-top: 22px; border-top: 1px solid #383934; color: #85867f; font-size: .78rem; }
+.footer-bottom { display: block; padding-top: 22px; border-top: 1px solid #383934; color: #85867f; font-size: .78rem; }
 
 /* Reveal */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .75s ease, transform .75s ease; }
@@ -374,7 +374,6 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 500; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 42px 30px; }
   .footer-brand { grid-column: 1 / -1; }
   .footer-bottom { display: block; }
-  .footer-bottom span { display: block; margin-top: 7px; }
   .products-gallery-intro { padding: 102px 0 36px; }
   .products-gallery-intro h1 { font-size: clamp(2.25rem, 8vw, 2.5rem); }
   .products-gallery-section { padding: 16px 0 70px; }
@@ -881,3 +880,7 @@ html.intro-active, body.intro-active { overflow: hidden; }
   .custom-cta h2 { font-size: clamp(1.85rem, 8vw, 2.3rem); }
   .custom-cta .btn { width: 100%; min-height: 52px; }
 }
+
+/* Google Maps embed on contact page */
+.contact-map { padding-top: 0; }
+.contact-map iframe { display: block; width: 100%; height: clamp(280px, 40vw, 440px); border: 0; border-radius: var(--radius); }
