@@ -29,9 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
         window.setTimeout(() => root.classList.remove('intro-pending'), reducedMotion ? 20 : 180);
       };
 
-      window.setTimeout(finishIntro, 3500);
+      window.setTimeout(finishIntro, 2000);
       try { sessionStorage.setItem('argentIntroShown', '1'); } catch (error) { /* Intro still closes safely. */ }
-      window.setTimeout(finishIntro, reducedMotion ? 180 : 3000);
+      window.setTimeout(finishIntro, reducedMotion ? 180 : 1600);
     }
   }
 
@@ -101,13 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (requestedOption) productSelect.value = requestedOption.value;
   }
 
-  form?.addEventListener('submit', event => {
-    event.preventDefault();
-
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
+  const buildMessage = () => {
 
     const formData = new FormData(form);
     const value = field => String(formData.get(field) || '').trim();
@@ -129,9 +123,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (value('quantity')) lines.push(`Tahmini Adet: ${value('quantity')}`);
     lines.push('', 'Mesaj:', value('message'));
+    return lines;
+  };
 
-    const whatsappUrl = `https://wa.me/905425135777?text=${encodeURIComponent(lines.join('\n'))}`;
+  form?.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const whatsappUrl = `https://wa.me/905425135777?text=${encodeURIComponent(buildMessage().join('\n'))}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  });
+
+  form?.querySelector('[data-send-email]')?.addEventListener('click', () => {
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const lines = buildMessage();
+    const subject = `Üretim Talebi - ${String(new FormData(form).get('name') || '').trim()}`;
+    const mailUrl = `mailto:argenttekstil@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.slice(2).join('\n'))}`;
+    window.location.href = mailUrl;
   });
 
   document.querySelectorAll('[data-product-gallery]').forEach(gallery => {
