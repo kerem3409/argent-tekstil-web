@@ -998,3 +998,9 @@ html.intro-active, body.intro-active { overflow: hidden; }
 }
 .main-nav .lang-full { display: none; }
 @media (max-width: 1024px) { .main-nav .lang-full { display: inline; font-weight: 400; } }
+/* Mobile menu polish */
+.main-nav .lang-full { margin-left: .3em; }
+@media (max-width: 1024px) {
+  .main-nav a.active { font-weight: 600; color: var(--ink); }
+  .main-nav a.active::before { content: ""; width: 6px; height: 6px; margin-right: 12px; border-radius: 50%; background: #977e4c; flex: 0 0 auto; }
+}
