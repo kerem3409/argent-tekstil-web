@@ -115,6 +115,8 @@ for tr_file, en_file in SLUG.items():
     # language switch back to TR
     s = re.sub(r'<a class="lang-switch"[^>]*>EN(<span class="lang-full">[^<]*</span>)?</a>',
                lang_link("../" + tr_file, "TR", "tr"), s)
+    s = re.sub(r'<div class="header-lang"[^>]*>.*?</div>',
+               f'<div class="header-lang" role="group" aria-label="Language"><a href="../{tr_file}" hreflang="tr" lang="tr">TR</a><span class="is-current" aria-current="true">EN</span></div>', s, count=1, flags=re.S)
     # numbers
     s = s.replace("<strong>15.000</strong>", "<strong>15,000</strong>")
     s = s.replace('<div class="stat"><strong>Efeler / Aydın, Türkiye</strong>', '<div class="stat"><strong>Aydın, Türkiye</strong>')

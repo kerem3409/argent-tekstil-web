@@ -1063,3 +1063,25 @@ html.intro-active, body.intro-active { overflow: hidden; }
 .map-consent__title { margin: 10px 0 18px; font-weight: 600; }
 .map-consent__note { margin: 14px 0 0; color: var(--muted); font-size: .82rem; }
 .map-consent__note a { text-decoration: underline; }
+
+/* Header: tight-cropped logo + visible language switch (TR | EN) */
+.header-brand, .header-brand img { max-height: none !important; }
+.header-brand { width: auto !important; max-width: none !important; overflow: visible; }
+.header-brand img { width: auto !important; height: 46px !important; }
+.header-lang { display: inline-flex; flex: 0 0 auto; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.55); }
+.header-lang a, .header-lang span { display: grid; min-width: 38px; height: 32px; place-items: center; padding: 0 8px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: #55564f; }
+.header-lang .is-current { background: var(--ink); color: var(--white); }
+.header-lang a:hover { color: var(--ink); background: rgba(23,24,21,.06); }
+.main-nav .lang-switch { display: none !important; }
+@media (min-width: 1025px) and (max-width: 1480px) { .header-brand img { height: 40px !important; } .main-nav { gap: 16px; } .main-nav a { font-size: 14.5px; } }
+@media (min-width: 1025px) and (max-width: 1240px) { .header-brand img { height: 34px !important; } .main-nav { gap: 11px; } .main-nav a { font-size: 13px; } .header-lang a, .header-lang span { min-width: 32px; height: 28px; font-size: 12px; } }
+@media (max-width: 1024px) {
+  .nav-wrap { gap: 12px; }
+  .header-lang { margin-left: auto; position: relative; z-index: 102; }
+  .header-brand img { height: 42px !important; }
+}
+@media (max-width: 420px) { .header-brand img { height: 36px !important; } .header-lang a, .header-lang span { min-width: 34px; height: 30px; padding: 0 6px; } }
+.product-category-nav { max-width: 100%; }
+@media (max-width: 1024px) { .header-brand img { height: 48px !important; } }
+@media (max-width: 420px) { .header-brand img { height: 44px !important; } }
+@media (max-width: 360px) { .header-brand img { height: 38px !important; } }
