@@ -98,7 +98,7 @@ os.makedirs(f"{ROOT}/en", exist_ok=True)
 for tr_file, en_file in SLUG.items():
     src = open(f"{ROOT}/{tr_file}", encoding="utf8").read()
     # ---- TR page: add hreflang + EN switch (idempotent)
-    if 'hreflang="en"' not in src:
+    if '<link rel="alternate" hreflang="en"' not in src:
         src = src.replace("</head>", hreflang(tr_file) + "</head>", 1)
     if 'class="lang-switch"' not in src:
         src = src.replace("</nav>", lang_link("en/" + en_file, "EN", "en") + "</nav>", 1)

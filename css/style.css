@@ -1050,3 +1050,6 @@ html.intro-active, body.intro-active { overflow: hidden; }
 .path-card__text span { display: block; margin-top: 3px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
 .path-card__go { color: #977e4c; font-size: 1.2rem; }
 @media (max-width: 900px) { .home-paths__grid { grid-template-columns: 1fr; } .path-card { min-height: 0; padding: 16px 18px; } }
+
+.footer-col .footer-title { margin: 0 0 20px; color: #85867f; font-family: "DM Sans", sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .1em; line-height: 1.4; text-transform: uppercase; }
+@media (max-width: 768px) { .footer-col .footer-title { margin-bottom: 14px; } }
