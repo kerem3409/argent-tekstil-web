@@ -1004,3 +1004,20 @@ html.intro-active, body.intro-active { overflow: hidden; }
   .main-nav a.active { font-weight: 600; color: var(--ink); }
   .main-nav a.active::before { content: ""; width: 6px; height: 6px; margin-right: 12px; border-radius: 50%; background: #977e4c; flex: 0 0 auto; }
 }
+
+/* Services page */
+.service-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.service-chips a { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .88rem; font-weight: 600; background: rgba(255,255,255,.5); }
+.service-chips a:hover { border-color: var(--ink); }
+.service-tag { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: #efe7d6; color: #6f5a2e; font-size: .74rem; font-weight: 600; letter-spacing: .02em; }
+.service-points { margin: 16px 0 0; padding: 0; list-style: none; }
+.service-points li { position: relative; padding: 6px 0 6px 22px; color: var(--muted); font-size: .95rem; border-top: 1px solid var(--line); }
+.service-points li::before { position: absolute; left: 2px; top: 7px; content: "✓"; color: #977e4c; font-weight: 700; }
+.process-row { scroll-margin-top: 110px; }
+.service-support__grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.service-support__grid > div { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); }
+.service-support__grid h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.service-support__grid p { margin: 0; color: var(--muted); font-size: .95rem; }
+@media (max-width: 768px) { .service-support__grid { grid-template-columns: 1fr; } }
+.process-row .media-placeholder { align-self: start; min-height: 0; aspect-ratio: 4 / 3; }
+.process-row .media-placeholder img { height: 100%; }

@@ -9,7 +9,7 @@ SLUG = {
     "hakkimizda.html": "about.html",
     "urunler.html": "products.html",
     "stoklu-urunler.html": "stock-products.html",
-    "uretim.html": "production.html",
+    "hizmetler.html": "services.html",
     "ozel-uretim.html": "private-label.html",
     "is-elbiseleri.html": "workwear.html",
     "iletisim.html": "contact.html",
