@@ -143,6 +143,19 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.href = mailUrl;
   });
 
+  document.querySelectorAll('[data-map-load]').forEach(button => {
+    button.addEventListener('click', () => {
+      const box = button.closest('.map-consent');
+      if (!box) return;
+      const frame = document.createElement('iframe');
+      frame.src = box.dataset.mapSrc;
+      frame.title = box.dataset.mapTitle || 'Google Maps';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      frame.allowFullscreen = true;
+      box.replaceWith(frame);
+    });
+  });
+
   document.querySelectorAll('[data-product-gallery]').forEach(gallery => {
     const mainImage = gallery.querySelector('[data-main-image]');
     const thumbnails = gallery.querySelectorAll('[data-thumbnail]');

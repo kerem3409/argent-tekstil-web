@@ -1055,3 +1055,11 @@ html.intro-active, body.intro-active { overflow: hidden; }
 @media (max-width: 768px) { .footer-col .footer-title { margin-bottom: 14px; } }
 
 .service-group__note { max-width: 720px; margin: 10px 0 0; color: var(--muted); font-size: 1.02rem; }
+
+/* Click-to-load map (no Google cookies before consent) */
+.map-consent { display: grid; place-items: center; height: clamp(280px, 40vw, 440px); border-radius: var(--radius); background: #ebe6da; text-align: center; padding: 24px; }
+.map-consent__inner { max-width: 460px; }
+.map-consent svg { width: 34px; height: 34px; fill: none; stroke: #977e4c; stroke-width: 1.6; }
+.map-consent__title { margin: 10px 0 18px; font-weight: 600; }
+.map-consent__note { margin: 14px 0 0; color: var(--muted); font-size: .82rem; }
+.map-consent__note a { text-decoration: underline; }
