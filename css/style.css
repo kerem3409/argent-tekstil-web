@@ -1031,3 +1031,9 @@ html.intro-active, body.intro-active { overflow: hidden; }
 .service-intro { padding-bottom: 0; }
 .service-intro + .section--tight { padding-top: 0; }
 .service-intro ~ .section--tight .process-row h2 { font-size: clamp(2rem, 3vw, 2.8rem); }
+@media (min-width: 1481px) {
+  .header-brand { width: 240px; max-width: 240px; max-height: 56px; }
+  .main-nav { gap: 22px; }
+  .main-nav a { font-size: 15px; }
+  .header-cta { padding-inline: 18px; font-size: 14px; }
+}
