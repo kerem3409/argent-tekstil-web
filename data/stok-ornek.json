@@ -1,0 +1,49 @@
+{
+  "_aciklama": "ÖRNEK VERİ - sadece taslak önizleme için. Gerçek ürünler data/stok.json dosyasına girilir.",
+  "currency": "TRY",
+  "price_note": "KDV hariç",
+  "price_note_en": "excl. VAT",
+  "products": [
+    {
+      "id": "polo-yaka-tisort",
+      "name": "Polo Yaka Tişört",
+      "name_en": "Polo Shirt",
+      "category": "Tişört",
+      "category_en": "T-Shirts",
+      "price": 185,
+      "description": "Pike kumaş, düğmeli pat, yırtmaçlı etek. Personel ve mağaza kullanımına uygun.",
+      "description_en": "Piqué fabric, buttoned placket, side vents. Suitable for staff and retail use.",
+      "fabric": "%100 pamuk pike",
+      "fabric_en": "100% cotton piqué",
+      "gsm": "220 gr/m²",
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "series": {"S": 1, "M": 2, "L": 2, "XL": 1, "XXL": 1},
+      "min_series": 1,
+      "colors": [
+        {"name": "Lacivert", "name_en": "Navy", "hex": "#1f2a44", "status": "stokta", "image": "assets/images/products/polo-yaka/polo-front.webp"},
+        {"name": "Beyaz", "name_en": "White", "hex": "#f4f2ec", "status": "az", "image": "assets/images/products/polo-yaka/polo-detail-1.webp"},
+        {"name": "Siyah", "name_en": "Black", "hex": "#151515", "status": "tukendi", "image": "assets/images/products/polo-yaka/polo-back.webp"}
+      ]
+    },
+    {
+      "id": "sifir-yaka-tisort",
+      "name": "Sıfır Yaka Tişört",
+      "name_en": "Crew Neck T-Shirt",
+      "category": "Tişört",
+      "category_en": "T-Shirts",
+      "price": 120,
+      "description": "Penye kumaş, ribanalı yaka. Baskı ve nakış için uygun.",
+      "description_en": "Single jersey, ribbed collar. Suitable for printing and embroidery.",
+      "fabric": "%100 pamuk penye",
+      "fabric_en": "100% cotton single jersey",
+      "gsm": "160 gr/m²",
+      "sizes": ["S", "M", "L", "XL"],
+      "series": {"S": 1, "M": 2, "L": 2, "XL": 1},
+      "min_series": 2,
+      "colors": [
+        {"name": "Ekru", "name_en": "Ecru", "hex": "#e9e1cf", "status": "stokta", "image": "assets/images/products/sifir-yaka/sifir-yaka-front.webp"},
+        {"name": "Antrasit", "name_en": "Anthracite", "hex": "#3a3b3d", "status": "stokta", "image": "assets/images/products/sifir-yaka/sifir-yaka-back.webp"}
+      ]
+    }
+  ]
+}
