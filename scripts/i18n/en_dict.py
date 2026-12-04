@@ -1,4 +1,6 @@
 T = {
+'17 YILLIK TEKSTİL ÜRETİCİSİ': '17 YEARS OF APPAREL MANUFACTURING',
+'Kendi üretim tesisimizde tişört, sweatshirt, alt giyim ve personel kıyafetleri üretiyoruz. Kendi markanız için yeni bir koleksiyon, ekibiniz için iş kıyafeti ya da hazır stoktan hızlı alım; ihtiyacınıza göre çalışıyoruz.': 'At our own production facility we make t-shirts, sweatshirts, bottoms and workwear. Whether it’s a new collection for your brand, workwear for your team or a quick order from ready stock, we work to your needs.',
 '17 YILLIK TEKSTİL ÜRETİCİSİ · AYDIN': '17 YEARS OF APPAREL MANUFACTURING · AYDIN, TURKEY',
 'Kumaştan Pakete Tekstil Üretimi': 'From Fabric to Finished Garment',
 'Efeler / Aydın’daki kendi tesisimizde tişört, sweatshirt, alt giyim ve personel kıyafetleri üretiyoruz. Kendi markanız için yeni bir koleksiyon, ekibiniz için iş kıyafeti ya da hazır stoktan hızlı alım; ihtiyacınıza göre çalışıyoruz.': 'At our own facility in Efeler, Aydın we produce t-shirts, sweatshirts, bottoms and workwear. Whether it’s a new collection for your brand, workwear for your team or a quick order from ready stock, we work to your needs.',
