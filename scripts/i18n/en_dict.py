@@ -1,4 +1,6 @@
 T = {
+'Argent Tekstil | Aydın’da Private Label ve Tekstil Üretimi': "Argent Tekstil | Private Label Apparel Manufacturer in Turkey",
+'Aydın Efeler’de 17 yıllık tecrübe ve aylık 15.000 adet kapasiteyle tişört, sweatshirt, private label ve personel kıyafeti üretimi. Hemen teklif alın.': "Apparel manufacturer in Aydın, Turkey with 17 years of experience and 15,000 pieces/month capacity: t-shirts, sweatshirts, private label and workwear. Get a quote.",
 "Argent Tekstil | Markalara Özel Tekstil Üretimi": "Argent Tekstil | Private Label & Custom Apparel Manufacturer in Turkey",
 "Argent Tekstil; markalar, mağazalar ve kurumsal ekipler için ürün geliştirme, private label ve seri tekstil üretimi hizmetleri sunar.": "Argent Tekstil offers product development, private label and bulk apparel manufacturing for brands, retailers and corporate teams.",
 "Markalar, mağazalar ve kurumsal ekipler için ürün geliştirme, private label ve tekstil üretimi.": "Product development, private label and apparel manufacturing for brands, retailers and corporate teams.",
