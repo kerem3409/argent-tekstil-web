@@ -667,4 +667,8 @@ T = {
 "Kalite kontrol": "Quality control",
 "Polo yaka numune kontrolü": "Polo shirt sample check",
 "Kumaştan pakete üretim süreci: kumaş, kalıp, dikim, ürün ve kargo kutusu": "From fabric to shipment: fabric, pattern, sewing, finished product and shipping box",
+"ÜRETİMDEN SEVKİYATA": "FROM PRODUCTION TO SHIPMENT",
+"Türkiye’nin Her Yerine": "All Over Türkiye",
+"Kesimden paketlemeye tesisimizde ürettiğimiz ürünleri Türkiye’nin her yerine ulaştırıyoruz.": "From cutting to packaging, we deliver the products made in our facility all over Türkiye.",
+"Aydın'daki tesisten çıkan sevkiyat rotaları": "Shipping routes from our facility in Aydın",
 }
