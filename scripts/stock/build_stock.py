@@ -70,6 +70,7 @@ EXTRA_COLORS = {  # serbest yazılan renk adları için (anahtar: Türkçe karak
     "murdum": ("Mürdüm", "Plum", "#5a2a4a"), "erguvan": ("Erguvan", "Magenta", "#9b2f6b"), "lacivertmelanj": ("Lacivert Melanj", "Navy Melange", "#3a4560"),
     "antrasitmelanj": ("Antrasit Melanj", "Anthracite Melange", "#4a4b4e"), "kirikbeyaz": ("Kırık Beyaz", "Off White", "#f1eee6"),
     "saks": ("Saks", "Royal Blue", "#2a5fb0"), "saksmavi": ("Saks Mavi", "Royal Blue", "#2a5fb0"), "bebekmavi": ("Bebek Mavi", "Baby Blue", "#a9c9e8"),
+    "bebemavisi": ("Bebe Mavisi", "Baby Blue", "#a9c9e8"), "bebemavi": ("Bebe Mavi", "Baby Blue", "#a9c9e8"),
 }
 
 def color_info(name):
