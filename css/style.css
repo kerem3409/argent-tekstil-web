@@ -1346,3 +1346,36 @@ body.dialog-open { overflow: hidden; }
   .rt-label--minor { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .rt-glow { display: none; } .rt-city, .rt-origin-ring { animation: none; } }
+
+/* İletişim sayfası: hızlı düğmeler + kısa bilgi kartı + sıkı form */
+.contact-grid { align-items: start; }
+.contact-side { display: grid; gap: 22px; align-content: start; }
+.contact-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.contact-actions a { display: grid; justify-items: center; gap: 8px; padding: 16px 6px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfaf6; color: var(--ink); font-size: .8rem; font-weight: 600; text-decoration: none; transition: border-color .2s; }
+.contact-actions a:hover { border-color: #977e4c; }
+.contact-actions svg { width: 22px; height: 22px; color: #977e4c; }
+.contact-card { display: grid; gap: 2px; padding: 8px 20px; border: 1px solid var(--line); border-radius: 12px; background: #fbfaf6; }
+.contact-card__row, .contact-card__social a { display: flex; align-items: center; gap: 12px; padding: 12px 0; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.contact-card__row + .contact-card__row, .contact-card__social { border-top: 1px solid var(--line); }
+.contact-card svg { flex: none; width: 18px; height: 18px; color: #977e4c; }
+.contact-card__social { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.contact-card__social a { font-size: .88rem; color: var(--muted); }
+.contact-form-wrap .contact-title { margin-bottom: 10px; }
+#contact-form.form-grid { gap: 14px 22px; margin-top: 22px; }
+#contact-form .form-field { gap: 4px; }
+#contact-form .form-field input, #contact-form .form-field select, #contact-form .form-field textarea { padding: 9px 0; min-height: 0; }
+#contact-form .form-field textarea { min-height: 72px; resize: none; overflow: hidden; }
+@media (max-width: 900px) {
+  .contact-grid { display: flex; flex-direction: column; gap: 22px; }
+  .contact-side { display: contents; }
+  .contact-form-wrap { order: 2; }
+  .contact-actions { order: 1; }
+  .contact-card { order: 3; }
+}
+@media (max-width: 768px) {
+  body:not(:has(.quick-contact)) { padding-bottom: 0; }
+  #contact-form.form-grid { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  #contact-form .form-field:nth-child(1), #contact-form .form-field:nth-child(2), #contact-form .form-field--full { grid-column: 1 / -1; }
+  #contact-form .form-field input, #contact-form .form-field select, #contact-form .form-field textarea { min-height: 44px; }
+  #contact-form .form-field textarea { min-height: 72px; }
+}

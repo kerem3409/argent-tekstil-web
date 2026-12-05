@@ -87,43 +87,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const form = document.querySelector('#contact-form');
   const requestedProduct = new URLSearchParams(window.location.search).get('urun');
-  const productAliases = {
-    oversize: 'sifir-yaka',
-    esofman: 'esofman-alti',
-    'fermuarli-sweat': 'fermuarli-sweatshirt',
-    'is-elbiseleri': 'personel-kiyafetleri'
+  const productNames = {
+    'polo-yaka': ['Polo Yaka Tişört', 'Polo Shirt'], 'sifir-yaka': ['Sıfır Yaka Tişört', 'Crew Neck T-Shirt'], oversize: ['Oversize Tişört', 'Oversized T-Shirt'],
+    hoodie: ['Hoodie', 'Hoodie'], 'sifir-yaka-sweatshirt': ['Sıfır Yaka Sweatshirt', 'Crew Neck Sweatshirt'], 'fermuarli-sweatshirt': ['Fermuarlı Sweatshirt', 'Zip Sweatshirt'],
+    'fermuarli-sweat': ['Fermuarlı Sweatshirt', 'Zip Sweatshirt'], 'esofman-alti': ['Eşofman Altı', 'Sweatpants'], esofman: ['Eşofman Altı', 'Sweatpants'],
+    jogger: ['Jogger', 'Jogger'], sort: ['Şort', 'Shorts'], 'sortlu-takim': ['Şortlu Takım', 'Shorts Set'], 'sweatshirt-takim': ['Sweatshirt Takım', 'Sweatshirt Set'],
+    'ust-alt-takim': ['Üst + Alt Takım', 'Top + Bottom Set']
   };
-  const resolvedProduct = Object.hasOwn(productAliases, requestedProduct)
-    ? productAliases[requestedProduct]
-    : requestedProduct;
-  const productSelect = form?.elements.namedItem('product');
-
-  if (requestedProduct && productSelect instanceof HTMLSelectElement) {
-    const requestedOption = Array.from(productSelect.options).find(option => option.value === resolvedProduct);
-    if (requestedOption) productSelect.value = requestedOption.value;
+  const topicSelect = form?.elements.namedItem('topic');
+  const messageBox = form?.elements.namedItem('message');
+  if (requestedProduct && topicSelect instanceof HTMLSelectElement) {
+    const personnel = ['personel-kiyafetleri', 'is-elbiseleri'].includes(requestedProduct);
+    topicSelect.value = personnel ? 'personel' : (requestedProduct === 'fason' ? 'fason' : 'uretim');
+    const name = productNames[requestedProduct];
+    if (name && messageBox instanceof HTMLTextAreaElement && !messageBox.value) {
+      messageBox.value = `${t('Ürün', 'Product')}: ${t(name[0], name[1])}\n`;
+    }
   }
 
   const buildMessage = () => {
-
     const formData = new FormData(form);
     const value = field => String(formData.get(field) || '').trim();
-    const productLabel = productSelect instanceof HTMLSelectElement
-      ? productSelect.selectedOptions[0]?.textContent?.trim()
-      : value('product');
+    const topicLabel = topicSelect instanceof HTMLSelectElement && topicSelect.value
+      ? topicSelect.selectedOptions[0]?.textContent?.trim() : '';
     const lines = [
-      t('*ARGENT TEKSTİL - YENİ ÜRETİM TALEBİ*', '*ARGENT TEKSTIL - NEW PRODUCTION REQUEST*'),
+      t('*ARGENT TEKSTİL - YENİ TALEP*', '*ARGENT TEKSTIL - NEW REQUEST*'),
       '',
-      `${t('Ad Soyad', 'Name')}: ${value('name')}`
+      `${t('Ad Soyad', 'Name')}: ${value('name')}`,
+      `${t('Telefon', 'Phone')}: ${value('phone')}`
     ];
-
     if (value('company')) lines.push(`${t('Firma / Marka', 'Company / Brand')}: ${value('company')}`);
-    lines.push(`${t('Telefon', 'Phone')}: ${value('phone')}`);
-    if (value('email')) lines.push(`${t('E-posta', 'Email')}: ${value('email')}`);
-    lines.push(`${t('Ürün Grubu', 'Product Group')}: ${productLabel}`);
-    if (requestedProduct === 'oversize' && value('product') === 'sifir-yaka') {
-      lines.push(t('Kalıp talebi: Oversize', 'Fit: Oversized'));
-    }
-    if (value('quantity')) lines.push(`${t('Tahmini Adet', 'Estimated Quantity')}: ${value('quantity')}`);
+    if (topicLabel) lines.push(`${t('Konu', 'Subject')}: ${topicLabel}`);
     lines.push('', t('Mesaj:', 'Message:'), value('message'));
     return lines;
   };
@@ -135,13 +129,10 @@ document.addEventListener('DOMContentLoaded', () => {
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   });
 
-  form?.querySelector('[data-send-email]')?.addEventListener('click', () => {
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    const lines = buildMessage();
-    const subject = `${t('Üretim Talebi', 'Production Request')} - ${String(new FormData(form).get('name') || '').trim()}`;
-    const mailUrl = `mailto:argenttekstil@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.slice(2).join('\n'))}`;
-    window.location.href = mailUrl;
-  });
+  if (messageBox instanceof HTMLTextAreaElement) {
+    const grow = () => { messageBox.style.height = 'auto'; messageBox.style.height = `${messageBox.scrollHeight + 2}px`; };
+    messageBox.addEventListener('input', grow); if (messageBox.value) grow();
+  }
 
   document.querySelectorAll('[data-map-load]').forEach(button => {
     button.addEventListener('click', () => {
