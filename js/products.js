@@ -6,6 +6,9 @@
   const t = en
     ? { all: 'All', view: 'View details', close: 'Close', gallery: 'Product photos' }
     : { all: 'Tümü', view: 'İncele', close: 'Kapat', gallery: 'Ürün görselleri' };
+  const tc = en
+    ? { quote: 'Get a Quote', wa: 'Ask on WhatsApp', prev: 'Previous product', next: 'Next product', msg: n => `Hello, I would like information about manufacturing ${n}.` }
+    : { quote: 'Teklif Al', wa: 'WhatsApp’tan Sor', prev: 'Önceki ürün', next: 'Sonraki ürün', msg: n => `Merhaba, ${n} üretimi hakkında bilgi almak istiyorum.` };
   const stockLabel = en ? 'In stock' : 'Stokta';
   const ts = en
     ? { box: 'Available from ready stock', color: 'Colour', series: '1 pack', sale: 'Sold', bySeries: n => `by pack (min. ${n})`, byPieces: n => `by size (min. ${n} pcs)`, pcs: 'pcs', price: p => `TRY ${p} / piece + VAT`, ask: 'Ask on WhatsApp', low: 'low stock',
@@ -62,7 +65,7 @@
   const dlg = document.createElement('dialog');
   dlg.className = 'product-dialog';
   dlg.setAttribute('aria-label', t.gallery);
-  dlg.innerHTML = `<button class="product-dialog__close" type="button" aria-label="${t.close}">×</button><div class="product-dialog__body"></div>`;
+  dlg.innerHTML = `<button class="product-dialog__close" type="button" aria-label="${t.close}">×</button><div class="product-dialog__body"></div><div class="product-dialog__nav"><button type="button" data-step="-1" aria-label="${tc.prev}">‹</button><button type="button" data-step="1" aria-label="${tc.next}">›</button></div>`;
   document.body.appendChild(dlg);
   const dbody = dlg.querySelector('.product-dialog__body');
   dlg.querySelector('.product-dialog__close').addEventListener('click', () => dlg.close());
@@ -72,12 +75,27 @@
     if (location.hash && cards.some(c => '#' + c.id === location.hash)) history.replaceState(null, '', location.pathname + location.search);
   });
 
+  let current = null;
+  const visibleCards = () => cards.filter(c => !c.hidden && !c.closest('[hidden]'));
+  const step = d => {
+    const list = visibleCards();
+    const i = list.indexOf(current);
+    if (i < 0 || list.length < 2) return;
+    open(list[(i + d + list.length) % list.length]);
+  };
+  dlg.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => step(+b.dataset.step)));
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+
   function open(card) {
+    current = card;
     const clone = card.cloneNode(true);
     clone.removeAttribute('id');
     clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     clone.classList.remove('reveal');
-    clone.querySelectorAll('.product-card-more, .product-card-cat, .product-card-stock').forEach(el => el.remove());
+    clone.querySelectorAll('.product-card-more, .product-card-cat, .product-card-stock, .product-hover-img').forEach(el => el.remove());
     const items = stockMap[card.id] || [];
     if (items.length) clone.querySelector('.product-gallery-title')?.after(stockBox(items));
     dbody.replaceChildren(clone);
@@ -94,8 +112,28 @@
         th.setAttribute('aria-pressed', 'true');
       });
     });
+    const link = clone.querySelector('.product-production-info .text-link');
+    const pname = clone.querySelector('.product-gallery-title')?.textContent.trim() || '';
+    if (link) {
+      const row = document.createElement('div');
+      row.className = 'product-dialog__cta';
+      row.innerHTML = `<a class="btn" href="${esc(link.getAttribute('href'))}">${esc(tc.quote)}</a><a class="btn btn--outline product-dialog__wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/905425135777?text=${encodeURIComponent(tc.msg(pname))}">${esc(tc.wa)}</a>`;
+      link.replaceWith(row);
+    }
+    const thumbList = [...thumbs];
+    const wrap = clone.querySelector('.product-main-image-wrap');
+    let x0 = null;
+    wrap?.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    wrap?.addEventListener('touchend', e => {
+      if (x0 === null || thumbList.length < 2) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) < 40) return;
+      const i = thumbList.findIndex(x => x.classList.contains('is-active'));
+      thumbList[(i + (dx < 0 ? 1 : -1) + thumbList.length) % thumbList.length].click();
+    });
+    dlg.querySelector('.product-dialog__nav').hidden = visibleCards().length < 2;
     body.classList.add('dialog-open');
-    dlg.showModal();
+    if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
     history.replaceState(null, '', '#' + card.id);
   }
@@ -119,6 +157,18 @@
     more.className = 'product-card-more';
     more.textContent = t.view + ' →';
     card.querySelector('.product-gallery-viewer')?.after(more);
+    const srcs = [...card.querySelectorAll('[data-thumbnail]')].map(x => x.dataset.imageSrc);
+    const alt = srcs.find(x => /back/.test(x)) || srcs[1];
+    const mw = card.querySelector('.product-main-image-wrap');
+    if (alt && mw && matchMedia('(hover: hover)').matches) {
+      card.addEventListener('mouseenter', () => {
+        if (!mw.querySelector('.product-hover-img')) {
+          const im = document.createElement('img');
+          im.className = 'product-hover-img'; im.alt = ''; im.src = alt; im.decoding = 'async';
+          mw.append(im);
+        }
+      }, { once: true });
+    }
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.setAttribute('aria-haspopup', 'dialog');

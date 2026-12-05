@@ -12,7 +12,7 @@ import urllib.parse, html, json, os, re, subprocess, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = "https://argenttekstil.com/"
 E = lambda s: html.escape(str(s), quote=True)
-PRODUCTS_JS_V = 4
+PRODUCTS_JS_V = 5
 START, END = "<!-- STOK-KATALOG-BASLANGIC -->", "<!-- STOK-KATALOG-BITIS -->"
 WA = "905425135777"
 

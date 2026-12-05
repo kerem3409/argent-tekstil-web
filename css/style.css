@@ -1274,3 +1274,18 @@ body.dialog-open { overflow: hidden; }
 @media (max-width: 1024px) { .stock-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 768px) { .stock-strip { display: flex; overflow-x: auto; gap: 12px; padding-bottom: 6px; scroll-snap-type: x mandatory; } .stock-mini { flex: 0 0 38%; scroll-snap-align: start; } }
 @media (max-width: 768px) { .product-dialog .product-gallery-card { grid-template-areas: "title" "view" "stock" "specs" "note" "info"; } .product-stock-box { margin-top: 18px; } }
+.product-hover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #eeece6; opacity: 0; transition: opacity .25s ease; }
+.products-compact .product-gallery-card:hover .product-hover-img { opacity: 1; }
+.product-dialog__cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.product-dialog__cta .btn { min-height: 46px; padding: 12px 20px; font-size: .8rem; }
+.product-dialog__wa { border-color: #117a43 !important; color: #117a43 !important; }
+.product-dialog__nav { position: sticky; bottom: 0; display: flex; justify-content: space-between; padding: 0 12px 12px; pointer-events: none; }
+.product-dialog__nav[hidden] { display: none; }
+.product-dialog__nav button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; pointer-events: auto; }
+.product-dialog__nav button:hover { border-color: #1d1e1b; }
+.catalog-personnel__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.catalog-personnel__img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+.catalog-personnel__body { padding: clamp(22px, 3vw, 36px); }
+.catalog-personnel__body .product-catalog-heading { margin-bottom: 14px; padding-bottom: 0; border: 0; }
+.catalog-personnel__body .catalog-personnel-list { margin: 18px 0 22px; }
+@media (max-width: 768px) { .catalog-personnel__card { grid-template-columns: 1fr; } .catalog-personnel__img { min-height: 0; aspect-ratio: 3 / 2; } }
