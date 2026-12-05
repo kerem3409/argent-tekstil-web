@@ -1,4 +1,8 @@
 T = {
+"Standart kumaş": "Standard fabric",
+"Standart gramaj": "Standard weight",
+"Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+
 "Kumaş": "Fabric",
 "Gramaj": "Weight",
 "Kalıp": "Fit",
