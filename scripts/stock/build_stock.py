@@ -13,6 +13,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = "https://argenttekstil.com/"
 E = lambda s: html.escape(str(s), quote=True)
 START, END = "<!-- STOK-KATALOG-BASLANGIC -->", "<!-- STOK-KATALOG-BITIS -->"
+# Sipariş listesi (sepet): False = her üründe sadece "WhatsApp'tan Sor" butonu. İleride açmak için True yapın.
+ORDER_LIST = False
+WA = "905425135777"
 
 UI = {
     "tr": {
@@ -20,14 +23,14 @@ UI = {
         "color": "Renk", "sizes": "Bedenler", "series": "1 seri", "pieces": "adet", "fabric": "Kumaş",
         "mode_series": "Seri ile", "mode_sizes": "Beden beden", "qty_series": "Seri adedi",
         "min": "Minimum", "add": "Listeye Ekle", "soldout": "Bu renk tükendi",
-        "list_title": "Sipariş Talebi", "ask_price": "Fiyat için sorun", "cats": "Ürün kategorileri", "catalog": "Stoktaki ürünler",
+        "list_title": "Sipariş Talebi", "ask_price": "Fiyat için sorun", "ask": "WhatsApp’tan Sor", "ask_msg": "Merhaba, stoktaki {p} ({c}) hakkında bilgi almak istiyorum.", "cats": "Ürün kategorileri", "catalog": "Stoktaki ürünler",
     },
     "en": {
         "all": "All", "per_piece": "/ piece", "status": {"stokta": "In stock", "az": "Low stock", "tukendi": "Sold out"},
         "color": "Colour", "sizes": "Sizes", "series": "1 pack", "pieces": "pcs", "fabric": "Fabric",
         "mode_series": "By pack", "mode_sizes": "By size", "qty_series": "Number of packs",
         "min": "Minimum", "add": "Add to List", "soldout": "This colour is sold out",
-        "list_title": "Order Request", "ask_price": "Price on request", "cats": "Product categories", "catalog": "Products in stock",
+        "list_title": "Order Request", "ask_price": "Price on request", "ask": "Ask on WhatsApp", "ask_msg": "Hello, I would like information about {p} ({c}) from your stock.", "cats": "Product categories", "catalog": "Products in stock",
     },
 }
 
@@ -163,6 +166,20 @@ def render(data, lang, prefix):
             f'<label><span>{E(s)}</span><input type="number" min="0" step="1" inputmode="numeric" value="0" data-size="{E(s)}"></label>' for s in p["sizes"])
         fab = " · ".join(x for x in [L(p, "fabric", lang), p.get("gsm", "")] if x)
         fabric_row = f'<div><dt>{E(u["fabric"])}</dt><dd>{E(fab)}</dd></div>' if fab else ""
+        if ORDER_LIST:
+            order = f'''<div class="stock-order">
+<div class="stock-mode" role="radiogroup"><label><input type="radio" name="mode-{E(p["id"])}" value="series" checked> {E(u["mode_series"])}</label><label><input type="radio" name="mode-{E(p["id"])}" value="sizes"> {E(u["mode_sizes"])}</label></div>
+<div class="stock-qty" data-panel="series"><label>{E(u["qty_series"])} <small>({E(u["min"])} {p.get("min_series",1)})</small><span class="stepper"><button type="button" data-step="-1" aria-label="-">−</button><input type="number" min="{p.get("min_series",1)}" step="1" inputmode="numeric" value="{p.get("min_series",1)}" data-series-qty><button type="button" data-step="1" aria-label="+">+</button></span></label></div>
+<div class="stock-sizes" data-panel="sizes" hidden>{size_inputs}</div>
+<p class="stock-order__sum" data-sum></p>
+<button type="button" class="btn stock-add" data-add>{E(u["add"])}</button>
+
+</div>'''
+        else:
+            from urllib.parse import quote
+            msg = u["ask_msg"].format(p=name, c=L(c0, "name", lang))
+            order = (f'<div class="stock-order stock-order--ask"><a class="btn stock-ask" data-ask data-msg="{E(u["ask_msg"])}" '
+                     f'href="https://wa.me/{WA}?text={E(quote(msg))}" target="_blank" rel="noopener noreferrer">{E(u["ask"])}</a></div>')
         series_txt = " · ".join(f'{s} {p["series"].get(s, 0)}' for s in p["sizes"])
         price = (f'<p class="stock-card__price"><strong>{E(fmt_price(p["price"], lang))}</strong> {E(u["per_piece"])} <span>{E(note)}</span></p>'
                  if p.get("price") else f'<p class="stock-card__price"><span>{E(u["ask_price"])}</span></p>')
@@ -175,13 +192,7 @@ def render(data, lang, prefix):
 <p class="stock-card__desc">{E(desc)}</p>
 <dl class="stock-card__specs">{fabric_row}<div><dt>{E(u["sizes"])}</dt><dd>{E(" · ".join(p["sizes"]))}</dd></div><div><dt>{E(u["series"])}</dt><dd>{E(series_txt)} = {pieces} {E(u["pieces"])}</dd></div></dl>
 <div class="stock-card__colors"><span>{E(u["color"])}: <strong data-color-name>{E(L(c0, "name", lang))}</strong></span><div class="swatches">{sw}</div></div>
-<div class="stock-order">
-<div class="stock-mode" role="radiogroup"><label><input type="radio" name="mode-{E(p["id"])}" value="series" checked> {E(u["mode_series"])}</label><label><input type="radio" name="mode-{E(p["id"])}" value="sizes"> {E(u["mode_sizes"])}</label></div>
-<div class="stock-qty" data-panel="series"><label>{E(u["qty_series"])} <small>({E(u["min"])} {p.get("min_series",1)})</small><span class="stepper"><button type="button" data-step="-1" aria-label="-">−</button><input type="number" min="{p.get("min_series",1)}" step="1" inputmode="numeric" value="{p.get("min_series",1)}" data-series-qty><button type="button" data-step="1" aria-label="+">+</button></span></label></div>
-<div class="stock-sizes" data-panel="sizes" hidden>{size_inputs}</div>
-<p class="stock-order__sum" data-sum></p>
-<button type="button" class="btn stock-add" data-add>{E(u["add"])}</button>
-</div>
+{order}
 </div>
 </article>''')
     out.append("</div></section>")
@@ -221,6 +232,23 @@ LAYOUT = {
     },
 }
 
+LAYOUT_SIMPLE = {
+    "tr": {
+        "lead": "Hazır stoklarımızdaki ürünleri renk ve bedenleriyle inceleyin. İlgilendiğiniz ürün için WhatsApp’tan bize yazın; stok, fiyat ve teslim bilgisini hemen iletelim.",
+        "steps": [("Ürünü inceleyin", "Renklere dokunarak fotoğrafları ve stok durumunu görün."),
+                  ("WhatsApp’tan sorun", "“WhatsApp’tan Sor” butonu seçtiğiniz ürün ve renkle hazır bir mesaj açar."),
+                  ("Hızlıca teslim alın", "Ürünler hazır olduğu için üretim süresi beklemeden siparişinizi hazırlarız.")],
+        "how": "Nasıl sipariş verilir?",
+    },
+    "en": {
+        "lead": "Browse the products in our ready stock by colour and size. Message us on WhatsApp about the product you’re interested in and we’ll send stock, price and delivery details right away.",
+        "steps": [("Browse the product", "Tap the colours to see photos and stock status."),
+                  ("Ask on WhatsApp", "The “Ask on WhatsApp” button opens a ready message with the product and colour you picked."),
+                  ("Receive it quickly", "Since the products are ready, we prepare your order without production lead time.")],
+        "how": "How to order",
+    },
+}
+
 EMPTY = {
     "tr": {"lead": "Üretim süresini beklemek istemeyen işletmeler ve mağazalar için hazır stoklarımızdan satış yapıyoruz. Stoklarımız sürekli değiştiği için güncel ürün, renk ve beden durumunu size anlık olarak iletiyoruz.",
            "steps": [("Bize yazın", "İhtiyacınız olan ürün grubunu ve yaklaşık adedi WhatsApp’tan veya telefonla iletin."),
@@ -235,7 +263,7 @@ EMPTY = {
 }
 
 def relayout(s, lang, empty=False):
-    lt = EMPTY[lang] if empty else LAYOUT[lang]
+    lt = EMPTY[lang] if empty else (LAYOUT if ORDER_LIST else LAYOUT_SIMPLE)[lang]
     s = re.sub(r'(<h1>[^<]*</h1>\s*<p class="faq-lead">)[^<]*(</p>)', lambda m: m.group(1) + E(lt["lead"]) + m.group(2), s, count=1)
     s = re.sub(r'<div class="stock-steps">(?:(?!<h2 class="stock-how">).)*?</div>\s*</div>\s*(?=(?:<!--[^>]*-->\s*)?(?:' + re.escape(START) + r'|<div class="stock-grid"))', "", s, count=1, flags=re.S)
     steps = "".join(f'<div><span>0{i}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i, (a, b) in enumerate(lt["steps"], 1))
@@ -269,7 +297,7 @@ def inject(path, data, lang, prefix, page_url, draft=False):
     s = re.sub(r'<script type="application/ld\+json" data-stock-ld>.*?</script>', "", s, flags=re.S)
     s = s.replace("</head>", jsonld(data, lang, page_url) + "</head>", 1)
     if 'src="' + prefix + 'js/stock.js' not in s:
-        s = s.replace("</body>", f'<script src="{prefix}js/stock.js?v=2" defer></script></body>', 1)
+        s = s.replace("</body>", f'<script src="{prefix}js/stock.js?v=3" defer></script></body>', 1)
     if draft:
         if 'name="robots"' not in s:
             s = s.replace("</head>", '<meta name="robots" content="noindex, nofollow"></head>', 1)

@@ -29,6 +29,7 @@
     const panels = card.querySelectorAll('[data-panel]');
     const sum = card.querySelector('[data-sum]');
     const add = card.querySelector('[data-add]');
+    const ask = card.querySelector('[data-ask]');
     const mode = () => (card.querySelector('.stock-mode input:checked') || {}).value || 'series';
 
     const sizesQty = () => {
@@ -42,6 +43,11 @@
 
     const refresh = () => {
       const c = p.colors[color];
+      if (ask) {
+        const msg = ask.dataset.msg.replace('{p}', p.name).replace('{c}', c.name);
+        ask.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+      }
+      if (!add) return;
       const out = c.status === 'tukendi';
       const q = sizesQty(); const pcs = total(q);
       const seriesOk = mode() !== 'series' || (parseInt(seriesInput.value, 10) || 0) >= p.min;
@@ -65,12 +71,12 @@
       panels.forEach(pn => { pn.hidden = pn.dataset.panel !== mode(); });
       refresh();
     }));
-    card.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+    if (add) card.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
       seriesInput.value = Math.max(p.min, (parseInt(seriesInput.value, 10) || 0) + (+b.dataset.step));
       refresh();
     }));
     card.querySelectorAll('input[type=number]').forEach(i => i.addEventListener('input', refresh));
-    add.addEventListener('click', () => {
+    if (add) add.addEventListener('click', () => {
       const q = sizesQty(); const pcs = total(q); if (!pcs) return;
       const c = p.colors[color];
       const m = mode();
@@ -97,7 +103,8 @@
     document.querySelectorAll('.stock-card').forEach(c => { c.hidden = b.dataset.filter !== '*' && c.dataset.cat !== b.dataset.filter; });
   }));
 
-  // ---------- Sipariş talebi listesi
+  // ---------- Sipariş talebi listesi (sadece sipariş butonları varsa gösterilir)
+  const hasOrder = !!document.querySelector('[data-add]');
   const fab = document.createElement('button');
   fab.type = 'button'; fab.className = 'stock-fab';
   fab.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>${t('Sipariş Talebi', 'Order Request')}</span><b data-count>0</b>`;
@@ -114,8 +121,10 @@
 <p class="stock-list__note">${t('Bu bir ödeme adımı değildir. Talebiniz bize ulaşır, stok ve teslim bilgisiyle size dönüş yaparız.', 'This is not a payment step. Your request reaches us and we get back to you with stock and delivery details.')} <a href="${EN ? 'privacy.html' : 'kvkk.html'}">${t('KVKK', 'Privacy')}</a></p>
 <button type="button" class="stock-list__clear" data-clear>${t('Listeyi temizle', 'Clear list')}</button>
 </div>`;
-  document.body.append(fab, panel);
-  document.body.classList.add('has-stock-list');
+  if (hasOrder) {
+    document.body.append(fab, panel);
+    document.body.classList.add('has-stock-list');
+  }
 
   const openList = () => { panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); };
   const closeList = () => { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); };
@@ -166,5 +175,5 @@
     if (b.dataset.send === 'wa') window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     else window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent(t('Stok Sipariş Talebi', 'Stock Order Request'))}&body=${encodeURIComponent(text)}`;
   }));
-  renderList();
+  if (hasOrder) renderList();
 }

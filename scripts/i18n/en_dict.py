@@ -1,4 +1,12 @@
 T = {
+'Hazır stoklarımızdaki ürünleri renk ve bedenleriyle inceleyin. İlgilendiğiniz ürün için WhatsApp’tan bize yazın; stok, fiyat ve teslim bilgisini hemen iletelim.': 'Browse the products in our ready stock by colour and size. Message us on WhatsApp about the product you’re interested in and we’ll send stock, price and delivery details right away.',
+'Ürünü inceleyin': 'Browse the product',
+'Renklere dokunarak fotoğrafları ve stok durumunu görün.': 'Tap the colours to see photos and stock status.',
+'WhatsApp’tan sorun': 'Ask on WhatsApp',
+'“WhatsApp’tan Sor” butonu seçtiğiniz ürün ve renkle hazır bir mesaj açar.': 'The “Ask on WhatsApp” button opens a ready message with the product and colour you picked.',
+'Hızlıca teslim alın': 'Receive it quickly',
+'Ürünler hazır olduğu için üretim süresi beklemeden siparişinizi hazırlarız.': 'Since the products are ready, we prepare your order without production lead time.',
+'WhatsApp’tan Sor': 'Ask on WhatsApp',
 'Nasıl çalışır?': 'How it works',
 'Nasıl sipariş verilir?': 'How to order',
 'Hazır stoklarımızdaki ürünleri renk ve bedenleriyle inceleyin, istediklerinizi listeye ekleyip bize gönderin. Stok ve teslim bilgisiyle size hemen dönüş yapalım.': 'Browse the products in our ready stock by colour and size, add what you need to your list and send it to us. We’ll get back to you right away with stock and delivery details.',
