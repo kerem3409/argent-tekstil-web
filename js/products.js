@@ -8,8 +8,47 @@
     : { all: 'Tümü', view: 'İncele', close: 'Kapat', gallery: 'Ürün görselleri' };
   const stockLabel = en ? 'In stock' : 'Stokta';
   const ts = en
-    ? { box: 'Available from ready stock', colors: 'Colours', order: 'Order from stock' }
-    : { box: 'Bu üründen hazır stok var', colors: 'Renkler', order: 'Stoktan sipariş ver' };
+    ? { box: 'Available from ready stock', color: 'Colour', series: '1 pack', sale: 'Sold', bySeries: n => `by pack (min. ${n})`, byPieces: n => `by size (min. ${n} pcs)`, pcs: 'pcs', price: p => `TRY ${p} / piece + VAT`, ask: 'Ask on WhatsApp', low: 'low stock',
+        msg: (p, c) => `Hello, I would like to order ${p} (${c}) from your stock.` }
+    : { box: 'Bu üründen hazır stok var', color: 'Renk', series: '1 seri', sale: 'Satış', bySeries: n => `seri (en az ${n} seri)`, byPieces: n => `beden bazında (en az ${n} adet)`, pcs: 'adet', price: p => `₺${p} / adet + KDV`, ask: 'WhatsApp’tan İste', low: 'az kaldı',
+        msg: (p, c) => `Merhaba, stoktaki ${p} (${c}) ürününden almak istiyorum.` };
+  const fmt = v => Number(v).toLocaleString(en ? 'en-US' : 'tr-TR', { maximumFractionDigits: 2 });
+
+  function stockBox(items) {
+    const box = document.createElement('div');
+    box.className = 'product-stock-box';
+    box.innerHTML = `<strong>${esc(ts.box)}</strong>`;
+    items.forEach(it => {
+      const wrap = document.createElement('div');
+      wrap.className = 'product-stock-item';
+      const series = it.sizes.map(z => `${z}${it.series[z]}`).join(' ');
+      const sale = [it.sellSeries ? ts.bySeries(it.minSeries) : '', it.sellPieces ? ts.byPieces(it.minPieces) : ''].filter(Boolean).join(' · ');
+      wrap.innerHTML =
+        (items.length > 1 ? `<p class="product-stock-item__name">${esc(it.name)}</p>` : '') +
+        `<div class="product-stock-colors" role="radiogroup" aria-label="${esc(ts.color)}">` +
+        it.colors.map((c, i) => `<button type="button" role="radio" aria-checked="${i === 0}" class="${i === 0 ? 'is-active' : ''}" data-c="${esc(c.name)}" title="${esc(c.name)}"><span style="background:${esc(c.hex)}"></span></button>`).join('') +
+        `</div><p class="product-stock-color">${esc(ts.color)}: <b data-cname>${esc(it.colors[0]?.name || '')}</b>${it.colors[0]?.status === 'az' ? ` <em>(${esc(ts.low)})</em>` : ''}</p>` +
+        `<p>${esc(ts.series)}: ${esc(series)} = ${it.pieces} ${esc(ts.pcs)}</p>` +
+        (sale ? `<p>${esc(ts.sale)}: ${esc(sale)}</p>` : '') +
+        (it.price ? `<p class="product-stock-price">${esc(ts.price(fmt(it.price)))}</p>` : '') +
+        `<a class="btn product-stock-ask" target="_blank" rel="noopener noreferrer" href="#">${esc(ts.ask)}</a>`;
+      const ask = wrap.querySelector('.product-stock-ask');
+      const nameEl = wrap.querySelector('[data-cname]');
+      const colorP = wrap.querySelector('.product-stock-color');
+      const update = c => {
+        ask.href = 'https://wa.me/905425135777?text=' + encodeURIComponent(ts.msg(it.name, c.name));
+        colorP.innerHTML = `${esc(ts.color)}: <b data-cname>${esc(c.name)}</b>${c.status === 'az' ? ` <em>(${esc(ts.low)})</em>` : ''}`;
+      };
+      wrap.querySelectorAll('[data-c]').forEach((btn, i) => btn.addEventListener('click', () => {
+        wrap.querySelectorAll('[data-c]').forEach(x => { x.classList.remove('is-active'); x.setAttribute('aria-checked', 'false'); });
+        btn.classList.add('is-active'); btn.setAttribute('aria-checked', 'true');
+        update(it.colors[i]);
+      }));
+      if (it.colors[0]) update(it.colors[0]);
+      box.appendChild(wrap);
+    });
+    return box;
+  }
   let stockMap = {};
   try { stockMap = JSON.parse(document.querySelector('[data-stock-map]')?.textContent || '{}'); } catch (e) { stockMap = {}; }
   const inStock = card => (stockMap[card.id] || []).length > 0;
@@ -40,20 +79,7 @@
     clone.classList.remove('reveal');
     clone.querySelectorAll('.product-card-more, .product-card-cat, .product-card-stock').forEach(el => el.remove());
     const items = stockMap[card.id] || [];
-    if (items.length) {
-      const box = document.createElement('div');
-      box.className = 'product-stock-box';
-      box.innerHTML = `<strong>${esc(ts.box)}</strong>` + items.map(it =>
-        `<p>${items.length > 1 ? esc(it.name) + ' · ' : ''}${esc(ts.colors)}: ${esc(it.colors.join(', '))}</p><a href="#${esc(it.id)}" data-stock-go>${esc(ts.order)} →</a>`).join('');
-      box.querySelectorAll('[data-stock-go]').forEach(a => a.addEventListener('click', e => {
-        e.preventDefault();
-        const id = a.getAttribute('href').slice(1);
-        dlg.close();
-        const target = document.getElementById(id);
-        if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', '#' + id); }
-      }));
-      clone.querySelector('.product-gallery-title')?.after(box);
-    }
+    if (items.length) clone.querySelector('.product-gallery-title')?.after(stockBox(items));
     dbody.replaceChildren(clone);
     const main = clone.querySelector('[data-main-image]');
     const thumbs = clone.querySelectorAll('[data-thumbnail]');
@@ -124,7 +150,7 @@
       [all, ...links].forEach(a => a.classList.toggle('is-active', id ? a.getAttribute('href') === '#' + id : a === all));
     };
     all.addEventListener('click', e => { e.preventDefault(); set(null); });
-    const anyStock = cards.some(inStock) || !!document.querySelector('.stock-card');
+    const anyStock = cards.some(inStock) || !!document.querySelector('.stock-mini');
     links.forEach(a => {
       const id = (a.getAttribute('href') || '').slice(1);
       if (id === 'hazir-stok' && !anyStock) { a.remove(); return; }
@@ -137,6 +163,12 @@
       });
     });
   }
+
+  document.querySelectorAll('.stock-mini[data-model]').forEach(a => {
+    const card = cards.find(c => c.id === a.dataset.model);
+    if (!card) return;
+    a.addEventListener('click', e => { e.preventDefault(); open(card); });
+  });
 
   if (nav && location.hash === '#hazir-stok') nav.querySelector('a[href="#hazir-stok"]')?.click();
 

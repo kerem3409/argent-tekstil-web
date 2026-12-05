@@ -7,12 +7,12 @@ Kullanım:
 Not: scripts/i18n/make_en.py en/products.html dosyasını Türkçe sayfadan yeniden üretir,
 bu yüzden bu betik önce make_en.py'yi çalıştırır, sonra katalogu iki dile de yerleştirir.
 """
-import html, json, os, re, subprocess, sys
+import urllib.parse, html, json, os, re, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = "https://argenttekstil.com/"
 E = lambda s: html.escape(str(s), quote=True)
-PRODUCTS_JS_V = 3
+PRODUCTS_JS_V = 4
 START, END = "<!-- STOK-KATALOG-BASLANGIC -->", "<!-- STOK-KATALOG-BITIS -->"
 WA = "905425135777"
 
@@ -255,6 +255,40 @@ def render(data, lang, prefix):
     out.append(END)
     return "\n".join(out)
 
+WA_MSG = {"tr": "Merhaba, stoktaki {p} ({c}) ürününden almak istiyorum.",
+          "en": "Hello, I would like to order {p} ({c}) from your stock."}
+
+def render_compact(data, lang, prefix):
+    """Küçük stok şeridi + ürün penceresi için stok verisi (data-stock-map)."""
+    u = UI[lang]
+    out = [START, f'<section class="stock-catalog stock-catalog--mini" aria-label="{E(u["catalog"])}"><div class="stock-strip">']
+    smap = {}
+    for p in data["products"]:
+        name = L(p, "name", lang)
+        colors = p["colors"]
+        avail = [c for c in colors if c.get("status") != "tukendi"] or colors
+        c0 = avail[0]
+        dots = "".join(f'<span class="stock-mini__dot" style="background:{E(c["hex"])}" title="{E(L(c, "name", lang))}"></span>' for c in avail[:6])
+        if p.get("model"):
+            href = "#" + p["model"]
+        else:
+            href = "https://wa.me/" + WA + "?text=" + urllib.parse.quote(WA_MSG[lang].format(p=name, c=L(c0, "name", lang)))
+        ext = '' if p.get("model") else ' target="_blank" rel="noopener noreferrer"'
+        out.append(f'<a class="stock-mini" id="{E(p["id"])}" href="{E(href)}"{ext} data-model="{E(p.get("model") or "")}">'
+                   f'<span class="stock-mini__img"><img src="{E(prefix + c0["image"])}" alt="{E(name)} – {E(L(c0, "name", lang))}" loading="lazy" decoding="async" width="300" height="375"></span>'
+                   f'<span class="stock-mini__name">{E(name)}</span><span class="stock-mini__dots">{dots}</span></a>')
+        if p.get("model"):
+            smap.setdefault(p["model"], []).append({
+                "id": p["id"], "name": name, "price": p.get("price"), "sizes": p["sizes"], "series": p["series"],
+                "pieces": sum(p["series"].get(x, 0) for x in p["sizes"]),
+                "sellSeries": p.get("sell_series", True), "sellPieces": p.get("sell_pieces", True),
+                "minSeries": p.get("min_series", 1), "minPieces": p.get("min_pieces", 10),
+                "colors": [{"name": L(c, "name", lang), "hex": c["hex"], "status": c.get("status", "stokta")} for c in avail]})
+    out.append("</div></section>")
+    out.append('<script type="application/json" data-stock-map>' + json.dumps(smap, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+    out.append(END)
+    return "\n".join(out)
+
 def jsonld(data, lang, page_url):
     items = []
     for i, p in enumerate(data["products"], 1):
@@ -290,14 +324,14 @@ LAYOUT = {
 
 LAYOUT_SIMPLE = {
     "tr": {
-        "lead": "Hazır stoklarımızdaki ürünleri renk ve bedenleriyle inceleyin. Seri ya da beden bazında adetleri seçip WhatsApp’tan gönderin; stok ve teslim bilgisiyle hemen dönüş yapalım.",
+        "lead": "Şu an stokta olan ürünlerimiz. Renkleri, seri bilgisini ve fiyatı görmek için ürüne dokunun; siparişinizi WhatsApp’tan iletin.",
         "steps": [("Ürünü inceleyin", "Renklere dokunarak fotoğrafları ve stok durumunu görün."),
                   ("Adetleri girin, gönderin", "Seri ya da beden bazında adetleri girin; “WhatsApp’tan Gönder” seçiminizle hazır bir mesaj açar."),
                   ("Hızlıca teslim alın", "Ürünler hazır olduğu için üretim süresi beklemeden siparişinizi hazırlarız.")],
         "how": "Nasıl sipariş verilir?",
     },
     "en": {
-        "lead": "Browse the products in our ready stock by colour and size. Choose quantities by pack or by size and send them via WhatsApp; we’ll get back to you right away with stock and delivery details.",
+        "lead": "Products currently in stock. Tap a product to see colours, pack details and price, and send your order via WhatsApp.",
         "steps": [("Browse the product", "Tap the colours to see photos and stock status."),
                   ("Enter quantities and send", "Enter quantities by pack or by size; “Send via WhatsApp” opens a ready message with your selection."),
                   ("Receive it quickly", "Since the products are ready, we prepare your order without production lead time.")],
@@ -323,7 +357,7 @@ def relayout(s, lang, empty=False):
     s = re.sub(r'(<p class="faq-lead stock-lead">)[^<]*(</p>)', lambda m: m.group(1) + E(lt["lead"]) + m.group(2), s, count=1)
     s = re.sub(r'<div class="stock-steps">(?:(?!<h2 class="stock-how">).)*?</div>\s*</div>\s*(?=(?:<!--[^>]*-->\s*)?(?:' + re.escape(START) + r'|<div class="stock-grid"))', "", s, count=1, flags=re.S)
     steps = "".join(f'<div><span>0{i}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i, (a, b) in enumerate(lt["steps"], 1))
-    block = "" if empty else f'<h2 class="stock-how">{E(lt["how"])}</h2><div class="stock-steps">{steps}</div>'
+    block = "" if True else f'<h2 class="stock-how">{E(lt["how"])}</h2><div class="stock-steps">{steps}</div>'
     s = re.sub(r'<h2 class="stock-how">.*?</div></div>', "", s, count=1, flags=re.S)
     s = s.replace(END, END + block, 1)
     return s
@@ -355,7 +389,7 @@ def clear(path, lang, prefix):
 
 def inject(path, data, lang, prefix, page_url, draft=False):
     s = open(path, encoding="utf8").read()
-    block = render(data, lang, prefix)
+    block = render_compact(data, lang, prefix)
     if START in s:
         s = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda m: block, s, flags=re.S)
     else:
@@ -366,8 +400,7 @@ def inject(path, data, lang, prefix, page_url, draft=False):
     s = flags(s, data, lang)
     s = re.sub(r'<script type="application/ld\+json" data-stock-ld>.*?</script>', "", s, flags=re.S)
     s = s.replace("</head>", jsonld(data, lang, page_url) + "</head>", 1)
-    if 'src="' + prefix + 'js/stock.js' not in s:
-        s = s.replace("</body>", f'<script src="{prefix}js/stock.js?v=4" defer></script></body>', 1)
+    s = re.sub(r'<script src="[^"]*js/stock\.js[^"]*" defer></script>', "", s)
     if draft:
         if 'name="robots"' not in s:
             s = s.replace("</head>", '<meta name="robots" content="noindex, nofollow"></head>', 1)

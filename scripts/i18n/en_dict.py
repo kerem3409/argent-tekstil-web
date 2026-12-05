@@ -1,4 +1,6 @@
 T = {
+"Şu an stokta olan ürünlerimiz. Renkleri, seri bilgisini ve fiyatı görmek için ürüne dokunun; siparişinizi WhatsApp’tan iletin.": "Products currently in stock. Tap a product to see colours, pack details and price, and send your order via WhatsApp.",
+
 "Standart kumaş": "Standard fabric",
 "Standart gramaj": "Standard weight",
 "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
