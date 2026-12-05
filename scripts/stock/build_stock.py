@@ -155,12 +155,16 @@ def normalize(data):
             colors.append({"name": tr, "name_en": en, "hex": hx, "status": c.get("status") or "stokta", "image": optimise(c.get("image"))})
         if not colors:
             print("  ! renk yok, atlandı:", p.get("name")); continue
+        st = p.get("sale_type")
+        if st not in ("ikisi", "seri", "adet"):  # eski iki düğmeli format
+            ss, sp = p.get("sell_series") is not False, p.get("sell_pieces") is not False
+            st = "ikisi" if ss == sp else ("seri" if ss else "adet")
         out["products"].append({
             "id": pid, "name": p["name"], "name_en": p.get("name_en") or "", "category": cat[0], "category_en": cat[1],
             "price": (p.get("price") or None) if p.get("show_price") is True else None, "description": p.get("description") or "", "description_en": p.get("description_en") or "",
             "fabric": p.get("fabric") or "", "gsm": p.get("gsm") or "", "sizes": sizes, "series": series,
             "min_series": int(p.get("min_series") or 1), "colors": colors,
-            "sell_series": p.get("sell_series") is not False, "sell_pieces": p.get("sell_pieces") is not False,
+            "sell_series": st in ("ikisi", "seri"), "sell_pieces": st in ("ikisi", "adet"),
             "min_pieces": int(p.get("min_pieces") or 10),
         })
     return out

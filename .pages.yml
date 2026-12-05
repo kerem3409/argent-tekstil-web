@@ -63,23 +63,25 @@ content:
             type: string
             required: true
             description: Bedenler ve 1 serideki adetleri. Örnek - S1 M2 L2 XL1 XXL1 (ara beden için S/M1 yazabilirsiniz)
-          - name: sell_series
-            label: Seri olarak satılır
-            type: boolean
-            default: true
+          - name: sale_type
+            label: Satış şekli
+            type: select
+            default: ikisi
+            options:
+              values:
+                - { value: ikisi, label: İkisi de – müşteri seçsin (seri veya adet) }
+                - { value: seri, label: Sadece seri }
+                - { value: adet, label: Sadece adet (beden bazında) }
           - name: min_series
             label: Minimum seri
             type: number
             default: 1
-          - name: sell_pieces
-            label: Beden bazında adet olarak da satılır
-            type: boolean
-            default: true
-            description: Müşteri istediği bedenden istediği kadar alabilir.
+            description: Seri satışta geçerli. "Sadece adet" seçtiyseniz dikkate alınmaz.
           - name: min_pieces
-            label: Adet satışında minimum toplam adet
+            label: Minimum toplam adet
             type: number
             default: 10
+            description: Adet satışında geçerli; müşteri bedenleri istediği gibi dağıtır (ör. 10 S ya da 5 S + 5 M).
           - name: colors
             label: Renkler
             type: object

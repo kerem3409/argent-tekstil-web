@@ -30,10 +30,9 @@
       ],
       "name_en": "Polo Shirt",
       "description_en": "Piqué fabric, buttoned placket, side vents.",
-      "sell_series": true,
-      "sell_pieces": true,
       "min_pieces": 10,
-      "show_price": true
+      "show_price": true,
+      "sale_type": "ikisi"
     },
     {
       "active": true,
@@ -57,10 +56,9 @@
           "name": "Antrasit"
         }
       ],
-      "sell_series": true,
-      "sell_pieces": false,
       "min_pieces": 10,
-      "show_price": false
+      "show_price": false,
+      "sale_type": "seri"
     },
     {
       "active": true,
@@ -82,10 +80,9 @@
           "name": "Vizon"
         }
       ],
-      "sell_series": false,
-      "sell_pieces": true,
       "min_pieces": 12,
-      "show_price": false
+      "show_price": false,
+      "sale_type": "adet"
     }
   ]
 }
