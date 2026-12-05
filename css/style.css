@@ -1041,7 +1041,7 @@ html.intro-active, body.intro-active { overflow: hidden; }
 /* Home: three entry paths */
 .home-paths { padding: 8px 0 34px; }
 .home-paths__title { margin: 0 0 16px; font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 600; letter-spacing: -.02em; }
-.home-paths__grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.home-paths__grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
 .path-card { display: grid; grid-template-columns: 48px minmax(0,1fr) auto; align-items: center; gap: 16px; min-height: 96px; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fbfaf6; transition: border-color .2s, transform .2s, box-shadow .2s; }
 .path-card:hover { border-color: #977e4c; transform: translateY(-2px); box-shadow: 0 14px 30px rgba(25,24,19,.07); }
 .path-card__icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 12px; background: #efe7d6; }
@@ -1289,3 +1289,16 @@ body.dialog-open { overflow: hidden; }
 .catalog-personnel__body .product-catalog-heading { margin-bottom: 14px; padding-bottom: 0; border: 0; }
 .catalog-personnel__body .catalog-personnel-list { margin: 18px 0 22px; }
 @media (max-width: 768px) { .catalog-personnel__card { grid-template-columns: 1fr; } .catalog-personnel__img { min-height: 0; aspect-ratio: 3 / 2; } }
+
+/* E-ticaret bölümü */
+.home-ecom { background: #f1ede5; }
+.home-ecom .home-split { align-items: start; }
+.ecom-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.ecom-option { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fbfaf6; }
+.ecom-option__num { display: block; margin-bottom: 10px; color: #977e4c; font-size: .78rem; font-weight: 600; letter-spacing: .08em; }
+.ecom-option h3 { margin: 0 0 8px; font-size: 1.08rem; }
+.ecom-option p { margin: 0; }
+.ecom-note { margin: 22px 0 24px; }
+@media (max-width: 1200px) { .home-paths__grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 900px) { .home-paths__grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .ecom-options { grid-template-columns: 1fr; } }
