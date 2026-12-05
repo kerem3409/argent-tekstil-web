@@ -1176,3 +1176,10 @@ html.intro-active, body.intro-active { overflow: hidden; }
 .stock-order__sum.is-warn { color: #9a5a00 !important; }
 .stock-catalog .stock-grid { align-items: start; }
 .stock-card__media img { max-height: 640px; }
+.stock-section { padding: 80px 0 40px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.stock-section .stock-title { margin: 10px 0 12px; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.15; }
+.stock-section .faq-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.product-category-nav a.is-stock { border-color: #117a43; color: #117a43; }
+.stock-flag { display: inline-block; margin: -6px 0 18px; padding: 5px 12px; border-radius: 999px; background: #e6f3ea; color: #117a43; font-size: .82rem; font-weight: 600; }
+@media (max-width: 768px) { .stock-section { padding: 56px 0 24px; } }
+.stock-section.stock-page .container { max-width: none; }

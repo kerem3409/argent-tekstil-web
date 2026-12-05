@@ -1,10 +1,10 @@
 """Stoklu Ürünler kataloğunu üretir.
 
 Kullanım:
-  python3 scripts/stock/build_stock.py            # data/stok.json -> stoklu-urunler.html + en/stock-products.html
+  python3 scripts/stock/build_stock.py            # data/stok.json -> urunler.html (#hazir-stok) + en/products.html
   python3 scripts/stock/build_stock.py --draft    # data/stok-ornek.json -> taslak-stok.html (noindex, linksiz)
 
-Not: scripts/i18n/make_en.py en/stock-products.html dosyasını Türkçe sayfadan yeniden üretir,
+Not: scripts/i18n/make_en.py en/products.html dosyasını Türkçe sayfadan yeniden üretir,
 bu yüzden bu betik önce make_en.py'yi çalıştırır, sonra katalogu iki dile de yerleştirir.
 """
 import html, json, os, re, subprocess, sys
@@ -138,7 +138,7 @@ def normalize(data):
         sizes, series = parse_series(p.get("series"))
         if not sizes:
             print("  ! seri dağılımı okunamadı:", p.get("name")); continue
-        pid = slug(p["name"]) or "urun"
+        pid = "stok-" + (slug(p["name"]) or "urun")
         while pid in used:
             pid += "-2"
         used.add(pid)
@@ -160,7 +160,7 @@ def normalize(data):
             ss, sp = p.get("sell_series") is not False, p.get("sell_pieces") is not False
             st = "ikisi" if ss == sp else ("seri" if ss else "adet")
         out["products"].append({
-            "id": pid, "name": p["name"], "name_en": p.get("name_en") or "", "category": cat[0], "category_en": cat[1],
+            "id": pid, "name": p["name"], "name_en": p.get("name_en") or "", "category": cat[0], "category_en": cat[1], "cat_key": p.get("category") or "diger",
             "price": (p.get("price") or None) if p.get("show_price") is True else None, "description": p.get("description") or "", "description_en": p.get("description_en") or "",
             "fabric": p.get("fabric") or "", "gsm": p.get("gsm") or "", "sizes": sizes, "series": series,
             "min_series": int(p.get("min_series") or 1), "colors": colors,
@@ -312,12 +312,24 @@ EMPTY = {
 
 def relayout(s, lang, empty=False):
     lt = EMPTY[lang] if empty else LAYOUT_SIMPLE[lang]
-    s = re.sub(r'(<h1>[^<]*</h1>\s*<p class="faq-lead">)[^<]*(</p>)', lambda m: m.group(1) + E(lt["lead"]) + m.group(2), s, count=1)
+    s = re.sub(r'(<p class="faq-lead stock-lead">)[^<]*(</p>)', lambda m: m.group(1) + E(lt["lead"]) + m.group(2), s, count=1)
     s = re.sub(r'<div class="stock-steps">(?:(?!<h2 class="stock-how">).)*?</div>\s*</div>\s*(?=(?:<!--[^>]*-->\s*)?(?:' + re.escape(START) + r'|<div class="stock-grid"))', "", s, count=1, flags=re.S)
     steps = "".join(f'<div><span>0{i}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i, (a, b) in enumerate(lt["steps"], 1))
     block = f'<h2 class="stock-how">{E(lt["how"])}</h2><div class="stock-steps">{steps}</div>'
     s = re.sub(r'<h2 class="stock-how">.*?</div></div>', "", s, count=1, flags=re.S)
     s = s.replace(END, END + block, 1)
+    return s
+
+GROUP = {"tisort": "tisort", "sweatshirt": "sweatshirt", "alt-giyim": "alt-giyim", "takim": "takimlar", "personel": "personel-kiyafetleri"}
+FLAG = {"tr": "Hazır stokta var", "en": "Available from stock"}
+
+def flags(s, data, lang):
+    """Ürün grubu başlıklarına 'Hazır stokta var' etiketi ekler/kaldırır."""
+    s = re.sub(r'<a class="stock-flag"[^>]*>.*?</a>', "", s)
+    keys = {GROUP.get(p.get("cat_key")) for p in (data or {}).get("products", [])} - {None}
+    for g in keys:
+        s = re.sub(r'(<h2 class="product-catalog-heading" id="' + re.escape(g) + r'-heading">.*?</h2>)',
+                   lambda m: m.group(1) + f'<a class="stock-flag" href="#hazir-stok">{E(FLAG[lang])} →</a>', s, count=1, flags=re.S)
     return s
 
 def clear(path, lang, prefix):
@@ -328,6 +340,7 @@ def clear(path, lang, prefix):
         s = re.sub(r'<div class="stock-grid" hidden></div>', START + END, s, count=1)
     s = re.sub(re.escape(START) + r".*?" + re.escape(END), START + END, s, flags=re.S)
     s = relayout(s, lang, empty=True)
+    s = flags(s, None, lang)
     s = re.sub(r'<script type="application/ld\+json" data-stock-ld>.*?</script>', "", s, flags=re.S)
     s = re.sub(r'<script src="[^"]*js/stock\.js[^"]*" defer></script>', "", s)
     open(path, "w", encoding="utf8").write(s)
@@ -342,6 +355,7 @@ def inject(path, data, lang, prefix, page_url, draft=False):
                    lambda m: block, s, count=1)
         assert START in s, f"katalog yeri bulunamadı: {path}"
     s = relayout(s, lang)
+    s = flags(s, data, lang)
     s = re.sub(r'<script type="application/ld\+json" data-stock-ld>.*?</script>', "", s, flags=re.S)
     s = s.replace("</head>", jsonld(data, lang, page_url) + "</head>", 1)
     if 'src="' + prefix + 'js/stock.js' not in s:
@@ -352,14 +366,14 @@ def inject(path, data, lang, prefix, page_url, draft=False):
         s = re.sub(r'<link rel="canonical"[^>]*>', "", s)
         s = re.sub(r'<link rel="alternate"[^>]*>', "", s)
         s = re.sub(r'<script type="application/ld\+json" data-stock-ld>.*?</script>', "", s, flags=re.S)
-        s = s.replace('<section class="legal-page stock-page"><div class="container">', '<section class="legal-page stock-page"><div class="container"><div class="draft-banner">TASLAK ÖNİZLEME · Ürünler, fiyatlar ve stok durumları örnektir. Bu sayfa Google’a kapalıdır.</div>', 1)
+        s = s.replace('<main>', '<main><div class="container"><div class="draft-banner">TASLAK ÖNİZLEME · Ürünler, fiyatlar ve stok durumları örnektir. Bu sayfa Google’a kapalıdır.</div></div>', 1)
     open(path, "w", encoding="utf8").write(s)
 
 def main():
     draft = "--draft" in sys.argv
     if draft:
         data = normalize(json.load(open(os.path.join(ROOT, "data", "stok-ornek.json"), encoding="utf8")))
-        src = open(os.path.join(ROOT, "stoklu-urunler.html"), encoding="utf8").read()
+        src = open(os.path.join(ROOT, "urunler.html"), encoding="utf8").read()
         src = re.sub(re.escape(START) + r".*?" + re.escape(END), '<div class="stock-grid" hidden></div>', src, flags=re.S)
         out = os.path.join(ROOT, "taslak-stok.html")
         open(out, "w", encoding="utf8").write(src)
@@ -369,12 +383,12 @@ def main():
     data = normalize(json.load(open(os.path.join(ROOT, "data", "stok.json"), encoding="utf8")))
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "i18n", "make_en.py")], check=True, stdout=subprocess.DEVNULL)
     if not data["products"]:
-        clear(os.path.join(ROOT, "stoklu-urunler.html"), "tr", "")
-        clear(os.path.join(ROOT, "en", "stock-products.html"), "en", "../")
+        clear(os.path.join(ROOT, "urunler.html"), "tr", "")
+        clear(os.path.join(ROOT, "en", "products.html"), "en", "../")
         print("stokta yayında ürün yok; sayfa bilgi sayfası olarak bırakıldı")
         return
-    inject(os.path.join(ROOT, "stoklu-urunler.html"), data, "tr", "", SITE + "stoklu-urunler.html")
-    inject(os.path.join(ROOT, "en", "stock-products.html"), data, "en", "../", SITE + "en/stock-products.html")
+    inject(os.path.join(ROOT, "urunler.html"), data, "tr", "", SITE + "urunler.html")
+    inject(os.path.join(ROOT, "en", "products.html"), data, "en", "../", SITE + "en/products.html")
     print("katalog güncellendi:", len(data["products"]), "ürün")
 
 if __name__ == "__main__":

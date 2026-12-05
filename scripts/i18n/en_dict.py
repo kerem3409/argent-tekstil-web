@@ -1,4 +1,13 @@
 T = {
+"HAZIR STOK": "READY STOCK",
+"Hazır Stok": "Ready Stock",
+"Tişört, sweatshirt, alt giyim, takım ve personel kıyafeti üretimi ile hazır stoktan hızlı teslim. Ürün gruplarımızı ve güncel stoklarımızı inceleyin.": "T-shirt, sweatshirt, bottoms, set and staff uniform manufacturing, plus fast delivery from ready stock. Explore our product groups and current stock.",
+"Uzmanı olduğumuz ürün grupları ve hazır stoklarımız. Seçtiğiniz modeli kumaş, kalıp, renk ve marka detaylarına göre üretelim ya da stokta olanları beklemeden teslim edelim.": "The product groups we specialise in, and our ready stock. We can manufacture your chosen model to your fabric, fit, colour and branding requirements, or deliver what’s in stock without the wait.",
+"ÜRÜNLERİMİZ": "OUR PRODUCTS",
+"Ürettiğimiz Ürün Grupları": "Product Groups We Manufacture",
+"Ürünlerimiz": "Products",
+"Ürünlerimiz: Üretim ve Hazır Stok | Argent Tekstil": "Products: Manufacturing and Ready Stock | Argent Tekstil",
+
 'Hazır stoklarımızdaki ürünleri renk ve bedenleriyle inceleyin. İlgilendiğiniz ürün için WhatsApp’tan bize yazın; stok, fiyat ve teslim bilgisini hemen iletelim.': 'Browse the products in our ready stock by colour and size. Message us on WhatsApp about the product you’re interested in and we’ll send stock, price and delivery details right away.',
 'Ürünü inceleyin': 'Browse the product',
 'Renklere dokunarak fotoğrafları ve stok durumunu görün.': 'Tap the colours to see photos and stock status.',
