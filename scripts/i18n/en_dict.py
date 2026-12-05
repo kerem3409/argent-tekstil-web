@@ -666,5 +666,5 @@ T = {
 "Nakış ve baskı uygulamalarının kontrolü": "Embroidery and print check",
 "Kalite kontrol": "Quality control",
 "Polo yaka numune kontrolü": "Polo shirt sample check",
-"Kumaştan pakete üretim süreci: kumaş, kalıp, dikim, ürün ve koli": "From fabric to package: fabric, pattern, sewing, finished product and carton",
+"Kumaştan pakete üretim süreci: kumaş, kalıp, dikim, ürün ve kargo kutusu": "From fabric to shipment: fabric, pattern, sewing, finished product and shipping box",
 }
