@@ -665,5 +665,5 @@ T = {
 "Dikiş ve görünüm kontrolü": "Stitching and appearance check",
 "Nakış ve baskı uygulamalarının kontrolü": "Embroidery and print check",
 "Kalite kontrol": "Quality control",
-"Numune": "Sample",
+"Polo yaka numune kontrolü": "Polo shirt sample check",
 }
