@@ -57,46 +57,34 @@ content:
             label: Seri dağılımı
             type: string
             required: true
-            description: Bedenler ve 1 serideki adetleri. Örnek - S1 M2 L2 XL1 XXL1
+            description: Bedenler ve 1 serideki adetleri. Örnek - S1 M2 L2 XL1 XXL1 (ara beden için S/M1 yazabilirsiniz)
+          - name: sell_series
+            label: Seri olarak satılır
+            type: boolean
+            default: true
           - name: min_series
-            label: Minimum sipariş (seri)
+            label: Minimum seri
             type: number
             default: 1
+          - name: sell_pieces
+            label: Beden bazında adet olarak da satılır
+            type: boolean
+            default: true
+            description: Müşteri istediği bedenden istediği kadar alabilir.
+          - name: min_pieces
+            label: Adet satışında minimum toplam adet
+            type: number
+            default: 10
           - name: colors
             label: Renkler
             type: object
             list: true
             fields:
-              - name: color
-                label: Renk
-                type: select
-                required: true
-                options:
-                  values:
-                    - { value: siyah, label: Siyah }
-                    - { value: beyaz, label: Beyaz }
-                    - { value: ekru, label: Ekru }
-                    - { value: lacivert, label: Lacivert }
-                    - { value: saks, label: Saks Mavisi }
-                    - { value: bebek-mavisi, label: Bebek Mavisi }
-                    - { value: gri-melanj, label: Gri Melanj }
-                    - { value: antrasit, label: Antrasit }
-                    - { value: bordo, label: Bordo }
-                    - { value: kirmizi, label: Kırmızı }
-                    - { value: haki, label: Haki }
-                    - { value: zeytin, label: Zeytin Yeşili }
-                    - { value: yesil, label: Yeşil }
-                    - { value: bej, label: Bej }
-                    - { value: kahverengi, label: Kahverengi }
-                    - { value: sari, label: Sarı }
-                    - { value: turuncu, label: Turuncu }
-                    - { value: pembe, label: Pembe }
-                    - { value: lila, label: Lila }
-                    - { value: mor, label: Mor }
-                    - { value: ozel, label: Diğer (aşağıya yazın) }
-              - name: custom_name
-                label: Renk adı (sadece 'Diğer' seçtiyseniz)
+              - name: name
+                label: Renk adı
                 type: string
+                required: true
+                description: Örnek - Lacivert, Sarı, Kırmızı, Beyaz
               - name: status
                 label: Stok durumu
                 type: select

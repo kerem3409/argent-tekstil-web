@@ -13,24 +13,22 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = "https://argenttekstil.com/"
 E = lambda s: html.escape(str(s), quote=True)
 START, END = "<!-- STOK-KATALOG-BASLANGIC -->", "<!-- STOK-KATALOG-BITIS -->"
-# Sipariş listesi (sepet): False = her üründe sadece "WhatsApp'tan Sor" butonu. İleride açmak için True yapın.
-ORDER_LIST = False
 WA = "905425135777"
 
 UI = {
     "tr": {
         "all": "Tümü", "per_piece": "/ adet", "status": {"stokta": "Stokta", "az": "Az kaldı", "tukendi": "Tükendi"},
         "color": "Renk", "sizes": "Bedenler", "series": "1 seri", "pieces": "adet", "fabric": "Kumaş",
-        "mode_series": "Seri ile", "mode_sizes": "Beden beden", "qty_series": "Seri adedi",
+        "mode_series": "Seri", "mode_sizes": "Adet (beden bazında)", "qty_series": "Seri adedi",
         "min": "Minimum", "add": "Listeye Ekle", "soldout": "Bu renk tükendi",
-        "list_title": "Sipariş Talebi", "ask_price": "Fiyat için sorun", "ask": "WhatsApp’tan Sor", "ask_msg": "Merhaba, stoktaki {p} ({c}) hakkında bilgi almak istiyorum.", "cats": "Ürün kategorileri", "catalog": "Stoktaki ürünler",
+        "list_title": "Sipariş Talebi", "ask_price": "Fiyat için sorun", "ask": "WhatsApp’tan Gönder", "sale": "Satış", "sale_series": "Seri (en az {n} seri)", "sale_pieces": "Beden bazında adet (en az {n} adet)", "sizes_hint": "İstediğiniz bedenlerden adet girin. En az toplam {n} adet.", "ask_msg": "Merhaba, stoktaki {p} ({c}) hakkında bilgi almak istiyorum.", "cats": "Ürün kategorileri", "catalog": "Stoktaki ürünler",
     },
     "en": {
         "all": "All", "per_piece": "/ piece", "status": {"stokta": "In stock", "az": "Low stock", "tukendi": "Sold out"},
         "color": "Colour", "sizes": "Sizes", "series": "1 pack", "pieces": "pcs", "fabric": "Fabric",
         "mode_series": "By pack", "mode_sizes": "By size", "qty_series": "Number of packs",
         "min": "Minimum", "add": "Add to List", "soldout": "This colour is sold out",
-        "list_title": "Order Request", "ask_price": "Price on request", "ask": "Ask on WhatsApp", "ask_msg": "Hello, I would like information about {p} ({c}) from your stock.", "cats": "Product categories", "catalog": "Products in stock",
+        "list_title": "Order Request", "ask_price": "Price on request", "ask": "Send via WhatsApp", "sale": "Sold", "sale_series": "By pack (min. {n} packs)", "sale_pieces": "By size (min. {n} pcs)", "sizes_hint": "Enter quantities for the sizes you need. Minimum {n} pcs in total.", "ask_msg": "Hello, I would like information about {p} ({c}) from your stock.", "cats": "Product categories", "catalog": "Products in stock",
     },
 }
 
@@ -45,6 +43,10 @@ def slug(s):
 def L(p, key, lang):
     return p.get(f"{key}_en") if lang == "en" and p.get(f"{key}_en") else p.get(key, "")
 
+def _key(name):
+    tr = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+    return re.sub(r"[^a-z]", "", str(name).translate(tr).lower())
+
 COLORS = {
     "siyah": ("Siyah", "Black", "#151515"), "beyaz": ("Beyaz", "White", "#f7f7f5"), "ekru": ("Ekru", "Ecru", "#e9e1cf"),
     "lacivert": ("Lacivert", "Navy", "#1f2a44"), "saks": ("Saks Mavisi", "Royal Blue", "#2a5fb0"),
@@ -55,6 +57,31 @@ COLORS = {
     "turuncu": ("Turuncu", "Orange", "#e8772e"), "pembe": ("Pembe", "Pink", "#efa7bd"), "lila": ("Lila", "Lilac", "#b9a3d6"),
     "mor": ("Mor", "Purple", "#5c3b8a"),
 }
+EXTRA_COLORS = {  # serbest yazılan renk adları için (anahtar: Türkçe karaktersiz, boşluksuz)
+    "gri": ("Gri", "Grey", "#9a9b9d"), "acikgri": ("Açık Gri", "Light Grey", "#c9cacc"), "koyugri": ("Koyu Gri", "Dark Grey", "#55575a"),
+    "mavi": ("Mavi", "Blue", "#2f6db5"), "acikmavi": ("Açık Mavi", "Light Blue", "#8fbbe6"), "koyumavi": ("Koyu Mavi", "Dark Blue", "#1d3a6b"),
+    "turkuaz": ("Turkuaz", "Turquoise", "#2bb3b1"), "petrol": ("Petrol", "Teal", "#1f5e66"), "indigo": ("İndigo", "Indigo", "#3b3f8f"),
+    "fume": ("Füme", "Smoke Grey", "#4b4d52"), "vizon": ("Vizon", "Mink", "#9d8a78"), "taba": ("Taba", "Tan", "#a86b3c"),
+    "camel": ("Camel", "Camel", "#b98a55"), "krem": ("Krem", "Cream", "#efe6d2"), "tas": ("Taş", "Stone", "#cfc6b4"),
+    "hardal": ("Hardal", "Mustard", "#c99a2e"), "limon": ("Limon", "Lime", "#d6e04a"), "fistikyesili": ("Fıstık Yeşili", "Pistachio", "#9cc26b"),
+    "nefti": ("Nefti", "Dark Green", "#2f4a35"), "koyuyesil": ("Koyu Yeşil", "Dark Green", "#24563a"), "mint": ("Mint", "Mint", "#9fdcc4"),
+    "somon": ("Somon", "Salmon", "#f0907a"), "pudra": ("Pudra", "Powder Pink", "#ecc9c6"), "fusya": ("Fuşya", "Fuchsia", "#c8327d"),
+    "murdum": ("Mürdüm", "Plum", "#5a2a4a"), "erguvan": ("Erguvan", "Magenta", "#9b2f6b"), "lacivertmelanj": ("Lacivert Melanj", "Navy Melange", "#3a4560"),
+    "antrasitmelanj": ("Antrasit Melanj", "Anthracite Melange", "#4a4b4e"), "kirikbeyaz": ("Kırık Beyaz", "Off White", "#f1eee6"),
+    "saks": ("Saks", "Royal Blue", "#2a5fb0"), "saksmavi": ("Saks Mavi", "Royal Blue", "#2a5fb0"), "bebekmavi": ("Bebek Mavi", "Baby Blue", "#a9c9e8"),
+}
+
+def color_info(name):
+    """Serbest yazılmış renk adı -> (TR ad, EN ad, hex)."""
+    k = _key(name)
+    for key, val in list(COLORS.items()) + list(EXTRA_COLORS.items()):
+        if _key(key) == k or _key(val[0]) == k:
+            return (str(name).strip() or val[0], val[1], val[2])
+    for key, val in list(EXTRA_COLORS.items()) + list(COLORS.items()):  # "Koyu Lacivert" gibi kısmi eşleşme
+        if _key(val[0]) and _key(val[0]) in k:
+            return (str(name).strip(), str(name).strip(), val[2])
+    return (str(name).strip(), str(name).strip(), "#c9c4b8")
+
 CATS = {"tisort": ("Tişört", "T-Shirts"), "sweatshirt": ("Sweatshirt", "Sweatshirts"), "alt-giyim": ("Alt Giyim", "Bottoms"),
         "takim": ("Takım", "Sets"), "personel": ("Personel Kıyafeti", "Workwear"), "diger": ("Diğer", "Other")}
 PLACEHOLDER = "assets/images/products/polo-yaka/polo-front.webp"
@@ -118,10 +145,13 @@ def normalize(data):
         cat = CATS.get(p.get("category") or "diger", CATS["diger"])
         colors = []
         for c in p.get("colors") or []:
-            key = c.get("color") or "ozel"
-            tr, en, hx = COLORS.get(key, (c.get("custom_name") or "Özel renk", c.get("custom_name") or "Custom", "#c9c4b8"))
-            if key == "ozel" and c.get("custom_name"):
-                tr = en = c["custom_name"]
+            if c.get("name"):
+                tr, en, hx = color_info(c["name"])
+            else:  # eski format (listeden seçim)
+                key = c.get("color") or "ozel"
+                tr, en, hx = COLORS.get(key, (c.get("custom_name") or "Özel renk", c.get("custom_name") or "Custom", "#c9c4b8"))
+                if key == "ozel" and c.get("custom_name"):
+                    tr, en, hx = color_info(c["custom_name"])
             colors.append({"name": tr, "name_en": en, "hex": hx, "status": c.get("status") or "stokta", "image": optimise(c.get("image"))})
         if not colors:
             print("  ! renk yok, atlandı:", p.get("name")); continue
@@ -130,6 +160,8 @@ def normalize(data):
             "price": p.get("price") or None, "description": p.get("description") or "", "description_en": p.get("description_en") or "",
             "fabric": p.get("fabric") or "", "gsm": p.get("gsm") or "", "sizes": sizes, "series": series,
             "min_series": int(p.get("min_series") or 1), "colors": colors,
+            "sell_series": p.get("sell_series") is not False, "sell_pieces": p.get("sell_pieces") is not False,
+            "min_pieces": int(p.get("min_pieces") or 10),
         })
     return out
 
@@ -153,46 +185,58 @@ def render(data, lang, prefix):
         first = next((i for i, c in enumerate(colors) if c.get("status") != "tukendi"), 0)
         c0 = colors[first]
         pieces = sum(p["series"].get(s, 0) for s in p["sizes"])
+        sell_series = p.get("sell_series", True)
+        sell_pieces = p.get("sell_pieces", True)
+        if not (sell_series or sell_pieces):
+            sell_series = True
         payload = {
             "id": p["id"], "name": name, "price": p.get("price"), "sizes": p["sizes"], "series": p["series"],
-            "min": p.get("min_series", 1), "pieces": pieces,
+            "minSeries": p.get("min_series", 1), "minPieces": p.get("min_pieces", 10), "pieces": pieces,
             "colors": [{"name": L(c, "name", lang), "status": c.get("status", "stokta"), "image": prefix + c["image"]} for c in colors],
         }
         sw = "".join(
             f'<button type="button" class="swatch{" is-active" if i == first else ""}{" is-out" if c.get("status") == "tukendi" else ""}" '
-            f'data-color="{i}" style="--c:{E(c["hex"])}" aria-label="{E(L(c, "name", lang))}: {E(u["status"][c.get("status","stokta")])}" aria-pressed="{"true" if i == first else "false"}"></button>'
+            f'data-color="{i}" style="--c:{E(c["hex"])}" title="{E(L(c, "name", lang))}" aria-label="{E(L(c, "name", lang))}: {E(u["status"][c.get("status","stokta")])}" aria-pressed="{"true" if i == first else "false"}"></button>'
             for i, c in enumerate(colors))
-        size_inputs = "".join(
-            f'<label><span>{E(s)}</span><input type="number" min="0" step="1" inputmode="numeric" value="0" data-size="{E(s)}"></label>' for s in p["sizes"])
+        series_txt = " · ".join(f'{s} {p["series"].get(s, 0)}' for s in p["sizes"])
         fab = " · ".join(x for x in [L(p, "fabric", lang), p.get("gsm", "")] if x)
         fabric_row = f'<div><dt>{E(u["fabric"])}</dt><dd>{E(fab)}</dd></div>' if fab else ""
-        if ORDER_LIST:
-            order = f'''<div class="stock-order">
-<div class="stock-mode" role="radiogroup"><label><input type="radio" name="mode-{E(p["id"])}" value="series" checked> {E(u["mode_series"])}</label><label><input type="radio" name="mode-{E(p["id"])}" value="sizes"> {E(u["mode_sizes"])}</label></div>
-<div class="stock-qty" data-panel="series"><label>{E(u["qty_series"])} <small>({E(u["min"])} {p.get("min_series",1)})</small><span class="stepper"><button type="button" data-step="-1" aria-label="-">−</button><input type="number" min="{p.get("min_series",1)}" step="1" inputmode="numeric" value="{p.get("min_series",1)}" data-series-qty><button type="button" data-step="1" aria-label="+">+</button></span></label></div>
-<div class="stock-sizes" data-panel="sizes" hidden>{size_inputs}</div>
-<p class="stock-order__sum" data-sum></p>
-<button type="button" class="btn stock-add" data-add>{E(u["add"])}</button>
-
-</div>'''
-        else:
-            from urllib.parse import quote
-            msg = u["ask_msg"].format(p=name, c=L(c0, "name", lang))
-            order = (f'<div class="stock-order stock-order--ask"><a class="btn stock-ask" data-ask data-msg="{E(u["ask_msg"])}" '
-                     f'href="https://wa.me/{WA}?text={E(quote(msg))}" target="_blank" rel="noopener noreferrer">{E(u["ask"])}</a></div>')
-        series_txt = " · ".join(f'{s} {p["series"].get(s, 0)}' for s in p["sizes"])
+        rows = [fabric_row, f'<div><dt>{E(u["sizes"])}</dt><dd>{E(" · ".join(p["sizes"]))}</dd></div>']
+        if sell_series:
+            rows.append(f'<div><dt>{E(u["series"])}</dt><dd>{E(series_txt)} = {pieces} {E(u["pieces"])}</dd></div>')
+        sales = []
+        if sell_series:
+            sales.append(u["sale_series"].format(n=p.get("min_series", 1)))
+        if sell_pieces:
+            sales.append(u["sale_pieces"].format(n=p.get("min_pieces", 10)))
+        rows.append(f'<div><dt>{E(u["sale"])}</dt><dd>{E(" · ".join(sales))}</dd></div>')
         price = (f'<p class="stock-card__price"><strong>{E(fmt_price(p["price"], lang))}</strong> {E(u["per_piece"])} <span>{E(note)}</span></p>'
                  if p.get("price") else f'<p class="stock-card__price"><span>{E(u["ask_price"])}</span></p>')
-        out.append(f'''<article class="stock-card" id="{E(p["id"])}" data-cat="{E(slug(L(p, "category", lang)))}" data-product='{E(json.dumps(payload, ensure_ascii=False))}'>
+        modes = ""
+        if sell_series and sell_pieces:
+            modes = (f'<div class="stock-mode" role="radiogroup" aria-label="{E(u["sale"])}"><label><input type="radio" name="mode-{E(p["id"])}" value="series" checked> {E(u["mode_series"])}</label>'
+                     f'<label><input type="radio" name="mode-{E(p["id"])}" value="sizes"> {E(u["mode_sizes"])}</label></div>')
+        default_mode = "series" if sell_series else "sizes"
+        series_panel = (f'<div class="stock-qty" data-panel="series"{"" if default_mode == "series" else " hidden"}><label>{E(u["qty_series"])} <small>({E(u["min"])} {p.get("min_series",1)})</small>'
+                        f'<span class="stepper"><button type="button" data-step="-1" aria-label="-">−</button><input type="number" min="0" step="1" inputmode="numeric" value="0" data-series-qty aria-label="{E(u["qty_series"])}">'
+                        f'<button type="button" data-step="1" aria-label="+">+</button></span></label></div>') if sell_series else ""
+        size_inputs = "".join(f'<label><span>{E(s)}</span><input type="number" min="0" step="1" inputmode="numeric" value="0" data-size="{E(s)}"></label>' for s in p["sizes"])
+        sizes_panel = (f'<div class="stock-sizes-wrap" data-panel="sizes"{"" if default_mode == "sizes" else " hidden"}><p class="stock-sizes__hint">{E(u["sizes_hint"].format(n=p.get("min_pieces", 10)))}</p>'
+                       f'<div class="stock-sizes">{size_inputs}</div></div>') if sell_pieces else ""
+        out.append(f'''<article class="stock-card" id="{E(p["id"])}" data-cat="{E(slug(L(p, "category", lang)))}" data-mode="{default_mode}" data-product='{E(json.dumps(payload, ensure_ascii=False))}'>
 <div class="stock-card__media"><img src="{E(prefix + c0["image"])}" alt="{E(name)} – {E(L(c0, "name", lang))}" width="561" height="701" loading="lazy" decoding="async"><span class="stock-status" data-status="{E(c0.get("status","stokta"))}">{E(u["status"][c0.get("status","stokta")])}</span></div>
 <div class="stock-card__body">
 <p class="stock-card__cat">{E(L(p, "category", lang))}</p>
 <h2>{E(name)}</h2>
 {price}
-<p class="stock-card__desc">{E(desc)}</p>
-<dl class="stock-card__specs">{fabric_row}<div><dt>{E(u["sizes"])}</dt><dd>{E(" · ".join(p["sizes"]))}</dd></div><div><dt>{E(u["series"])}</dt><dd>{E(series_txt)} = {pieces} {E(u["pieces"])}</dd></div></dl>
+{f'<p class="stock-card__desc">{E(desc)}</p>' if desc else ""}
+<dl class="stock-card__specs">{"".join(rows)}</dl>
 <div class="stock-card__colors"><span>{E(u["color"])}: <strong data-color-name>{E(L(c0, "name", lang))}</strong></span><div class="swatches">{sw}</div></div>
-{order}
+<div class="stock-order">
+{modes}{series_panel}{sizes_panel}
+<p class="stock-order__sum" data-sum></p>
+<button type="button" class="btn stock-ask" data-send>{E(u["ask"])}</button>
+</div>
 </div>
 </article>''')
     out.append("</div></section>")
@@ -234,16 +278,16 @@ LAYOUT = {
 
 LAYOUT_SIMPLE = {
     "tr": {
-        "lead": "Hazır stoklarımızdaki ürünleri renk ve bedenleriyle inceleyin. İlgilendiğiniz ürün için WhatsApp’tan bize yazın; stok, fiyat ve teslim bilgisini hemen iletelim.",
+        "lead": "Hazır stoklarımızdaki ürünleri renk ve bedenleriyle inceleyin. Seri ya da beden bazında adetleri seçip WhatsApp’tan gönderin; stok ve teslim bilgisiyle hemen dönüş yapalım.",
         "steps": [("Ürünü inceleyin", "Renklere dokunarak fotoğrafları ve stok durumunu görün."),
-                  ("WhatsApp’tan sorun", "“WhatsApp’tan Sor” butonu seçtiğiniz ürün ve renkle hazır bir mesaj açar."),
+                  ("Adetleri girin, gönderin", "Seri ya da beden bazında adetleri girin; “WhatsApp’tan Gönder” seçiminizle hazır bir mesaj açar."),
                   ("Hızlıca teslim alın", "Ürünler hazır olduğu için üretim süresi beklemeden siparişinizi hazırlarız.")],
         "how": "Nasıl sipariş verilir?",
     },
     "en": {
-        "lead": "Browse the products in our ready stock by colour and size. Message us on WhatsApp about the product you’re interested in and we’ll send stock, price and delivery details right away.",
+        "lead": "Browse the products in our ready stock by colour and size. Choose quantities by pack or by size and send them via WhatsApp; we’ll get back to you right away with stock and delivery details.",
         "steps": [("Browse the product", "Tap the colours to see photos and stock status."),
-                  ("Ask on WhatsApp", "The “Ask on WhatsApp” button opens a ready message with the product and colour you picked."),
+                  ("Enter quantities and send", "Enter quantities by pack or by size; “Send via WhatsApp” opens a ready message with your selection."),
                   ("Receive it quickly", "Since the products are ready, we prepare your order without production lead time.")],
         "how": "How to order",
     },
@@ -263,7 +307,7 @@ EMPTY = {
 }
 
 def relayout(s, lang, empty=False):
-    lt = EMPTY[lang] if empty else (LAYOUT if ORDER_LIST else LAYOUT_SIMPLE)[lang]
+    lt = EMPTY[lang] if empty else LAYOUT_SIMPLE[lang]
     s = re.sub(r'(<h1>[^<]*</h1>\s*<p class="faq-lead">)[^<]*(</p>)', lambda m: m.group(1) + E(lt["lead"]) + m.group(2), s, count=1)
     s = re.sub(r'<div class="stock-steps">(?:(?!<h2 class="stock-how">).)*?</div>\s*</div>\s*(?=(?:<!--[^>]*-->\s*)?(?:' + re.escape(START) + r'|<div class="stock-grid"))', "", s, count=1, flags=re.S)
     steps = "".join(f'<div><span>0{i}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i, (a, b) in enumerate(lt["steps"], 1))
@@ -297,7 +341,7 @@ def inject(path, data, lang, prefix, page_url, draft=False):
     s = re.sub(r'<script type="application/ld\+json" data-stock-ld>.*?</script>', "", s, flags=re.S)
     s = s.replace("</head>", jsonld(data, lang, page_url) + "</head>", 1)
     if 'src="' + prefix + 'js/stock.js' not in s:
-        s = s.replace("</body>", f'<script src="{prefix}js/stock.js?v=3" defer></script></body>', 1)
+        s = s.replace("</body>", f'<script src="{prefix}js/stock.js?v=4" defer></script></body>', 1)
     if draft:
         if 'name="robots"' not in s:
             s = s.replace("</head>", '<meta name="robots" content="noindex, nofollow"></head>', 1)

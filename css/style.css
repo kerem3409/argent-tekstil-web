@@ -1171,3 +1171,8 @@ html.intro-active, body.intro-active { overflow: hidden; }
 .stock-order--ask { border-top: 1px solid var(--line); }
 .stock-ask { width: 100%; background: #117a43; border-color: #117a43; }
 .stock-ask:hover { background: #0d6236; border-color: #0d6236; }
+.stock-sizes-wrap[hidden], .stock-qty[hidden] { display: none; }
+.stock-sizes__hint { margin: 0 0 8px; color: var(--muted) !important; font-size: .82rem; }
+.stock-order__sum.is-warn { color: #9a5a00 !important; }
+.stock-catalog .stock-grid { align-items: start; }
+.stock-card__media img { max-height: 640px; }

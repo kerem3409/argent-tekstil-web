@@ -2,33 +2,87 @@
   "_aciklama": "ÖRNEK VERİ - sadece taslak önizleme (taslak-stok.html) için. Gerçek ürünler panelden data/stok.json dosyasına girilir.",
   "products": [
     {
-      "active": true, "name": "Polo Yaka Tişört", "category": "tisort", "price": 185,
+      "active": true,
+      "name": "Polo Yaka Tişört",
+      "category": "tisort",
+      "price": 185,
       "description": "Pike kumaş, düğmeli pat, yırtmaçlı etek. Personel ve mağaza kullanımına uygun.",
-      "fabric": "%100 pamuk pike", "gsm": "220 gr/m²", "series": "S1 M2 L2 XL1 XXL1", "min_series": 1,
+      "fabric": "%100 pamuk pike",
+      "gsm": "220 gr/m²",
+      "series": "S1 M2 L2 XL1 XXL1",
+      "min_series": 1,
       "colors": [
-        {"color": "lacivert", "status": "stokta", "image": "/assets/images/products/polo-yaka/polo-front.webp"},
-        {"color": "beyaz", "status": "az", "image": "/assets/images/products/polo-yaka/polo-detail-1.webp"},
-        {"color": "siyah", "status": "tukendi", "image": "/assets/images/products/polo-yaka/polo-back.webp"}
+        {
+          "status": "stokta",
+          "image": "/assets/images/products/polo-yaka/polo-front.webp",
+          "name": "Lacivert"
+        },
+        {
+          "status": "az",
+          "image": "/assets/images/products/polo-yaka/polo-detail-1.webp",
+          "name": "Beyaz"
+        },
+        {
+          "status": "tukendi",
+          "image": "/assets/images/products/polo-yaka/polo-back.webp",
+          "name": "Siyah"
+        }
       ],
-      "name_en": "Polo Shirt", "description_en": "Piqué fabric, buttoned placket, side vents."
+      "name_en": "Polo Shirt",
+      "description_en": "Piqué fabric, buttoned placket, side vents.",
+      "sell_series": true,
+      "sell_pieces": true,
+      "min_pieces": 10
     },
     {
-      "active": true, "name": "Sıfır Yaka Tişört", "category": "tisort", "price": 120,
+      "active": true,
+      "name": "Sıfır Yaka Tişört",
+      "category": "tisort",
+      "price": 120,
       "description": "Penye kumaş, ribanalı yaka. Baskı ve nakış için uygun.",
-      "fabric": "%100 pamuk penye", "gsm": "160 gr/m²", "series": "S1 M2 L2 XL1", "min_series": 2,
+      "fabric": "%100 pamuk penye",
+      "gsm": "160 gr/m²",
+      "series": "S1 M2 L2 XL1",
+      "min_series": 2,
       "colors": [
-        {"color": "ekru", "status": "stokta", "image": "/assets/images/products/sifir-yaka/sifir-yaka-front.webp"},
-        {"color": "antrasit", "status": "stokta", "image": "/assets/images/products/sifir-yaka/sifir-yaka-back.webp"}
-      ]
+        {
+          "status": "stokta",
+          "image": "/assets/images/products/sifir-yaka/sifir-yaka-front.webp",
+          "name": "Ekru"
+        },
+        {
+          "status": "stokta",
+          "image": "/assets/images/products/sifir-yaka/sifir-yaka-back.webp",
+          "name": "Antrasit"
+        }
+      ],
+      "sell_series": true,
+      "sell_pieces": false,
+      "min_pieces": 10
     },
     {
-      "active": true, "name": "Kapüşonlu Sweatshirt", "category": "sweatshirt",
+      "active": true,
+      "name": "Kapüşonlu Sweatshirt",
+      "category": "sweatshirt",
       "description": "Üç iplik, şardonlu. Kanguru cep, kordonlu kapüşon.",
-      "fabric": "3 iplik şardonlu", "series": "S1 M2 L2 XL1", "min_series": 1,
+      "fabric": "3 iplik şardonlu",
+      "series": "S1 M2 L2 XL1",
+      "min_series": 1,
       "colors": [
-        {"color": "gri-melanj", "status": "stokta", "image": "/assets/images/products/hoodie/hoodie-front.webp"},
-        {"color": "ozel", "custom_name": "Vizon", "status": "az", "image": ""}
-      ]
+        {
+          "status": "stokta",
+          "image": "/assets/images/products/hoodie/hoodie-front.webp",
+          "name": "Gri Melanj"
+        },
+        {
+          "status": "az",
+          "image": "",
+          "name": "Vizon"
+        }
+      ],
+      "sell_series": false,
+      "sell_pieces": true,
+      "min_pieces": 12
     }
   ]
 }
