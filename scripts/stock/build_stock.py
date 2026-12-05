@@ -157,7 +157,7 @@ def normalize(data):
             print("  ! renk yok, atlandı:", p.get("name")); continue
         out["products"].append({
             "id": pid, "name": p["name"], "name_en": p.get("name_en") or "", "category": cat[0], "category_en": cat[1],
-            "price": p.get("price") or None, "description": p.get("description") or "", "description_en": p.get("description_en") or "",
+            "price": (p.get("price") or None) if p.get("show_price") is True else None, "description": p.get("description") or "", "description_en": p.get("description_en") or "",
             "fabric": p.get("fabric") or "", "gsm": p.get("gsm") or "", "sizes": sizes, "series": series,
             "min_series": int(p.get("min_series") or 1), "colors": colors,
             "sell_series": p.get("sell_series") is not False, "sell_pieces": p.get("sell_pieces") is not False,

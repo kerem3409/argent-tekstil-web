@@ -41,7 +41,12 @@ content:
           - name: price
             label: Adet fiyatı (₺, KDV hariç)
             type: number
-            description: Boş bırakırsanız fiyat yerine "Fiyat için sorun" yazar.
+            description: Fiyatı girin; sitede görünmesi için aşağıdaki "Fiyatı sitede göster"i açın.
+          - name: show_price
+            label: Fiyatı sitede göster
+            type: boolean
+            default: false
+            description: Kapalıysa fiyat gizlenir, ürün "Fiyat için sorun" olarak görünür.
           - name: description
             label: Kısa açıklama
             type: text
