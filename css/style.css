@@ -1312,3 +1312,7 @@ body.dialog-open { overflow: hidden; }
 
 /* Mobilde alttaki Hemen Ara / WhatsApp çubuğuyla tekrar eden düğmeler gizlenir */
 @media (max-width: 768px) { .hide-mobile { display: none !important; } }
+
+/* Ana sayfa üst görsel: süreç çizimi kırpılmadan tam görünsün */
+.home-hero__media--illus { align-self: center; background: #f3efe7; }
+.home-hero__media--illus img { min-height: 0 !important; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
