@@ -20,14 +20,14 @@ UI = {
         "color": "Renk", "sizes": "Bedenler", "series": "1 seri", "pieces": "adet", "fabric": "Kumaş",
         "mode_series": "Seri ile", "mode_sizes": "Beden beden", "qty_series": "Seri adedi",
         "min": "Minimum", "add": "Listeye Ekle", "soldout": "Bu renk tükendi",
-        "list_title": "Sipariş Talebi", "cats": "Ürün kategorileri", "catalog": "Stoktaki ürünler",
+        "list_title": "Sipariş Talebi", "ask_price": "Fiyat için sorun", "cats": "Ürün kategorileri", "catalog": "Stoktaki ürünler",
     },
     "en": {
         "all": "All", "per_piece": "/ piece", "status": {"stokta": "In stock", "az": "Low stock", "tukendi": "Sold out"},
         "color": "Colour", "sizes": "Sizes", "series": "1 pack", "pieces": "pcs", "fabric": "Fabric",
         "mode_series": "By pack", "mode_sizes": "By size", "qty_series": "Number of packs",
         "min": "Minimum", "add": "Add to List", "soldout": "This colour is sold out",
-        "list_title": "Order Request", "cats": "Product categories", "catalog": "Products in stock",
+        "list_title": "Order Request", "ask_price": "Price on request", "cats": "Product categories", "catalog": "Products in stock",
     },
 }
 
@@ -41,6 +41,94 @@ def slug(s):
 
 def L(p, key, lang):
     return p.get(f"{key}_en") if lang == "en" and p.get(f"{key}_en") else p.get(key, "")
+
+COLORS = {
+    "siyah": ("Siyah", "Black", "#151515"), "beyaz": ("Beyaz", "White", "#f7f7f5"), "ekru": ("Ekru", "Ecru", "#e9e1cf"),
+    "lacivert": ("Lacivert", "Navy", "#1f2a44"), "saks": ("Saks Mavisi", "Royal Blue", "#2a5fb0"),
+    "bebek-mavisi": ("Bebek Mavisi", "Baby Blue", "#a9c9e8"), "gri-melanj": ("Gri Melanj", "Grey Melange", "#a7a9ac"),
+    "antrasit": ("Antrasit", "Anthracite", "#3a3b3d"), "bordo": ("Bordo", "Burgundy", "#6d1f2e"), "kirmizi": ("Kırmızı", "Red", "#c62a2f"),
+    "haki": ("Haki", "Khaki", "#8a7f5a"), "zeytin": ("Zeytin Yeşili", "Olive", "#5d6339"), "yesil": ("Yeşil", "Green", "#2f7a46"),
+    "bej": ("Bej", "Beige", "#d8c7a8"), "kahverengi": ("Kahverengi", "Brown", "#6b4a33"), "sari": ("Sarı", "Yellow", "#f2c230"),
+    "turuncu": ("Turuncu", "Orange", "#e8772e"), "pembe": ("Pembe", "Pink", "#efa7bd"), "lila": ("Lila", "Lilac", "#b9a3d6"),
+    "mor": ("Mor", "Purple", "#5c3b8a"),
+}
+CATS = {"tisort": ("Tişört", "T-Shirts"), "sweatshirt": ("Sweatshirt", "Sweatshirts"), "alt-giyim": ("Alt Giyim", "Bottoms"),
+        "takim": ("Takım", "Sets"), "personel": ("Personel Kıyafeti", "Workwear"), "diger": ("Diğer", "Other")}
+PLACEHOLDER = "assets/images/products/polo-yaka/polo-front.webp"
+
+def parse_series(txt):
+    sizes, series = [], {}
+    for tok in re.findall(r"([0-9]*[A-Za-zÇĞİÖŞÜçğıöşü][A-Za-z0-9ÇĞİÖŞÜçğıöşü/.\-]*)\s*[:=x×]?\s*(\d+)", str(txt or "")):
+        size, n = tok[0].upper(), int(tok[1])
+        if size not in series:
+            sizes.append(size)
+        series[size] = series.get(size, 0) + n
+    return sizes, series
+
+def optimise(img):
+    """Yüklenen fotoğrafı 900px genişliğe küçültüp webp olarak kaydeder; site yolunu döndürür."""
+    if not img:
+        return PLACEHOLDER
+    rel = img.lstrip("/")
+    src = os.path.join(ROOT, rel)
+    if not os.path.exists(src):
+        print("  ! fotoğraf bulunamadı:", rel)
+        return PLACEHOLDER
+    if "/opt/" in rel or (rel.endswith(".webp") and not rel.startswith("assets/images/stok/")):
+        return rel
+    try:
+        from PIL import Image, ImageOps
+        try:
+            import pillow_heif; pillow_heif.register_heif_opener()
+        except Exception:
+            pass
+        base = re.sub(r"[^a-z0-9-]", "-", os.path.splitext(os.path.basename(rel))[0].lower()).strip("-") or "foto"
+        out_rel = f"assets/images/stok/opt/{base}-{int(os.path.getmtime(src))}.webp"
+        out = os.path.join(ROOT, out_rel)
+        if not os.path.exists(out):
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+            if im.width > 900:
+                im = im.resize((900, round(im.height * 900 / im.width)), Image.LANCZOS)
+            im.save(out, "WEBP", quality=82, method=6)
+        return out_rel
+    except Exception as e:
+        print("  ! fotoğraf işlenemedi:", rel, e)
+        return rel
+
+def normalize(data):
+    """Panelin (Pages CMS) kaydettiği formatı katalog formatına çevirir. Eski/örnek format da kabul edilir."""
+    out = {"currency": "TRY", "price_note": "KDV hariç", "price_note_en": "excl. VAT", "products": []}
+    used = set()
+    for p in data.get("products", []) or []:
+        if p.get("active") is False or not p.get("name"):
+            continue
+        if "sizes" in p and isinstance(p.get("series"), dict):
+            out["products"].append(p); continue
+        sizes, series = parse_series(p.get("series"))
+        if not sizes:
+            print("  ! seri dağılımı okunamadı:", p.get("name")); continue
+        pid = slug(p["name"]) or "urun"
+        while pid in used:
+            pid += "-2"
+        used.add(pid)
+        cat = CATS.get(p.get("category") or "diger", CATS["diger"])
+        colors = []
+        for c in p.get("colors") or []:
+            key = c.get("color") or "ozel"
+            tr, en, hx = COLORS.get(key, (c.get("custom_name") or "Özel renk", c.get("custom_name") or "Custom", "#c9c4b8"))
+            if key == "ozel" and c.get("custom_name"):
+                tr = en = c["custom_name"]
+            colors.append({"name": tr, "name_en": en, "hex": hx, "status": c.get("status") or "stokta", "image": optimise(c.get("image"))})
+        if not colors:
+            print("  ! renk yok, atlandı:", p.get("name")); continue
+        out["products"].append({
+            "id": pid, "name": p["name"], "name_en": p.get("name_en") or "", "category": cat[0], "category_en": cat[1],
+            "price": p.get("price") or None, "description": p.get("description") or "", "description_en": p.get("description_en") or "",
+            "fabric": p.get("fabric") or "", "gsm": p.get("gsm") or "", "sizes": sizes, "series": series,
+            "min_series": int(p.get("min_series") or 1), "colors": colors,
+        })
+    return out
 
 def render(data, lang, prefix):
     u = UI[lang]
@@ -73,8 +161,11 @@ def render(data, lang, prefix):
             for i, c in enumerate(colors))
         size_inputs = "".join(
             f'<label><span>{E(s)}</span><input type="number" min="0" step="1" inputmode="numeric" value="0" data-size="{E(s)}"></label>' for s in p["sizes"])
+        fab = " · ".join(x for x in [L(p, "fabric", lang), p.get("gsm", "")] if x)
+        fabric_row = f'<div><dt>{E(u["fabric"])}</dt><dd>{E(fab)}</dd></div>' if fab else ""
         series_txt = " · ".join(f'{s} {p["series"].get(s, 0)}' for s in p["sizes"])
-        price = f'<p class="stock-card__price"><strong>{E(fmt_price(p["price"], lang))}</strong> {E(u["per_piece"])} <span>{E(note)}</span></p>' if p.get("price") else ""
+        price = (f'<p class="stock-card__price"><strong>{E(fmt_price(p["price"], lang))}</strong> {E(u["per_piece"])} <span>{E(note)}</span></p>'
+                 if p.get("price") else f'<p class="stock-card__price"><span>{E(u["ask_price"])}</span></p>')
         out.append(f'''<article class="stock-card" id="{E(p["id"])}" data-cat="{E(slug(L(p, "category", lang)))}" data-product='{E(json.dumps(payload, ensure_ascii=False))}'>
 <div class="stock-card__media"><img src="{E(prefix + c0["image"])}" alt="{E(name)} – {E(L(c0, "name", lang))}" width="561" height="701" loading="lazy" decoding="async"><span class="stock-status" data-status="{E(c0.get("status","stokta"))}">{E(u["status"][c0.get("status","stokta")])}</span></div>
 <div class="stock-card__body">
@@ -82,7 +173,7 @@ def render(data, lang, prefix):
 <h2>{E(name)}</h2>
 {price}
 <p class="stock-card__desc">{E(desc)}</p>
-<dl class="stock-card__specs"><div><dt>{E(u["fabric"])}</dt><dd>{E(L(p, "fabric", lang))}{(" · " + E(p["gsm"])) if p.get("gsm") else ""}</dd></div><div><dt>{E(u["sizes"])}</dt><dd>{E(" · ".join(p["sizes"]))}</dd></div><div><dt>{E(u["series"])}</dt><dd>{E(series_txt)} = {pieces} {E(u["pieces"])}</dd></div></dl>
+<dl class="stock-card__specs">{fabric_row}<div><dt>{E(u["sizes"])}</dt><dd>{E(" · ".join(p["sizes"]))}</dd></div><div><dt>{E(u["series"])}</dt><dd>{E(series_txt)} = {pieces} {E(u["pieces"])}</dd></div></dl>
 <div class="stock-card__colors"><span>{E(u["color"])}: <strong data-color-name>{E(L(c0, "name", lang))}</strong></span><div class="swatches">{sw}</div></div>
 <div class="stock-order">
 <div class="stock-mode" role="radiogroup"><label><input type="radio" name="mode-{E(p["id"])}" value="series" checked> {E(u["mode_series"])}</label><label><input type="radio" name="mode-{E(p["id"])}" value="sizes"> {E(u["mode_sizes"])}</label></div>
@@ -130,15 +221,40 @@ LAYOUT = {
     },
 }
 
-def relayout(s, lang):
-    lt = LAYOUT[lang]
+EMPTY = {
+    "tr": {"lead": "Üretim süresini beklemek istemeyen işletmeler ve mağazalar için hazır stoklarımızdan satış yapıyoruz. Stoklarımız sürekli değiştiği için güncel ürün, renk ve beden durumunu size anlık olarak iletiyoruz.",
+           "steps": [("Bize yazın", "İhtiyacınız olan ürün grubunu ve yaklaşık adedi WhatsApp’tan veya telefonla iletin."),
+                     ("Güncel listeyi alın", "Stokta bulunan ürünleri renk, beden ve adet bilgisiyle size gönderelim."),
+                     ("Hızlıca teslim alın", "Ürünler hazır olduğu için üretim süresi beklemeden siparişinizi hazırlayalım.")],
+           "how": "Nasıl çalışır?"},
+    "en": {"lead": "For businesses and retailers who don’t want to wait for production, we sell from ready stock. As our stock changes constantly, we share the current products, colours and sizes with you directly.",
+           "steps": [("Contact us", "Send us the product group you need and the approximate quantity via WhatsApp or phone."),
+                     ("Get the current list", "We’ll send you the items in stock with colour, size and quantity details."),
+                     ("Receive it quickly", "Since the products are ready, we prepare your order without production lead time.")],
+           "how": "How it works"},
+}
+
+def relayout(s, lang, empty=False):
+    lt = EMPTY[lang] if empty else LAYOUT[lang]
     s = re.sub(r'(<h1>[^<]*</h1>\s*<p class="faq-lead">)[^<]*(</p>)', lambda m: m.group(1) + E(lt["lead"]) + m.group(2), s, count=1)
-    s = re.sub(r'<div class="stock-steps">.*?</div>\s*</div>\s*(?=' + re.escape(START) + r'|<div class="stock-grid")', "", s, count=1, flags=re.S)
+    s = re.sub(r'<div class="stock-steps">(?:(?!<h2 class="stock-how">).)*?</div>\s*</div>\s*(?=(?:<!--[^>]*-->\s*)?(?:' + re.escape(START) + r'|<div class="stock-grid"))', "", s, count=1, flags=re.S)
     steps = "".join(f'<div><span>0{i}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i, (a, b) in enumerate(lt["steps"], 1))
     block = f'<h2 class="stock-how">{E(lt["how"])}</h2><div class="stock-steps">{steps}</div>'
     s = re.sub(r'<h2 class="stock-how">.*?</div></div>', "", s, count=1, flags=re.S)
     s = s.replace(END, END + block, 1)
     return s
+
+def clear(path, lang, prefix):
+    """Ürün yoksa katalogu kaldırır, sayfayı ilk hâline döndürür."""
+    s = open(path, encoding="utf8").read()
+    s = re.sub(r'<!-- (STOK LİSTESİ|STOCK)[^>]*-->\s*', "", s)
+    if START not in s:
+        s = re.sub(r'<div class="stock-grid" hidden></div>', START + END, s, count=1)
+    s = re.sub(re.escape(START) + r".*?" + re.escape(END), START + END, s, flags=re.S)
+    s = relayout(s, lang, empty=True)
+    s = re.sub(r'<script type="application/ld\+json" data-stock-ld>.*?</script>', "", s, flags=re.S)
+    s = re.sub(r'<script src="[^"]*js/stock\.js[^"]*" defer></script>', "", s)
+    open(path, "w", encoding="utf8").write(s)
 
 def inject(path, data, lang, prefix, page_url, draft=False):
     s = open(path, encoding="utf8").read()
@@ -166,7 +282,7 @@ def inject(path, data, lang, prefix, page_url, draft=False):
 def main():
     draft = "--draft" in sys.argv
     if draft:
-        data = json.load(open(os.path.join(ROOT, "data", "stok-ornek.json"), encoding="utf8"))
+        data = normalize(json.load(open(os.path.join(ROOT, "data", "stok-ornek.json"), encoding="utf8")))
         src = open(os.path.join(ROOT, "stoklu-urunler.html"), encoding="utf8").read()
         src = re.sub(re.escape(START) + r".*?" + re.escape(END), '<div class="stock-grid" hidden></div>', src, flags=re.S)
         out = os.path.join(ROOT, "taslak-stok.html")
@@ -174,8 +290,13 @@ def main():
         inject(out, data, "tr", "", SITE + "taslak-stok.html", draft=True)
         print("taslak yazıldı:", out)
         return
-    data = json.load(open(os.path.join(ROOT, "data", "stok.json"), encoding="utf8"))
+    data = normalize(json.load(open(os.path.join(ROOT, "data", "stok.json"), encoding="utf8")))
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "i18n", "make_en.py")], check=True, stdout=subprocess.DEVNULL)
+    if not data["products"]:
+        clear(os.path.join(ROOT, "stoklu-urunler.html"), "tr", "")
+        clear(os.path.join(ROOT, "en", "stock-products.html"), "en", "../")
+        print("stokta yayında ürün yok; sayfa bilgi sayfası olarak bırakıldı")
+        return
     inject(os.path.join(ROOT, "stoklu-urunler.html"), data, "tr", "", SITE + "stoklu-urunler.html")
     inject(os.path.join(ROOT, "en", "stock-products.html"), data, "en", "../", SITE + "en/stock-products.html")
     print("katalog güncellendi:", len(data["products"]), "ürün")

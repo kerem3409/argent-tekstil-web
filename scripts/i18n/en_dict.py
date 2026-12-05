@@ -1,4 +1,13 @@
 T = {
+'Nasıl çalışır?': 'How it works',
+'Nasıl sipariş verilir?': 'How to order',
+'Hazır stoklarımızdaki ürünleri renk ve bedenleriyle inceleyin, istediklerinizi listeye ekleyip bize gönderin. Stok ve teslim bilgisiyle size hemen dönüş yapalım.': 'Browse the products in our ready stock by colour and size, add what you need to your list and send it to us. We’ll get back to you right away with stock and delivery details.',
+'Ürünü seçin': 'Choose a product',
+'Rengi seçin; seri ya da beden bazında adedi belirleyin.': 'Pick a colour and set the quantity by pack or by size.',
+'Listeye ekleyin': 'Add to your list',
+'İstediğiniz kadar ürün ve rengi aynı sipariş talebine ekleyin.': 'Add as many products and colours as you like to one order request.',
+'Talebinizi gönderin': 'Send your request',
+'Liste WhatsApp veya e-postayla bize ulaşır; stok ve teslim bilgisiyle size dönüş yaparız.': 'Your list reaches us via WhatsApp or email, and we get back to you with stock and delivery details.',
 'Haritayı Göster': 'Show Map',
 'Harita Google tarafından yüklenir ve Google çerezleri kullanılabilir.': 'The map is loaded by Google and Google may set cookies.',
 'Ayrıntılar': 'Details',

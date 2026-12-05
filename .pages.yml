@@ -1,0 +1,120 @@
+# Pages CMS (https://app.pagescms.org) – Argent Tekstil stok paneli
+media:
+  - name: stok
+    label: Stok fotoğrafları
+    input: assets/images/stok
+    output: /assets/images/stok
+    extensions: [jpg, jpeg, png, webp, heic]
+
+content:
+  - name: stok
+    label: Stoklu Ürünler
+    type: file
+    path: data/stok.json
+    fields:
+      - name: products
+        label: Ürünler
+        type: object
+        list: true
+        fields:
+          - name: active
+            label: Sitede göster
+            type: boolean
+            default: true
+            description: Kapatırsanız ürün siteden kaldırılır ama silinmez.
+          - name: name
+            label: Ürün adı
+            type: string
+            required: true
+          - name: category
+            label: Kategori
+            type: select
+            required: true
+            options:
+              values:
+                - { value: tisort, label: Tişört }
+                - { value: sweatshirt, label: Sweatshirt }
+                - { value: alt-giyim, label: Alt Giyim }
+                - { value: takim, label: Takım }
+                - { value: personel, label: Personel Kıyafeti }
+                - { value: diger, label: Diğer }
+          - name: price
+            label: Adet fiyatı (₺, KDV hariç)
+            type: number
+            description: Boş bırakırsanız fiyat yerine "Fiyat için sorun" yazar.
+          - name: description
+            label: Kısa açıklama
+            type: text
+          - name: fabric
+            label: Kumaş
+            type: string
+            description: Örnek - %100 pamuk penye
+          - name: gsm
+            label: Gramaj
+            type: string
+            description: Örnek - 180 gr/m²
+          - name: series
+            label: Seri dağılımı
+            type: string
+            required: true
+            description: Bedenler ve 1 serideki adetleri. Örnek - S1 M2 L2 XL1 XXL1
+          - name: min_series
+            label: Minimum sipariş (seri)
+            type: number
+            default: 1
+          - name: colors
+            label: Renkler
+            type: object
+            list: true
+            fields:
+              - name: color
+                label: Renk
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: siyah, label: Siyah }
+                    - { value: beyaz, label: Beyaz }
+                    - { value: ekru, label: Ekru }
+                    - { value: lacivert, label: Lacivert }
+                    - { value: saks, label: Saks Mavisi }
+                    - { value: bebek-mavisi, label: Bebek Mavisi }
+                    - { value: gri-melanj, label: Gri Melanj }
+                    - { value: antrasit, label: Antrasit }
+                    - { value: bordo, label: Bordo }
+                    - { value: kirmizi, label: Kırmızı }
+                    - { value: haki, label: Haki }
+                    - { value: zeytin, label: Zeytin Yeşili }
+                    - { value: yesil, label: Yeşil }
+                    - { value: bej, label: Bej }
+                    - { value: kahverengi, label: Kahverengi }
+                    - { value: sari, label: Sarı }
+                    - { value: turuncu, label: Turuncu }
+                    - { value: pembe, label: Pembe }
+                    - { value: lila, label: Lila }
+                    - { value: mor, label: Mor }
+                    - { value: ozel, label: Diğer (aşağıya yazın) }
+              - name: custom_name
+                label: Renk adı (sadece 'Diğer' seçtiyseniz)
+                type: string
+              - name: status
+                label: Stok durumu
+                type: select
+                required: true
+                default: stokta
+                options:
+                  values:
+                    - { value: stokta, label: Stokta }
+                    - { value: az, label: Az kaldı }
+                    - { value: tukendi, label: Tükendi }
+              - name: image
+                label: Fotoğraf
+                type: image
+                options:
+                  media: stok
+          - name: name_en
+            label: İngilizce ad (isteğe bağlı)
+            type: string
+          - name: description_en
+            label: İngilizce açıklama (isteğe bağlı)
+            type: text
