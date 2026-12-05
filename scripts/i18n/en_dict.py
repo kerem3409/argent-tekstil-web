@@ -659,4 +659,10 @@ T = {
 "Baştan Sona Tekstil Üretimi": "End-to-End Textile Manufacturing",
 "Markalara, e-ticaret satıcılarına, işletmelere ve tekstil sektöründeki firmalara üretim yapıyoruz. Kalıp hazırlama, kumaş ve aksesuar seçimi, numune geliştirme, kesim, dikim, baskı, nakış, ütü ve paketleme süreçlerini yönetiyoruz.": "We manufacture for brands, e-commerce sellers, businesses and companies in the textile industry. We manage pattern making, fabric and trim selection, sample development, cutting, sewing, printing, embroidery, ironing and packaging.",
 "Efeler / Aydın’daki kendi üretim tesisimizde, aylık 15.000 adet kapasiteyle, ihtiyacınıza göre komple üretim veya fason üretim hizmeti sunuyoruz.": "At our own production facility in Efeler, Aydın, with a monthly capacity of 15,000 pieces, we offer full-package or cut-make-trim (CMT) production to suit your needs.",
+"Aksesuar araştırması: fermuar, kordon, etiket, yıkama talimatı, düğme": "Trim research: zips, drawcords, labels, care labels, buttons",
+"Dikimi ve uygulamaları tamamlanan ürünler, paketlemeden önce kontrol edilir. Ölçüsü, dikişi veya görünümü onaylanan numuneyle uyuşmayan ürün paketlemeye geçmez.": "Once sewing and applications are complete, products are checked before packaging. Any item whose measurements, stitching or appearance do not match the approved sample does not move on to packaging.",
+"Ölçü kontrolü": "Measurement check",
+"Dikiş ve görünüm kontrolü": "Stitching and appearance check",
+"Nakış ve baskı uygulamalarının kontrolü": "Embroidery and print check",
+"Kalite kontrol": "Quality control",
 }
