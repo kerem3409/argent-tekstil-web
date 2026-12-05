@@ -1245,3 +1245,11 @@ body.dialog-open { overflow: hidden; }
 .product-dialog .product-gallery-card { grid-template-areas: "view title" "view specs" "view note" "view info" "view ."; }
 .product-dialog .product-specs > div { grid-template-columns: 130px minmax(0, 1fr); }
 @media (max-width: 768px) { .product-dialog .product-gallery-card { grid-template-areas: "title" "view" "specs" "note" "info"; } .product-dialog .product-specs > div { grid-template-columns: 110px minmax(0, 1fr); } }
+.products-compact .product-gallery-card[hidden] { display: none; }
+.product-stock-box { grid-area: stock; margin: 0 0 16px; padding: 14px 16px; border: 1px solid #b9dcc5; border-radius: 8px; background: #eef7f1; color: #0d5c32; font-size: .88rem; line-height: 1.5; }
+.product-stock-box strong { display: block; margin-bottom: 4px; font-size: .95rem; }
+.product-stock-box p { margin: 0 0 6px; color: #0d5c32 !important; }
+.product-stock-box a { display: inline-block; margin-bottom: 4px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.product-dialog .product-gallery-card { grid-template-areas: "view title" "view stock" "view specs" "view note" "view info" "view ."; }
+.product-card-stock { z-index: 1; }
+@media (max-width: 768px) { .product-dialog .product-gallery-card { grid-template-areas: "title" "stock" "view" "specs" "note" "info"; } .product-stock-box { margin-top: 4px; } }

@@ -38,6 +38,23 @@ content:
                 - { value: takim, label: Takım }
                 - { value: personel, label: Personel Kıyafeti }
                 - { value: diger, label: Diğer }
+          - name: model
+            label: Hangi modele ait?
+            type: select
+            description: Ürünlerimiz sayfasında bu modelin kartında "Stokta" etiketi çıkar. Listede yoksa boş bırakın.
+            options:
+              values:
+                - { value: polo-yaka, label: Polo Yaka Tişört }
+                - { value: sifir-yaka, label: Sıfır Yaka Tişört }
+                - { value: hoodie, label: Hoodie }
+                - { value: sifir-yaka-sweatshirt, label: Sıfır Yaka Sweatshirt }
+                - { value: fermuarli-sweatshirt, label: Fermuarlı Sweatshirt }
+                - { value: esofman-alti, label: Eşofman Altı }
+                - { value: jogger, label: Jogger }
+                - { value: sort, label: Şort }
+                - { value: sortlu-takim, label: Şortlu Takım }
+                - { value: sweatshirt-takim, label: Sweatshirt Takım }
+                - { value: ust-alt-takim, label: Üst + Alt Takım }
           - name: price
             label: Adet fiyatı (₺, KDV hariç)
             type: number

@@ -12,6 +12,7 @@ import html, json, os, re, subprocess, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = "https://argenttekstil.com/"
 E = lambda s: html.escape(str(s), quote=True)
+PRODUCTS_JS_V = 3
 START, END = "<!-- STOK-KATALOG-BASLANGIC -->", "<!-- STOK-KATALOG-BITIS -->"
 WA = "905425135777"
 
@@ -166,6 +167,7 @@ def normalize(data):
             "min_series": int(p.get("min_series") or 1), "colors": colors,
             "sell_series": st in ("ikisi", "seri"), "sell_pieces": st in ("ikisi", "adet"),
             "min_pieces": int(p.get("min_pieces") or 10),
+            "model": p.get("model") or "",
         })
     return out
 
@@ -244,6 +246,12 @@ def render(data, lang, prefix):
 </div>
 </article>''')
     out.append("</div></section>")
+    smap = {}
+    for p in prods:
+        if p.get("model"):
+            smap.setdefault(p["model"], []).append({"id": p["id"], "name": L(p, "name", lang),
+                "colors": [L(c, "name", lang) for c in p["colors"] if c.get("status") != "tukendi"]})
+    out.append('<script type="application/json" data-stock-map>' + json.dumps(smap, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     out.append(END)
     return "\n".join(out)
 
@@ -315,7 +323,7 @@ def relayout(s, lang, empty=False):
     s = re.sub(r'(<p class="faq-lead stock-lead">)[^<]*(</p>)', lambda m: m.group(1) + E(lt["lead"]) + m.group(2), s, count=1)
     s = re.sub(r'<div class="stock-steps">(?:(?!<h2 class="stock-how">).)*?</div>\s*</div>\s*(?=(?:<!--[^>]*-->\s*)?(?:' + re.escape(START) + r'|<div class="stock-grid"))', "", s, count=1, flags=re.S)
     steps = "".join(f'<div><span>0{i}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i, (a, b) in enumerate(lt["steps"], 1))
-    block = f'<h2 class="stock-how">{E(lt["how"])}</h2><div class="stock-steps">{steps}</div>'
+    block = "" if empty else f'<h2 class="stock-how">{E(lt["how"])}</h2><div class="stock-steps">{steps}</div>'
     s = re.sub(r'<h2 class="stock-how">.*?</div></div>', "", s, count=1, flags=re.S)
     s = s.replace(END, END + block, 1)
     return s
@@ -374,10 +382,14 @@ def main():
     if draft:
         data = normalize(json.load(open(os.path.join(ROOT, "data", "stok-ornek.json"), encoding="utf8")))
         src = open(os.path.join(ROOT, "urunler.html"), encoding="utf8").read()
-        src = re.sub(re.escape(START) + r".*?" + re.escape(END), '<div class="stock-grid" hidden></div>', src, flags=re.S)
-        out = os.path.join(ROOT, "taslak-stok.html")
+        src = re.sub(re.escape(START) + r".*?" + re.escape(END), START + END, src, flags=re.S)
+        if "products-compact" not in src:
+            src = src.replace('<body class="products-gallery-page">', '<body class="products-gallery-page products-compact">', 1)
+        if "js/products.js" not in src:
+            src = src.replace("</body>", f'<script src="js/products.js?v={PRODUCTS_JS_V}" defer></script></body>', 1)
+        out = os.path.join(ROOT, "taslak-urunler.html")
         open(out, "w", encoding="utf8").write(src)
-        inject(out, data, "tr", "", SITE + "taslak-stok.html", draft=True)
+        inject(out, data, "tr", "", SITE + "taslak-urunler.html", draft=True)
         print("taslak yazıldı:", out)
         return
     data = normalize(json.load(open(os.path.join(ROOT, "data", "stok.json"), encoding="utf8")))

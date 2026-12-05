@@ -7,6 +7,13 @@
     ? { all: 'All', view: 'View details', close: 'Close', gallery: 'Product photos' }
     : { all: 'Tümü', view: 'İncele', close: 'Kapat', gallery: 'Ürün görselleri' };
   const stockLabel = en ? 'In stock' : 'Stokta';
+  const ts = en
+    ? { box: 'Available from ready stock', colors: 'Colours', order: 'Order from stock' }
+    : { box: 'Bu üründen hazır stok var', colors: 'Renkler', order: 'Stoktan sipariş ver' };
+  let stockMap = {};
+  try { stockMap = JSON.parse(document.querySelector('[data-stock-map]')?.textContent || '{}'); } catch (e) { stockMap = {}; }
+  const inStock = card => (stockMap[card.id] || []).length > 0;
+  const esc = v => String(v).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 
   const cards = [...document.querySelectorAll('.product-gallery-card')];
   const groups = [...document.querySelectorAll('.product-catalog-group')];
@@ -32,6 +39,21 @@
     clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     clone.classList.remove('reveal');
     clone.querySelectorAll('.product-card-more, .product-card-cat, .product-card-stock').forEach(el => el.remove());
+    const items = stockMap[card.id] || [];
+    if (items.length) {
+      const box = document.createElement('div');
+      box.className = 'product-stock-box';
+      box.innerHTML = `<strong>${esc(ts.box)}</strong>` + items.map(it =>
+        `<p>${items.length > 1 ? esc(it.name) + ' · ' : ''}${esc(ts.colors)}: ${esc(it.colors.join(', '))}</p><a href="#${esc(it.id)}" data-stock-go>${esc(ts.order)} →</a>`).join('');
+      box.querySelectorAll('[data-stock-go]').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        dlg.close();
+        const target = document.getElementById(id);
+        if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', '#' + id); }
+      }));
+      clone.querySelector('.product-gallery-title')?.after(box);
+    }
     dbody.replaceChildren(clone);
     const main = clone.querySelector('[data-main-image]');
     const thumbs = clone.querySelectorAll('[data-thumbnail]');
@@ -60,7 +82,7 @@
     cat.className = 'product-card-cat';
     cat.textContent = group ? catName(group.id) : '';
     card.prepend(cat);
-    if (group && group.querySelector('.stock-flag')) {
+    if (inStock(card)) {
       const b = document.createElement('a');
       b.className = 'product-card-stock';
       b.href = '#hazir-stok';
@@ -93,13 +115,20 @@
     all.className = 'is-active';
     nav.prepend(all);
     const set = id => {
-      groups.forEach(g => { g.hidden = !!id && g.id !== id; });
+      const stock = id === 'hazir-stok';
+      cards.forEach(c => { c.hidden = stock && !inStock(c); });
+      groups.forEach(g => {
+        if (stock) g.hidden = !g.classList.contains('catalog-personnel') ? !g.querySelector('.product-gallery-card:not([hidden])') : true;
+        else g.hidden = !!id && g.id !== id;
+      });
       [all, ...links].forEach(a => a.classList.toggle('is-active', id ? a.getAttribute('href') === '#' + id : a === all));
     };
     all.addEventListener('click', e => { e.preventDefault(); set(null); });
+    const anyStock = cards.some(inStock) || !!document.querySelector('.stock-card');
     links.forEach(a => {
       const id = (a.getAttribute('href') || '').slice(1);
-      if (!groups.some(g => g.id === id)) return; // Hazır Stok: normal kaydırma
+      if (id === 'hazir-stok' && !anyStock) { a.remove(); return; }
+      if (id !== 'hazir-stok' && !groups.some(g => g.id === id)) return;
       a.addEventListener('click', e => {
         e.preventDefault();
         set(id);
@@ -108,6 +137,8 @@
       });
     });
   }
+
+  if (nav && location.hash === '#hazir-stok') nav.querySelector('a[href="#hazir-stok"]')?.click();
 
   // ---- open product from link (e.g. urunler.html#polo-yaka)
   const fromHash = () => {

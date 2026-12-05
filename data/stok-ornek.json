@@ -3,39 +3,6 @@
   "products": [
     {
       "active": true,
-      "name": "Polo Yaka Tişört",
-      "category": "tisort",
-      "price": 185,
-      "description": "Pike kumaş, düğmeli pat, yırtmaçlı etek. Personel ve mağaza kullanımına uygun.",
-      "fabric": "%100 pamuk pike",
-      "gsm": "220 gr/m²",
-      "series": "S1 M2 L2 XL1 XXL1",
-      "min_series": 1,
-      "colors": [
-        {
-          "status": "stokta",
-          "image": "/assets/images/products/polo-yaka/polo-front.webp",
-          "name": "Lacivert"
-        },
-        {
-          "status": "az",
-          "image": "/assets/images/products/polo-yaka/polo-detail-1.webp",
-          "name": "Beyaz"
-        },
-        {
-          "status": "tukendi",
-          "image": "/assets/images/products/polo-yaka/polo-back.webp",
-          "name": "Siyah"
-        }
-      ],
-      "name_en": "Polo Shirt",
-      "description_en": "Piqué fabric, buttoned placket, side vents.",
-      "min_pieces": 10,
-      "show_price": true,
-      "sale_type": "ikisi"
-    },
-    {
-      "active": true,
       "name": "Sıfır Yaka Tişört",
       "category": "tisort",
       "price": 120,
@@ -58,7 +25,42 @@
       ],
       "min_pieces": 10,
       "show_price": false,
-      "sale_type": "seri"
+      "sale_type": "seri",
+      "model": "sifir-yaka"
+    },
+    {
+      "active": true,
+      "name": "Eşofman Altı",
+      "category": "alt-giyim",
+      "price": 185,
+      "description": "2 iplik, lastikli bel ve bağcık, yan cepler.",
+      "fabric": "2 iplik",
+      "gsm": "280",
+      "series": "S1 M2 L2 XL1 XXL1",
+      "min_series": 1,
+      "colors": [
+        {
+          "status": "stokta",
+          "image": "/assets/images/products/esofman/esofman-front.webp",
+          "name": "Antrasit"
+        },
+        {
+          "status": "az",
+          "image": "/assets/images/products/esofman/esofman-detail-1.webp",
+          "name": "Lacivert"
+        },
+        {
+          "status": "tukendi",
+          "image": "/assets/images/products/esofman/esofman-detail-2.webp",
+          "name": "Siyah"
+        }
+      ],
+      "name_en": "Joggers",
+      "description_en": "2-thread fleece, elastic waist with drawcord, side pockets.",
+      "min_pieces": 10,
+      "show_price": true,
+      "sale_type": "ikisi",
+      "model": "esofman-alti"
     },
     {
       "active": true,
@@ -82,7 +84,8 @@
       ],
       "min_pieces": 12,
       "show_price": false,
-      "sale_type": "adet"
+      "sale_type": "adet",
+      "model": "hoodie"
     }
   ]
 }
