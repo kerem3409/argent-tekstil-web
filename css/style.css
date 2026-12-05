@@ -1316,3 +1316,33 @@ body.dialog-open { overflow: hidden; }
 /* Ana sayfa üst görsel: süreç çizimi kırpılmadan tam görünsün */
 .home-hero__media--illus { align-self: center; background: #f3efe7; }
 .home-hero__media--illus img { min-height: 0 !important; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* Türkiye geneli sevkiyat haritası */
+.reach-section { background: #0f1a2b; color: #fff; padding: 96px 0; overflow: hidden; }
+.reach-grid { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 2fr); gap: 48px; align-items: center; }
+.reach-copy .eyebrow { color: #c9a96a; }
+.reach-copy h2 { color: #fff; margin: 14px 0 18px; font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1.1; }
+.reach-copy p { color: rgba(255,255,255,.72); max-width: 420px; }
+.reach-map { display: block; width: 100%; height: auto; overflow: visible; }
+.rt-nb { fill: url(#rt-dots); opacity: .1; }
+.rt-tr { fill: url(#rt-dots); opacity: .32; }
+.rt-tr-line { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 1; }
+.rt-base { fill: none; stroke: rgba(201,169,106,.6); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.rt-glow { fill: none; stroke: #e2c58a; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 55 1100; stroke-dashoffset: 1055; filter: drop-shadow(0 0 4px rgba(226,197,138,.9)); animation: rt-flow 5.6s linear infinite; animation-delay: var(--d); }
+@keyframes rt-flow { 0% { stroke-dashoffset: 1055; opacity: 1; } 45% { stroke-dashoffset: 0; opacity: 1; } 52%, 100% { stroke-dashoffset: -55; opacity: 0; } }
+.rt-city { fill: #fff; transform-box: fill-box; transform-origin: center; animation: rt-ping 5.6s ease-out infinite; animation-delay: var(--d); }
+@keyframes rt-ping { 0%, 40% { fill: #fff; transform: scale(1); } 47% { fill: #e2c58a; transform: scale(1.9); } 60%, 100% { fill: #fff; transform: scale(1); } }
+.rt-origin { fill: #e2c58a; }
+.rt-origin-ring { fill: none; stroke: #e2c58a; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: rt-ring 2.4s ease-out infinite; }
+@keyframes rt-ring { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+.rt-label { fill: #fff; font-size: 15px; font-weight: 600; font-family: inherit; paint-order: stroke; stroke: #0f1a2b; stroke-width: 4px; stroke-linejoin: round; }
+.rt-label--origin { fill: #e2c58a; font-size: 18px; }
+@media (max-width: 900px) {
+  .reach-section { padding: 64px 0; }
+  .reach-grid { grid-template-columns: 1fr; gap: 32px; }
+  .reach-media { order: -1; }
+  .rt-label { font-size: 24px; stroke-width: 6px; }
+  .rt-label--origin { font-size: 28px; }
+  .rt-label--minor { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rt-glow { display: none; } .rt-city, .rt-origin-ring { animation: none; } }
