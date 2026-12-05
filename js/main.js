@@ -180,3 +180,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+// Mobil alt iletişim çubuğu: ilk ekran geçildikten sonra görünür
+(() => {
+  const bar = document.querySelector('.quick-contact');
+  if (!bar) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const limit = Math.max(0, Math.min(window.innerHeight * 0.6, maxScroll - 40));
+    document.body.classList.toggle('qc-visible', window.scrollY > limit);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', update);
+  update();
+})();
