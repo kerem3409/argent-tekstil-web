@@ -421,7 +421,7 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 500; }
   .hero h1 { font-size: clamp(2.375rem, 10.5vw, 2.875rem); }
   .hero h1.hero__title { font-size: clamp(30px, 8.4vw, 38px); }
   .hero .button-row, .main-cta .button-row { display: grid; grid-template-columns: 1fr; width: 100%; }
-  .hero .btn, .main-cta .btn { width: 100%; min-height: 52px; }
+  .main-cta .btn { width: 100%; min-height: 52px; }
   .media-placeholder, .story-row .media-placeholder, .process-row .media-placeholder { aspect-ratio: 1 / .82; }
   .media-label { right: 14px; bottom: 14px; max-width: calc(100% - 28px); padding: 7px 10px; white-space: normal; }
   .product-card__arrow { top: 10px; right: 10px; width: 34px; height: 34px; }
@@ -581,8 +581,8 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 500; }
 @media (max-width: 480px) {
   .workwear-hero { padding-top: 96px; }
   .workwear-hero h1 { font-size: clamp(2.35rem, 11.5vw, 2.85rem); }
-  .workwear-hero .button-row, .workwear-cta .button-row { display: grid; grid-template-columns: 1fr; width: 100%; }
-  .workwear-hero .btn, .workwear-cta .btn { width: 100%; min-height: 52px; }
+  .workwear-cta .button-row { display: grid; grid-template-columns: 1fr; width: 100%; }
+  .workwear-cta .btn { width: 100%; min-height: 52px; }
   .workwear-hero__media img { aspect-ratio: 4 / 3; object-position: center; }
   .workwear-product-grid { grid-template-columns: 1fr; }
   .workwear-detail-card { display: block; }
@@ -1309,3 +1309,6 @@ body.dialog-open { overflow: hidden; }
 .hero-actions { align-items: center; gap: 22px; }
 .text-link--arrow::after { content: "→"; }
 .text-link--arrow:hover::after { transform: translateX(3px); }
+
+/* Mobilde alttaki Hemen Ara / WhatsApp çubuğuyla tekrar eden düğmeler gizlenir */
+@media (max-width: 768px) { .hide-mobile { display: none !important; } }
