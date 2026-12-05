@@ -639,4 +639,9 @@ T = {
 "Sayfa bulunamadı.": "Page not found.",
 "Aradığınız sayfa kaldırılmış veya adresi değiştirilmiş olabilir.": "The page you are looking for may have been removed or moved.",
 "Ana Sayfaya Dön": "Back to Home",
+"Tekstil sektöründeki 17 yıllık tecrübemizle, Aydın’ın Efeler ilçesinde aylık 15.000 adet üretim kapasitesiyle faaliyet gösteriyoruz.": "With 17 years of experience in the textile industry, we operate in Efeler, Aydın with a monthly production capacity of 15,000 pieces.",
+"Giyim markalarına, toptancılara, perakendecilere ve farklı sektörlerdeki işletmelere yönelik üretim yapıyoruz. Kumaş seçiminden son paketlemeye kadar üretimin her aşamasını titizlikle yönetiyoruz. Üretimin yanı sıra hazır stok ürünlerimizle hızlı teslimat imkânı da sunuyoruz.": "We manufacture for apparel brands, wholesalers, retailers and businesses across different sectors. We carefully manage every stage of production, from fabric selection to final packaging. Alongside production, we offer fast delivery from our ready stock.",
+"ÇALIŞMA ANLAYIŞIMIZ": "OUR APPROACH",
+"Her siparişi kendi özelliklerine göre ele alıyor, müşterilerimizle doğrudan iletişim kurarak ürün ve üretim detaylarını birlikte belirliyoruz. Numune onayının ardından seri üretime geçiyor, süreç boyunca düzenli bilgi veriyoruz.": "We treat every order according to its own requirements and work directly with our customers to agree on product and production details together. Once the sample is approved, we move to bulk production and keep you informed throughout.",
+"Kaliteli üretim, zamanında teslimat ve açık iletişim temel önceliklerimizdir. Müşterilerimizle güvene dayalı, uzun vadeli iş ilişkileri kurmayı önemsiyoruz.": "Quality production, on-time delivery and open communication are our core priorities. We value building long-term business relationships based on trust.",
 }
