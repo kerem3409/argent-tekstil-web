@@ -1233,3 +1233,10 @@ body.dialog-open { overflow: hidden; }
 .product-dialog__close { position: absolute; top: 12px; right: 12px; float: none; margin: 0; }
 .product-dialog .product-gallery-title { padding-right: 48px; }
 @media (max-width: 768px) { .product-dialog__close { position: fixed; top: 10px; right: 10px; } }
+.product-specs { display: none; }
+.product-dialog .product-specs { display: block; grid-area: specs; margin: 4px 0 22px; border-top: 1px solid var(--line); }
+.product-dialog .product-specs > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .9rem; line-height: 1.5; }
+.product-dialog .product-specs dt { color: var(--muted); }
+.product-dialog .product-specs dd { margin: 0; }
+.product-dialog .product-gallery-card { grid-template-areas: "view title" "view specs" "view info" "view ."; }
+@media (max-width: 768px) { .product-dialog .product-gallery-card { grid-template-areas: "title" "view" "specs" "info"; } .product-dialog .product-specs { margin-top: 18px; } .product-dialog .product-specs > div { grid-template-columns: 96px minmax(0, 1fr); } }
