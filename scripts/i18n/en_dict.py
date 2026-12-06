@@ -937,4 +937,8 @@ T = {
 "E-ticaret için az adetle üretim yapıyor musunuz?": "Do you produce small quantities for e-commerce?",
 "Evet. Kendi markanız için az adetle başlayabilir, satışlarınıza göre tekrar sipariş verebilirsiniz. Ürünleri kendi etiketinizle üretiyor, e-ticarete uygun şekilde tek tek poşetleyip gönderime hazır teslim ediyoruz. Minimum adet ürün grubuna ve kumaşa göre değişir; talebinize özel bildiriyoruz.": "Yes. You can start your own brand with small quantities and reorder as your sales grow. We produce under your own label, bag each item individually and deliver it ready for e-commerce shipping. The minimum quantity depends on the product group and fabric; we confirm it for your specific request.",
 "Argent Kurumsal Giyim": "Argent Corporate Wear",
+"Katlanmış krem ve yeşil pijama takımları": "Folded cream and green pyjama sets",
+"Pijama Grubu": "Pyjamas",
+"Pijama takımları ve ev giyimi modelleri.": "Pyjama sets and loungewear styles.",
+"Teklif Alın →": "Get a Quote →",
 }
