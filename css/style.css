@@ -1043,7 +1043,7 @@ html.intro-active, body.intro-active { overflow: hidden; }
 /* Home: three entry paths */
 .home-paths { padding: 8px 0 34px; }
 .home-paths__title { margin: 0 0 16px; font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 600; letter-spacing: -.02em; }
-.home-paths__grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+.home-paths__grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
 .path-card { display: grid; grid-template-columns: 48px minmax(0,1fr) auto; align-items: center; gap: 16px; min-height: 96px; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fbfaf6; transition: border-color .2s, transform .2s, box-shadow .2s; }
 @media (hover: hover) { .path-card:hover { border-color: #977e4c; transform: translateY(-2px); box-shadow: 0 14px 30px rgba(25,24,19,.07); } }
 .path-card__icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 12px; background: #efe7d6; }
@@ -1301,7 +1301,6 @@ body.dialog-open { overflow: hidden; }
 .ecom-option h3 { margin: 0 0 8px; font-size: 1.08rem; }
 .ecom-option p { margin: 0; }
 .ecom-note { margin: 22px 0 24px; }
-@media (max-width: 1200px) { .home-paths__grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 900px) { .home-paths__grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .ecom-options { grid-template-columns: 1fr; } }
 
@@ -1638,3 +1637,21 @@ body.dialog-open { overflow: hidden; }
 @keyframes kg-walk-move { from { transform: translateX(-140px); } to { transform: translateX(100vw); } }
 @media (max-width: 800px) { .kg-walk { height: 84px; } .kg-walk__cat { width: 97px; height: 84px; } @keyframes kg-walk-move { from { transform: translateX(-110px); } to { transform: translateX(100vw); } } }
 @media (prefers-reduced-motion: reduce) { .kg-walk { display: none; } }
+
+/* Ana sayfa: Üretim Sürecimiz telefonda kompakt satırlar */
+@media (max-width: 768px) {
+  .process-flow { grid-template-columns: 1fr !important; }
+  .process-step, .process-step:nth-child(n) { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; column-gap: 14px; align-items: center; min-height: 0; margin: 0 !important; padding: 14px 0; border-right: 0 !important; border-top: 0 !important; border-bottom: 1px solid #cbc3b5; }
+  .process-step > span { grid-column: 2; grid-row: 1; display: none; }
+  .process-step .process-icon { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+  .process-step h3 { grid-column: 2; grid-row: 1; min-height: 0; margin: 0 0 2px; font-size: 1rem; }
+  .process-step p { grid-column: 2; grid-row: 2; font-size: .86rem; line-height: 1.45; }
+  .process-step h3::before { content: attr(data-n) " "; color: #8e846f; font-size: .72rem; letter-spacing: .1em; margin-right: 6px; }
+}
+
+/* Kendi Markanız: e-ticaret kutusu */
+.custom-ecom__list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 26px 0 0; padding: 0; list-style: none; }
+.custom-ecom__list li { display: grid; gap: 6px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.custom-ecom__list b { font-size: 1.02rem; }
+.custom-ecom__list span { color: var(--muted); font-size: .92rem; line-height: 1.55; }
+@media (max-width: 768px) { .custom-ecom__list { grid-template-columns: 1fr; } }

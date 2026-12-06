@@ -122,7 +122,6 @@ for tr_file, en_file in SLUG.items():
     # numbers
     s = s.replace("<strong>15.000</strong>", "<strong>15,000</strong>")
     s = s.replace("images/home/kategori-kurumsal.webp", "images/home/kategori-kurumsal-en.webp")
-    s = s.replace('<div class="stat"><strong>Efeler / Aydın, Türkiye</strong>', '<div class="stat"><strong>Aydın, Türkiye</strong>')
     s = s.replace('href="tel:+905425135777">0542 513 57 77</a>', 'href="tel:+905425135777">+90 542 513 57 77</a>')
     # genel WhatsApp hazır mesajları
     s = s.replace("?text=Merhaba%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum.%20Kurumsal%20giyim%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.", "?text=Hello%2C%20I%27m%20reaching%20out%20from%20your%20website.%20I%27d%20like%20some%20information%20about%20corporate%20wear.")

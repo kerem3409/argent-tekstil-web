@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     hoodie: ['Hoodie', 'Hoodie'], 'sifir-yaka-sweatshirt': ['Sıfır Yaka Sweatshirt', 'Crew Neck Sweatshirt'], 'fermuarli-sweatshirt': ['Fermuarlı Sweatshirt', 'Zip Sweatshirt'],
     'fermuarli-sweat': ['Fermuarlı Sweatshirt', 'Zip Sweatshirt'], 'esofman-alti': ['Eşofman Altı', 'Sweatpants'], esofman: ['Eşofman Altı', 'Sweatpants'],
     jogger: ['Jogger', 'Jogger'], sort: ['Şort', 'Shorts'], 'sortlu-takim': ['Şortlu Takım', 'Shorts Set'], 'sweatshirt-takim': ['Sweatshirt Takım', 'Sweatshirt Set'],
-    'ust-alt-takim': ['Üst + Alt Takım', 'Top + Bottom Set']
+    'ust-alt-takim': ['Üst + Alt Takım', 'Top + Bottom Set'], pijama: ['Pijama Takımı', 'Pyjama Set']
   };
   const topicSelect = form?.elements.namedItem('topic');
   const messageBox = form?.elements.namedItem('message');
