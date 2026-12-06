@@ -1,0 +1,41 @@
+/* Kendi Markanız sayfası: kiremit + petrol teması */
+.custom-production-page { --ku-petrol: #173a3a; --ku-petrol-2: #1e4746; --ku-kiremit: #c0693f; --ku-cream: #f3eee6; --ku-ink: #16302f; }
+.custom-production-page .custom-hero { background: var(--ku-cream); }
+.custom-production-page .eyebrow { color: var(--ku-kiremit); }
+.custom-production-page .custom-hero h1 { color: var(--ku-ink); }
+.ku-btn { margin-top: 30px; background: var(--ku-kiremit); border-color: var(--ku-kiremit); color: #fff; }
+.ku-btn:hover { background: #a9582f; border-color: #a9582f; }
+
+.ku-process { background: var(--ku-petrol); color: #fff; }
+.ku-process__head { text-align: center; max-width: 720px; margin: 0 auto 46px; }
+.ku-process__head h2 { color: #fff; }
+.ku-process__head p { margin: 14px auto 0; color: #c7d4d1; }
+.ku-steps { max-width: 920px; margin: 0 auto; padding: 0; list-style: none; }
+.ku-step { display: flex; align-items: center; gap: 34px; width: min(640px, 100%); }
+.ku-step--r { margin-left: auto; flex-direction: row-reverse; text-align: right; }
+.ku-step__media { flex: none; width: 240px; height: 240px; margin: 0; border-radius: 50%; overflow: hidden; background: var(--ku-cream); box-shadow: 0 0 0 8px rgba(243,238,230,.08); }
+.ku-step__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ku-step__n { color: #e08a5c; font: 700 .9rem "Manrope", sans-serif; letter-spacing: .1em; }
+.ku-step h3 { margin: 6px 0 8px; color: #fff; font-size: clamp(1.3rem, 2.1vw, 1.75rem); }
+.ku-step p { max-width: 330px; margin: 0; color: #c7d4d1; line-height: 1.55; }
+.ku-step--r p { margin-left: auto; }
+.ku-arrow { height: 110px; margin: -18px 120px; }
+.ku-arrow svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ku-arrow path { fill: none; stroke: #e08a5c; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ku-flow { stroke-dasharray: 8 9; }
+.ku-process.is-on .ku-flow { animation: ku-flow 1.1s linear infinite; }
+@keyframes ku-flow { to { stroke-dashoffset: -17; } }
+.ku-start { max-width: 760px; margin: 54px auto 0; text-align: center; }
+.ku-start__pill { display: inline-block; padding: 10px 20px; border-radius: 999px; background: var(--ku-kiremit); color: #fff; font-weight: 600; }
+.ku-start p { margin: 14px 0 0; color: #e6eeec; }
+.custom-production-page .custom-cta { background: var(--ku-kiremit); }
+.custom-production-page .custom-cta h2, .custom-production-page .custom-cta .eyebrow { color: #fff; }
+.custom-production-page .custom-cta p { color: #fbe9df; }
+.custom-production-page .custom-cta .btn { background: var(--ku-petrol); border-color: var(--ku-petrol); color: #fff; }
+@media (max-width: 760px) {
+  .ku-step { gap: 18px; }
+  .ku-step__media { width: 140px; height: 140px; box-shadow: 0 0 0 5px rgba(243,238,230,.08); }
+  .ku-step p { font-size: .92rem; }
+  .ku-arrow { height: 80px; margin: -10px 70px; }
+}
+@media (prefers-reduced-motion: reduce) { .ku-process.is-on .ku-flow { animation: none; } }

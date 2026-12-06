@@ -209,3 +209,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!sec || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(es => es.forEach(e => sec.classList.toggle('is-on', e.isIntersecting)), { threshold: 0.2 }).observe(sec);
 })();
+
+// Kendi Markanız: süreç okları bölüm ekrandayken akar
+(function () {
+  const sec = document.querySelector('.ku-process');
+  if (!sec || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(es => es.forEach(e => sec.classList.toggle('is-on', e.isIntersecting)), { threshold: 0.1 }).observe(sec);
+})();
