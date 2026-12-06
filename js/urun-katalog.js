@@ -23,8 +23,19 @@
     $('uk-d-vname').textContent = r.ad;
     $('uk-d-vstat').textContent = ui.status[r.durum] || ''; $('uk-d-vstat').dataset.s = r.durum;
     $('uk-d-variants').querySelectorAll('button').forEach((b, j) => b.classList.toggle('is-active', j === i));
-    if (r.img) show(r.img, `${cur.ad} – ${r.ad}`);
-    $('uk-d-thumbs').querySelectorAll('button').forEach((b) => b.classList.remove('is-active'));
+    const th = $('uk-d-thumbs');
+    if (r.th && r.th.length) {
+      th.innerHTML = r.th.map((src) => `<button type="button"><img src="${esc(src)}" alt="" width="96" height="96"></button>`).join('');
+      th.querySelectorAll('button').forEach((b, k) => b.addEventListener('click', () => {
+        show(r.th[k], `${cur.ad} – ${r.ad}`); top();
+        th.querySelectorAll('button').forEach((x, n) => x.classList.toggle('is-active', n === k));
+      }));
+      show(r.th[0], `${cur.ad} – ${r.ad}`);
+      th.querySelector('button').classList.add('is-active');
+    } else {
+      if (r.img) show(r.img, `${cur.ad} – ${r.ad}`);
+      th.querySelectorAll('button').forEach((b) => b.classList.remove('is-active'));
+    }
     $('uk-d-wa').href = wa(ui.msg_stock.replace('{p}', cur.ad).replace('{c}', r.ad.toLocaleLowerCase(document.documentElement.lang)));
   };
 
