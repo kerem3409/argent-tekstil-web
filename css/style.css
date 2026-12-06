@@ -1459,7 +1459,9 @@ body.dialog-open { overflow: hidden; }
 .kg-how .kg-says span { background: rgba(255,255,255,.1); box-shadow: none; }
 .kg-steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 36px; }
 .kg-step { padding: 24px 22px; border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius); background: rgba(255,255,255,.04); }
-.kg-step span { display: block; margin-bottom: 18px; color: var(--kg-orange); font-size: .85rem; font-weight: 600; letter-spacing: .1em; }
+.kg-step__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.kg-step__ic { width: 30px; height: 30px; color: var(--kg-orange); }
+.kg-step span { display: block; margin-bottom: 0; color: var(--kg-orange); font-size: .85rem; font-weight: 600; letter-spacing: .1em; }
 .kg-step h3 { margin: 0 0 10px; color: #fff; font-size: 1.1rem; }
 .kg-step p { margin: 0; color: #c9cfdd; font-size: .92rem; line-height: 1.55; }
 .kg-promises { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 32px 0 0; padding: 24px 0 0; border-top: 1px solid rgba(255,255,255,.18); list-style: none; color: #eef0f5; font-size: .95rem; }
