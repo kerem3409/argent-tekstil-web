@@ -1509,3 +1509,6 @@ body.dialog-open { overflow: hidden; }
 .kg-tile b { display: block; margin-bottom: 4px; font-weight: 600; }
 .kg-tile small { display: block; color: #5d6170; font-size: .86rem; font-weight: 400; line-height: 1.45; }
 @media (max-width: 640px) { .kg-tiles { grid-template-columns: 1fr; } .kg-tile { padding: 14px 16px; } .kg-tile small { font-size: .84rem; } }
+.kg-atelier .kg-sub { margin-top: 14px; color: #4a4f5c; line-height: 1.65; }
+.kg-specs { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 0; padding: 0 24px 24px; list-style: none; }
+.kg-specs li { padding: 5px 12px; border-radius: 999px; background: var(--kg); color: #fff; font-size: .78rem; font-weight: 600; letter-spacing: .03em; }
