@@ -944,4 +944,5 @@ T = {
 "Toptan Satış": "Wholesale",
 "ya da toptan satış; ihtiyacınıza göre çalışıyoruz.": "or wholesale; we work around your needs.",
 "Toptan satış (stoktan)": "Wholesale (from stock)",
+"Kendi üretim tesisimizde tişört, sweatshirt, alt giyim ve personel kıyafetleri üretiyoruz. Kendi markanız için yeni bir koleksiyon, ekibiniz için iş kıyafeti ya da toptan satış; ihtiyacınıza göre çalışıyoruz.": "We manufacture T-shirts, sweatshirts, bottoms and staff uniforms in our own facility. A new collection for your brand, workwear for your team or wholesale purchases; we work around your needs.",
 }
