@@ -196,8 +196,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!form) return;
   const d = form.dataset;
   const checks = [...form.querySelectorAll('input[name="urun"]')];
-  const note = form.querySelector('.kg-planner__note');
-  const noteText = note ? note.textContent : '';
   const applySector = (radio) => {
     const items = (radio.dataset.items || '').split(',');
     checks.forEach((c) => { c.checked = items.includes(c.value); });
@@ -212,17 +210,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const sector = form.querySelector('input[name="sektor"]:checked');
     const products = checks.filter((c) => c.checked).map(labelOf);
     const count = form.kisi.value.trim();
-    if (!count) {
-      form.kisi.focus();
-      if (note) { note.textContent = d.lMissing; note.classList.add('is-error'); }
-      return;
-    }
-    if (note) { note.textContent = noteText; note.classList.remove('is-error'); }
     const logo = form.querySelector('input[name="logo"]:checked');
     const lines = [d.lIntro, ''];
     if (form.firma.value.trim()) lines.push(`${d.lCompany}: ${form.firma.value.trim()}`);
     if (sector) lines.push(`${d.lSector}: ${labelOf(sector)}`);
-    lines.push(`${d.lCount}: ${count}`);
+    if (count) lines.push(`${d.lCount}: ${count}`);
     if (products.length) lines.push(`${d.lProducts}: ${products.join(', ')}`);
     if (logo) lines.push(`${d.lLogo}: ${labelOf(logo)}`);
     window.open(`https://wa.me/905425135777?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');

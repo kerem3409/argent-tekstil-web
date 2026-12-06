@@ -1450,3 +1450,6 @@ body.dialog-open { overflow: hidden; }
 .kg-planner__note.is-error { color: #b23; }
 @media (max-width: 1000px) { .kg-planner__form { grid-template-columns: 1fr; } .kg-planner__side { position: static; } }
 @media (max-width: 640px) { .kg-sector-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .kg-sector { padding: 14px 12px; } .kg-sector svg { width: 28px; height: 28px; margin-bottom: 8px; } .kg-sector ul { font-size: .8rem; } .kg-planner__row { grid-template-columns: 1fr; } .kg-planner__side { padding: 20px 16px; } }
+.kg-direct__sub { margin: 26px 0 8px; font-size: 1.15rem; letter-spacing: -.02em; }
+.kg-page .kg-planner { background: #f6f5f0; }
+.kg-page .kg-planner .kg-planner__side { background: #fff; border: 1px solid var(--line); }
