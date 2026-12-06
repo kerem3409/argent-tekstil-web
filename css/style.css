@@ -1503,3 +1503,5 @@ body.dialog-open { overflow: hidden; }
 .kg-tile svg { flex: 0 0 auto; width: 32px; height: 32px; fill: none; stroke: var(--kg-orange); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 1000px) { .kg-tiles { grid-template-columns: repeat(3, minmax(0,1fr)); } }
 @media (max-width: 640px) { .kg-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; } .kg-tile { padding: 13px 12px; gap: 10px; font-size: .9rem; } .kg-tile svg { width: 26px; height: 26px; } }
+.kg-make .workwear-detail-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (max-width: 700px) { .kg-make .workwear-detail-grid { grid-template-columns: 1fr; } }
