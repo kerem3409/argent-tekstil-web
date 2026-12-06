@@ -942,4 +942,6 @@ T = {
 "Pijama takımları ve ev giyimi modelleri.": "Pyjama sets and loungewear styles.",
 "Teklif Alın →": "Get a Quote →",
 "Toptan Satış": "Wholesale",
+"ya da toptan satış; ihtiyacınıza göre çalışıyoruz.": "or wholesale; we work around your needs.",
+"Toptan satış (stoktan)": "Wholesale (from stock)",
 }
