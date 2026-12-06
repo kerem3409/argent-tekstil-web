@@ -736,4 +736,8 @@ T = {
 "Ürünler sizin markanızla hazırlanır; dokuma etiket, sallama kartı, logo uygulaması ve ambalajı birlikte planlıyoruz. Ayrıntılar": "Products are made under your brand; we plan woven labels, hang tags, logo application and packaging together. Details on our",
 "İplik rengi ve dikiş yoğunluğu logoya göre seçilir": "Thread colour and stitch density chosen to suit the logo",
 "Şu an stokta olan ürünlerimiz. Renkleri ve seri bilgisini görmek için ürüne dokunun; fiyat ve sipariş için WhatsApp’tan yazın.": "Products currently in stock. Tap a product to see colours and pack details; message us on WhatsApp for prices and orders.",
+"Askılıkta lacivert polo, siyah önlük, gri sweatshirt, fermuarlı üst, iş pantolonu ve şapka": "Navy polo, black apron, grey sweatshirt, zip jacket, work trousers and cap on a rail",
+"Argent Tekstil dikim atölyesi": "Argent Tekstil sewing workshop",
+"Siyah tişörte serigrafi baskı": "Screen printing on a black T-shirt",
+"Kesim masasında kesilmiş lacivert parçalar ve dikiş makineleri": "Cut navy panels on the cutting table and sewing machines",
 }
