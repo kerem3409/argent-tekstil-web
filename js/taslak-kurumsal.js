@@ -28,3 +28,10 @@
     else { clearInterval(timer); timer = null; }
   }), { threshold: 0.35 }).observe(map);
 })();
+
+// Yürüyen Mona: bölüm ekrandayken yürür
+(function () {
+  const sec = document.querySelector('.kg-reach');
+  if (!sec || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(es => es.forEach(e => sec.classList.toggle('is-on', e.isIntersecting)), { threshold: 0.2 }).observe(sec);
+})();

@@ -34,3 +34,18 @@
 
 .kg-map g.kg-map__pt { transition: opacity .5s ease; }
 .kg-reach__map.is-fade .kg-map__pt { opacity: 0; }
+
+/* Yürüyen Mona */
+.kg-reach { overflow: hidden; }
+.kg-walk { position: relative; height: 112px; margin-top: 18px; }
+.kg-walk:after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; border-bottom: 2px dashed rgba(31,44,77,.18); }
+.kg-walk__cat { position: absolute; bottom: 0; left: 0; width: 129px; height: 112px; z-index: 1;
+  background: url(../assets/images/is-elbiseleri/mona-yuru.webp) 0 0 / 600% 100% no-repeat;
+  transform: translateX(-140px);
+  animation: kg-walk-frames .72s steps(6) infinite, kg-walk-move 11s linear infinite;
+  animation-play-state: paused; }
+.kg-reach.is-on .kg-walk__cat { animation-play-state: running; }
+@keyframes kg-walk-frames { from { background-position: 0% 0; } to { background-position: 120% 0; } }
+@keyframes kg-walk-move { from { transform: translateX(-140px); } to { transform: translateX(100vw); } }
+@media (max-width: 800px) { .kg-walk { height: 84px; } .kg-walk__cat { width: 97px; height: 84px; } @keyframes kg-walk-move { from { transform: translateX(-110px); } to { transform: translateX(100vw); } } }
+@media (prefers-reduced-motion: reduce) { .kg-walk { display: none; } }
