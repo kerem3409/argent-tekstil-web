@@ -1393,3 +1393,27 @@ body.dialog-open { overflow: hidden; }
 @keyframes refs-scroll { to { transform: translateX(-100%); } }
 @media (max-width: 768px) { .refs-section { padding: 52px 0 58px; } .refs-track { animation-duration: 30s; } }
 @media (prefers-reduced-motion: reduce) { .refs-track { animation: none; } .refs-marquee { width: auto; flex-wrap: wrap; justify-content: center; mask-image: none; -webkit-mask-image: none; } .refs-track[aria-hidden] { display: none; } .refs-track { flex-wrap: wrap; justify-content: center; } }
+
+/* Argent Kurumsal Giyim */
+.kg-page { --kg: #1f2c4d; }
+.kg-mark { display: inline-block; margin-bottom: 18px; color: var(--kg); font-size: .78rem; font-weight: 500; letter-spacing: .18em; }
+.kg-mark b { font-weight: 700; }
+.kg-facts { display: grid; gap: 8px; margin: 22px 0 28px; padding: 0; list-style: none; }
+.kg-facts li { position: relative; padding-left: 22px; color: var(--ink); font-size: .98rem; }
+.kg-facts li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--kg); }
+.kg-sub { max-width: 640px; margin: 14px 0 0; color: var(--muted); }
+.kg-sub--light { color: #c9cabf; }
+.kg-terms { background: #eef0f4; }
+.kg-terms__grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+.kg-term { padding: 26px 22px; border: 1px solid #d5d9e2; border-radius: var(--radius); background: #fff; }
+.kg-term__num { display: block; margin-bottom: 14px; color: var(--kg); font-size: 2rem; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+.kg-term h3 { margin: 0 0 8px; font-size: 1.08rem; }
+.kg-term p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+.kg-page .workwear-cta { background: var(--kg); color: #fff; }
+.kg-page .workwear-cta h2, .kg-page .workwear-cta p { color: #fff; }
+.kg-page .workwear-cta .eyebrow { color: #c3cbe0; }
+.kg-page .workwear-cta .btn { background: #fff; color: var(--kg); }
+.kg-page .workwear-cta .btn--outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+.kg-faq .faq-list { max-width: 820px; }
+@media (max-width: 1000px) { .kg-terms__grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 560px) { .kg-terms__grid { grid-template-columns: 1fr; } }
