@@ -1655,3 +1655,10 @@ body.dialog-open { overflow: hidden; }
 .custom-ecom__list b { font-size: 1.02rem; }
 .custom-ecom__list span { color: var(--muted); font-size: .92rem; line-height: 1.55; }
 @media (max-width: 768px) { .custom-ecom__list { grid-template-columns: 1fr; } }
+
+/* Alt bilgi: telefonda sayfa bağlantıları iki sütun */
+@media (max-width: 768px) {
+  .footer-col:not(.footer-contact) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+  .footer-col:not(.footer-contact) .footer-title { grid-column: 1 / -1; }
+  .footer-col:not(.footer-contact) a { display: flex; align-items: center; min-height: 40px; margin: 0; }
+}
