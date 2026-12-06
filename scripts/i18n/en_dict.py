@@ -903,4 +903,5 @@ T = {
 "Türkiye haritası: tüm illere gönderim": "Map of Türkiye: shipping to every province",
 "Her yere": "Nationwide",
 "Hazırlanan siparişler kargoyla Türkiye’nin her yerine gönderilir.": "Finished orders are shipped anywhere in Türkiye.",
+"Tüm üretim aşamalarını kendi atölyemizde, kendi ekibimizle yapıyoruz.": "Every stage of production is done in our own workshop, by our own team.",
 }
