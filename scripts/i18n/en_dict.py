@@ -945,4 +945,5 @@ T = {
 "ya da toptan satış; ihtiyacınıza göre çalışıyoruz.": "or wholesale; we work around your needs.",
 "Toptan satış (stoktan)": "Wholesale (from stock)",
 "Kendi üretim tesisimizde tişört, sweatshirt, alt giyim ve personel kıyafetleri üretiyoruz. Kendi markanız için yeni bir koleksiyon, ekibiniz için iş kıyafeti ya da toptan satış; ihtiyacınıza göre çalışıyoruz.": "We manufacture T-shirts, sweatshirts, bottoms and staff uniforms in our own facility. A new collection for your brand, workwear for your team or wholesale purchases; we work around your needs.",
+"2009’dan bu yana giyim markalarına, e-ticaret satıcılarına ve işletmelere kumaştan pakete üretim yapıyoruz. Kesim, dikim, nakış, baskı ve paketlemeyi kendi tesisimizde tek ekiple yönetiyor, ayda 15.000 adet üretim kapasitesiyle çalışıyoruz.": "Since 2009 we have been manufacturing for clothing brands, e-commerce sellers and businesses, from fabric to finished, packed garment. We manage cutting, sewing, embroidery, printing and packing in our own facility with one team, with a production capacity of 15,000 pieces a month.",
 }
