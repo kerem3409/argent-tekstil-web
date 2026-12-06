@@ -220,16 +220,27 @@
     a.addEventListener('click', e => { e.preventDefault(); open(card); });
   });
 
-  if (nav && location.hash === '#hazir-stok') nav.querySelector('a[href="#hazir-stok"]')?.click();
+  // ---- open a category from link (e.g. urunler.html#tisort)
+  const fromGroupHash = () => {
+    const id = location.hash.slice(1);
+    if (!nav || !id) return false;
+    if (id !== 'hazir-stok' && !groups.some(g => g.id === id)) return false;
+    const link = nav.querySelector(`a[href="#${id}"]`);
+    if (!link) return false;
+    link.click();
+    requestAnimationFrame(() => scrollTo({ top: Math.max(0, nav.getBoundingClientRect().top + scrollY - 110) }));
+    return true;
+  };
+  fromGroupHash();
 
   // ---- open product from link (e.g. urunler.html#polo-yaka)
   const fromHash = () => {
     const id = location.hash.slice(1);
-    if (!id) return;
+    if (!id || fromGroupHash()) return;
     let card = cards.find(c => c.id === id);
     if (!card) { const a = document.getElementById(id); card = a && a.closest('.product-gallery-card'); }
     if (card) { card.scrollIntoView({ block: 'center' }); open(card); }
   };
-  fromHash();
+  if (!groups.some(g => '#' + g.id === location.hash) && location.hash !== '#hazir-stok') fromHash();
   addEventListener('hashchange', fromHash);
 })();
