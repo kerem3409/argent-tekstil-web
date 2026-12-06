@@ -849,4 +849,8 @@ T = {
 "İhtiyaç Analizi": "Needs Analysis",
 "İstediğiniz renk, kumaş veya model için 30 adetten itibaren; bir top kumaştan çıkan miktar.": "From 30 pieces for any colour, fabric or model you choose; the yield of one fabric roll.",
 "İsterseniz firma adınızı taşıyan dokuma ense etiketini de ekleyebiliriz.": "If you like, we can also add a woven neck label with your company name.",
+"Lacivert polo üzerine ince detaylarıyla işlenmiş Mona nakışı": "Mona embroidered in fine detail on a navy polo",
+"Siyah tişört üzerine Argent Tekstil logo baskısı": "Argent Tekstil logo printed on a black T-shirt",
+"Nakış ve Baskı Kalitemiz": "Our Embroidery and Print Quality",
+"Kaliteli iplikle çalışıyoruz; girintili çıkıntılı hatlar, ince yazılar ve en küçük detaylar bile net ve temiz işlenir. Uzun ömürlüdür, sık yıkamaya dayanır.": "We work with quality thread; intricate contours, fine lettering and even the smallest details are stitched sharp and clean. It lasts long and stands up to frequent washing.",
 }
