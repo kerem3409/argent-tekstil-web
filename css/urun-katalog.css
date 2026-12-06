@@ -27,3 +27,16 @@
 .uk-catalog { grid-column: 1 / -1; }
 .uk-dialog .kc-d-wa { background: #1f2c4d; border-color: #1f2c4d; color: #fff; }
 .uk-dialog .kc-d-wa:hover { background: #2b3b63; }
+
+/* Ürünler: Kurumsal Giyim yönlendirme bandı */
+.kp-band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 28px; padding: clamp(26px, 4vw, 48px); border-radius: 16px; background: #1f2c4d; color: #fff; text-decoration: none; overflow: hidden; }
+.kp-band__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.kp-band__eyebrow { color: #e0913f; font-size: .74rem; font-weight: 600; letter-spacing: .14em; }
+.kp-band h2 { margin: 0; color: #fff; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.03em; line-height: 1.1; }
+.kp-band__text { color: #c9cfdd; line-height: 1.6; }
+.kp-band__btn { margin-top: 8px; padding: 12px 22px; border-radius: 999px; background: #e0913f; color: #1f2c4d; font-weight: 600; font-size: .95rem; transition: background .2s ease; }
+.kp-band:hover .kp-band__btn, .kp-band:focus-visible .kp-band__btn { background: #f0a85a; }
+.kp-band__imgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.kp-band__imgs img { width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: contain; padding: 10px; border-radius: 12px; background: #f6f1e7; transition: transform .25s ease; }
+.kp-band:hover .kp-band__imgs img { transform: translateY(-3px); }
+@media (max-width: 768px) { .kp-band { grid-template-columns: 1fr; gap: 22px; } .kp-band__imgs { gap: 6px; } .kp-band__imgs img { padding: 6px; border-radius: 8px; } }
