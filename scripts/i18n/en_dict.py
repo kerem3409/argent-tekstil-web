@@ -874,4 +874,7 @@ T = {
 "Sweatshirt": "Sweatshirt",
 "Yelek": "Vest",
 "Özel Üretim Teklifi": "Custom Production Quote",
+"Hazır koleksiyon": "Ready collection",
+"Hazır koleksiyondan seçin ya da size özel üretelim.": "Choose from our ready collection or let us make it for you.",
+"Hazır koleksiyondaki ürünlerde logolu sipariş 10 adetten başlar; beden ve renkler karışık olabilir. Özel renk, kumaş veya model için alt sınır 30 adettir. Daha az adete ihtiyacınız varsa bize yazın.": "Branded orders from the ready collection start at 10 pieces, with mixed sizes and colours. For a custom colour, fabric or model the minimum is 30 pieces. If you need fewer, message us.",
 }
