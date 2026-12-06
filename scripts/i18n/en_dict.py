@@ -910,4 +910,5 @@ T = {
 "Merhaba, ben Mona!": "Hello, I'm Mona!",
 "Argent’in ofis kedisi ve maskotuyum. Burada olan her şeyi yakından görürüm: kumaşın kesilmesini, logoların nakışla işlenmesini, siparişlerin paketlenip yola çıkmasını. Bugün atölyemizi size ben tanıtacağım. Yolunuz düşerse beni sevmeye de beklerim 😊": "I'm Argent's office cat and mascot. I see everything that happens here up close: fabric being cut, logos being embroidered, orders being packed and sent on their way. Today I'll be the one showing you around our workshop. And if you're ever nearby, drop in and give me a pat 😊",
 "Logolu iş ve personel kıyafetleri: nakış ve baskıyla, kendi atölyemizde aracısız üretim.": "Branded workwear and staff uniforms, embroidered or printed and made in our own workshop with no middlemen.",
+"Ekibinizin kurumsal kıyafetlerini kendi atölyemizde üretiyoruz.": "We make your team's corporate wear in our own workshop.",
 }
