@@ -693,4 +693,6 @@ T = {
 "Sıfır Yaka Tişört – Siyah": "Crew Neck T-Shirt – Black",
 "Hoodie – Siyah": "Hoodie – Black",
 "Nakışlı lacivert polo, önlük ve iş pantolonu": "Embroidered navy polo, apron and work trousers",
+"Komple üretim (kumaştan pakete)": "Full-package production (fabric to packaging)",
+"Fason üretim (kumaş sizden)": "Contract manufacturing (your fabric)",
 }
