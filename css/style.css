@@ -1587,3 +1587,10 @@ body.dialog-open { overflow: hidden; }
 .kg-custom-box .eyebrow { color: #f0c08a; }
 .kg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
 .kg-chips li { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font-size: .86rem; }
+.kc-details { margin: -8px 0 22px; }
+.kc-details__row { display: flex; gap: 8px; margin-top: 10px; }
+.kc-details__row button { flex: 1 1 0; padding: 0; border: 1px solid #e7dfcf; border-radius: 10px; background: #fff; cursor: pointer; overflow: hidden; text-align: center; font: inherit; }
+.kc-details__row img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.kc-details__row span { display: block; padding: 5px 4px; font-size: .74rem; color: #4a4f5c; line-height: 1.25; }
+.kc-details__row button.is-active { border: 2px solid #1f2c4d; }
+.kg-page .kg-make .kg-make__sub { color: var(--ink); }

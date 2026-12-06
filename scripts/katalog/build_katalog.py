@@ -32,10 +32,10 @@ M1, M2 = "<!-- KATALOG-BASLANGIC -->", "<!-- KATALOG-BITIS -->"
 D1, D2 = "<!-- KATALOG-PENCERE-BASLANGIC -->", "<!-- KATALOG-PENCERE-BITIS -->"
 UI = {
     "tr": {"all": "Tümü", "opts": "{n} seçenek", "open": "{p} detayını aç", "cats": "Kategoriler", "close": "Kapat", "colour": "Renk",
-           "fabric": "Kumaş", "cta": "Bu Ürün İçin Teklif İsteyin", "note": "Logonuz nakış veya baskıyla işlenir · 10 adetten itibaren",
+           "fabric": "Kumaş", "size": "Beden", "details": "İşçilik detayları", "cta": "Bu Ürün İçin Teklif İsteyin", "note": "Logonuz nakış veya baskıyla işlenir · 10 adetten itibaren",
            "msg": "Merhaba, Argent Kurumsal Giyim hazır koleksiyonundaki \"{p} ({v})\" için teklif almak istiyorum."},
     "en": {"all": "All", "opts": "{n} options", "open": "Open {p} details", "cats": "Categories", "close": "Close", "colour": "Colour",
-           "fabric": "Fabric", "cta": "Request a Quote for This Item", "note": "Your logo embroidered or printed · from 10 pieces",
+           "fabric": "Fabric", "size": "Sizes", "details": "Craftsmanship details", "cta": "Request a Quote for This Item", "note": "Your logo embroidered or printed · from 10 pieces",
            "msg": "Hello, I would like a quote for \"{p} ({v})\" from the Argent Corporate Wear ready collection."},
 }
 
@@ -61,14 +61,16 @@ def block(lang):
                   f'<span class="kc-card__body"><span class="kc-card__cat">{E(cn[p["kategori"]])}</span><span class="kc-card__name">{E(name)}</span>'
                   f'<span class="kc-card__meta"><span class="kc-dots">{dots}</span><span class="kc-count">{E(cnt)}</span></span></span></button></article>')
     sec = f'{M1}<div class="kc-tabs" role="tablist" aria-label="{u["cats"]}">{tabs}</div><div class="kc-grid">{cards}</div>{M2}'
-    pdata = json.dumps({p["id"]: {"ad": L(p, "ad", lang), "cat": cn[p["kategori"]], "aciklama": L(p, "aciklama", lang), "kumas": L(p, "kumas", lang),
-                                 "v": [{"ad": L(v, "ad", lang), "renk": v["renk"], "img": pre + IMG.format(v["gorsel"])} for v in p["varyantlar"]]} for p in prods},
+    pdata = json.dumps({p["id"]: {"ad": L(p, "ad", lang), "cat": cn[p["kategori"]], "aciklama": L(p, "aciklama", lang), "kumas": L(p, "kumas", lang), "beden": L(p, "beden", lang),
+                                 "v": [{"ad": L(v, "ad", lang), "renk": v["renk"], "img": pre + IMG.format(v["gorsel"])} for v in p["varyantlar"]],
+                                 "d": [{"ad": L(x, "ad", lang), "img": pre + IMG.format(x["gorsel"])} for x in p.get("detaylar", [])]} for p in prods},
                        ensure_ascii=False)
-    dlg = (f'{D1}<dialog class="kc-dialog" id="kc-dialog" aria-labelledby="kc-d-name" data-msg="{E(u["msg"])}" data-fabric="{E(u["fabric"])}">'
+    dlg = (f'{D1}<dialog class="kc-dialog" id="kc-dialog" aria-labelledby="kc-d-name" data-msg="{E(u["msg"])}" data-fabric="{E(u["fabric"])}" data-size="{E(u["size"])}">'
            f'<button class="kc-dialog__close" type="button" aria-label="{u["close"]}">×</button><div class="kc-dialog__grid">'
            f'<div class="kc-dialog__media"><img id="kc-d-img" src="" alt="" width="600" height="720"></div><div class="kc-dialog__body">'
-           f'<span class="kc-card__cat" id="kc-d-cat"></span><h2 id="kc-d-name"></h2><p id="kc-d-desc"></p><p class="kc-d-fabric" id="kc-d-fabric"></p>'
+           f'<span class="kc-card__cat" id="kc-d-cat"></span><h2 id="kc-d-name"></h2><p id="kc-d-desc"></p><p class="kc-d-fabric" id="kc-d-fabric"></p><p class="kc-d-fabric" id="kc-d-size"></p>'
            f'<p class="kc-d-label">{u["colour"]}: <b id="kc-d-vname"></b></p><div class="kc-variants" id="kc-d-variants"></div>'
+           f'<div class="kc-details" id="kc-d-details" hidden><p class="kc-d-label">{u["details"]}</p><div class="kc-details__row"></div></div>'
            f'<a class="btn kg-btn kc-d-wa" id="kc-d-wa" href="#" target="_blank" rel="noopener noreferrer">{u["cta"]}</a>'
            f'<p class="kc-d-note">{u["note"]}</p></div></div></dialog>'
            f'<script type="application/json" id="kc-data">{pdata}</script>{D2}')
@@ -127,23 +129,44 @@ def pdf_html():
         thumbs = "".join(f'<img src="{jpg(IMG.format(x["gorsel"]), 160, (255, 255, 255))}">' for x in v[1:4]) if len(v) > 1 else ""
         chips = "".join(f'<span class="chip"><i style="background:{x["renk"]}"></i>{E(x["ad"])}</span>' for x in v)
         fab = f'<p class="fab"><b>Kumaş:</b> {E(p["kumas"])}</p>' if p.get("kumas") else ""
+        if p.get("beden"):
+            fab += f'<p class="fab"><b>Beden:</b> {E(p["beden"])}</p>'
+        if len(v) > 4:
+            chips = "".join(f'<i class="sw" style="background:{x["renk"]}" title="{E(x["ad"])}"></i>' for x in v)
+            chips = f'<div class="sws">{chips}<span>{len(v)} renk</span></div>'
+            return (f'<div class="pc"><div class="pm"><img src="{jpg(IMG.format(v[0]["gorsel"]), 520)}"></div>'
+                    f'<div class="pb"><h3>{E(p["ad"])}</h3><p>{E(p["aciklama"])}</p>{fab}{chips}</div></div>')
         return (f'<div class="pc"><div class="pm"><img src="{jpg(IMG.format(v[0]["gorsel"]), 520)}">'
                 f'{"<div class=th>" + thumbs + "</div>" if thumbs else ""}</div>'
                 f'<div class="pb"><h3>{E(p["ad"])}</h3><p>{E(p["aciklama"])}</p>{fab}<div class="chips">{chips}</div></div></div>')
 
     pages = []
+    cover_cats = ""
+    for c in cats:
+        first = next(p for p in prods if p["kategori"] == c["id"])
+        cover_cats += f'<div><img src="{jpg(IMG.format(first["varyantlar"][0]["gorsel"]), 300, (255, 255, 255))}"><span>{E(c["ad"])}</span></div>'
+
     pages.append(f'''<section class="page cover">
       <div class="cv-top"><img class="logo" src="{furl('assets/images/logo/argent-logo.png')}"></div>
       <div class="cv-mid"><span class="mark">ARGENT <b>KURUMSAL GİYİM</b></span><h1>Hazır<br>Koleksiyon</h1>
-      <p>Yelek · Mont · Softshell · Polar · İş güvenliği</p></div>
+      <p>Polo · Tişört · Polar · Yelek · Softshell · İş güvenliği</p>
+      <ul class="cv-facts"><li><b>10 adetten</b> itibaren</li><li>Logonuz <b>nakış veya baskıyla</b></li><li>Fiyat <b>teklif üzerinden</b></li></ul>
+      <div class="cv-cats">{cover_cats}</div></div>
       <img class="mona" src="{jpg('assets/images/is-elbiseleri/mona-kargo.webp', 600)}">
       <div class="cv-foot">2009’dan bu yana tekstil · Logolu personel kıyafetleri · argenttekstil.com</div></section>''')
     for c in cats:
         items = [p for p in prods if p["kategori"] == c["id"]]
         for i in range(0, len(items), 4):
             chunk = items[i:i + 4]
+            band = ""
+            for p in chunk:
+                if len(p["varyantlar"]) > 4 and len(chunk) <= 2:
+                    cells = "".join(f'<div><img src="{jpg(IMG.format(x["gorsel"]), 200, (255, 255, 255))}"><span>{E(x["ad"])}</span></div>' for x in p["varyantlar"])
+                    dets = "".join(f'<div><img src="{jpg(IMG.format(x["gorsel"]), 360)}"><span>{E(x["ad"])}</span></div>' for x in p.get("detaylar", []))
+                    dets = f'<div class="dets">{dets}</div>' if dets else ""
+                    band += f'<div class="band"><h4>{E(p["ad"])} · işçilik detayları ve renkler</h4>{dets}<div class="cells">{cells}</div></div>'
             pages.append(f'<section class="page"><header class="ph"><span>{E(c["ad"])}</span><em>Argent Kurumsal Giyim · Hazır Koleksiyon</em></header>'
-                         f'<div class="grid">{"".join(pcard(p) for p in chunk)}</div>'
+                         f'<div class="grid">{"".join(pcard(p) for p in chunk)}</div>{band}'
                          f'<footer class="pf">Logonuz nakış veya baskıyla işlenir · Fiyat teklif üzerinden · WhatsApp 0542 513 57 77</footer></section>')
     pages.append(f'''<section class="page last">
       <header class="ph"><span>Nakış ve Baskı Kalitemiz</span><em>Argent Kurumsal Giyim</em></header>
@@ -170,11 +193,15 @@ def pdf_html():
     h1,h2,h3{font-family:'Manrope',sans-serif;letter-spacing:-.02em}
     .cover{display:flex;flex-direction:column;background:#f6f1e7}
     .cover .logo{width:62mm}
-    .cv-mid{margin-top:34mm}
+    .cv-mid{margin-top:22mm}
     .mark{font-size:10pt;letter-spacing:.28em;color:#1f2c4d}.mark b{font-weight:600}
     .cover h1{font-size:54pt;line-height:.98;margin:8mm 0 6mm;font-weight:600}
     .cv-mid p{font-size:12pt;color:#5d6170}
-    .cover .mona{position:absolute;right:12mm;bottom:22mm;width:92mm}
+    .cover .mona{position:absolute;right:10mm;bottom:16mm;width:58mm}
+    .cv-facts{display:flex;gap:6mm;margin:6mm 0 0;padding:0;list-style:none;font-size:10pt;color:#4a4f5c}.cv-facts b{color:#1f2c4d}
+    .cv-cats{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;margin-top:12mm;width:184mm}
+    .cv-cats div{background:#fff;border:1px solid #e7dfcf;border-radius:4mm;padding:3mm 3mm 3.5mm;text-align:center}
+    .cv-cats img{width:100%;height:36mm;object-fit:contain}.cv-cats span{display:block;margin-top:2mm;font-family:'Manrope';font-weight:600;font-size:8.5pt;line-height:1.25;color:#1f2c4d}
     .cv-foot{position:absolute;left:13mm;bottom:12mm;font-size:9pt;color:#5d6170;letter-spacing:.04em}
     .cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7mm;background:#e0913f}
     .ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #e0913f;padding-bottom:3mm;margin-bottom:6mm}
@@ -190,6 +217,10 @@ def pdf_html():
     .chips{display:flex;flex-wrap:wrap;gap:1.5mm;margin-top:2.5mm}
     .chip{display:inline-flex;align-items:center;gap:1.4mm;font-size:7.6pt;padding:1mm 2.4mm 1mm 1.4mm;border-radius:10mm;background:#f6f1e7;color:#1f2c4d}
     .chip i{width:3mm;height:3mm;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+    .sws{display:flex;flex-wrap:wrap;align-items:center;gap:1.4mm;margin-top:2.5mm}.sws .sw{width:4.2mm;height:4.2mm;border-radius:50%;border:1px solid rgba(0,0,0,.18)}.sws span{font-size:7.6pt;color:#5d6170;margin-left:1mm}
+    .band{margin-top:5mm;background:#fff;border:1px solid #e7dfcf;border-radius:4mm;padding:3.5mm 4mm}.band h4{font-family:'Manrope';font-size:9.5pt;margin-bottom:2.5mm}
+    .cells{display:grid;grid-template-columns:repeat(10,1fr);gap:1.5mm}.cells div{text-align:center}.cells img{width:100%;height:12mm;object-fit:contain}.cells span{display:block;font-size:6.4pt;color:#4a4f5c;margin-top:.8mm;line-height:1.2}
+    .dets{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm;margin-bottom:3mm}.dets img{width:100%;height:21mm;object-fit:cover;border-radius:2mm}.dets span{display:block;font-size:7pt;color:#4a4f5c;margin-top:.8mm}
     .pf{position:absolute;left:13mm;right:13mm;bottom:8mm;font-size:8pt;color:#8a8d97;text-align:center}
     .qual{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
     .qual img{width:100%;height:52mm;object-fit:cover;border-radius:3mm}

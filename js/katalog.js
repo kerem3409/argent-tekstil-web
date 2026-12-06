@@ -22,6 +22,7 @@
     $('kc-d-img').alt = `${current.ad} – ${v.ad}`;
     $('kc-d-vname').textContent = v.ad;
     $('kc-d-variants').querySelectorAll('button').forEach((b, j) => b.classList.toggle('is-active', j === i));
+    document.querySelectorAll('#kc-d-details button').forEach((x) => x.classList.remove('is-active'));
     const link = `${location.origin}${location.pathname}#urun=${current.id}&renk=${i + 1}`;
     const msg = `${dlg.dataset.msg.replace('{p}', current.ad).replace('{v}', v.ad)}\n${link}`;
     $('kc-d-wa').href = `https://wa.me/905425135777?text=${encodeURIComponent(msg)}`;
@@ -35,9 +36,19 @@
     $('kc-d-desc').textContent = current.aciklama;
     $('kc-d-fabric').textContent = current.kumas ? `${dlg.dataset.fabric}: ${current.kumas}` : '';
     $('kc-d-fabric').hidden = !current.kumas;
+    $('kc-d-size').textContent = current.beden ? `${dlg.dataset.size}: ${current.beden}` : '';
+    $('kc-d-size').hidden = !current.beden;
     $('kc-d-variants').innerHTML = current.v.map((v) =>
       `<button type="button" aria-label="${v.ad}"><img src="${v.img}" alt="" width="60" height="72"><span style="--c:${v.renk}"></span></button>`).join('');
     $('kc-d-variants').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => setVariant(i)));
+    const det = $('kc-d-details');
+    det.hidden = !(current.d && current.d.length);
+    det.querySelector('.kc-details__row').innerHTML = (current.d || []).map((x) =>
+      `<button type="button"><img src="${x.img}" alt="" width="96" height="96"><span>${x.ad}</span></button>`).join('');
+    det.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+      $('kc-d-img').src = current.d[i].img; $('kc-d-img').alt = `${current.ad} – ${current.d[i].ad}`;
+      det.querySelectorAll('button').forEach((x, j) => x.classList.toggle('is-active', j === i));
+    }));
     setVariant(Math.min(Math.max(vi, 0), current.v.length - 1));
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   };

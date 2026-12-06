@@ -2,6 +2,11 @@
  "_not": "Argent Kurumsal Giyim – Hazır Koleksiyon. 'kaynak' alanı yalnızca iç kayıt içindir, sitede ve PDF'te gösterilmez.",
  "kategoriler": [
   {
+   "id": "polo-tisort",
+   "ad": "Polo ve Tişört",
+   "ad_en": "Polos & T-shirts"
+  },
+  {
    "id": "polar",
    "ad": "Polar",
    "ad_en": "Fleece"
@@ -23,6 +28,188 @@
   }
  ],
  "urunler": [
+  {
+   "id": "pike-polo",
+   "kategori": "polo-tisort",
+   "kaynak": "argent-stok",
+   "ad": "Pike Polo Yaka Tişört",
+   "ad_en": "Piqué Polo Shirt",
+   "aciklama": "Pike kumaş, düğmeli polo yaka. Salon, kasa, mağaza ve ofis ekipleri için; logo göğüse nakışla işlenir.",
+   "aciklama_en": "Piqué fabric, buttoned polo collar. For floor, checkout, retail and office teams; logo embroidered on the chest.",
+   "kumas": "Pike",
+   "kumas_en": "Piqué",
+   "beden": "S – 3XL · geniş ve rahat kalıp",
+   "beden_en": "S – 3XL · relaxed, comfortable fit",
+   "varyantlar": [
+    {
+     "ad": "Saks mavisi",
+     "ad_en": "Royal blue",
+     "renk": "#1f45b8",
+     "gorsel": "polo-saks"
+    },
+    {
+     "ad": "Siyah",
+     "ad_en": "Black",
+     "renk": "#1b1b1b",
+     "gorsel": "polo-siyah"
+    },
+    {
+     "ad": "Beyaz",
+     "ad_en": "White",
+     "renk": "#f4f4f2",
+     "gorsel": "polo-beyaz"
+    },
+    {
+     "ad": "Lacivert",
+     "ad_en": "Navy",
+     "renk": "#1f2c4d",
+     "gorsel": "polo-lacivert"
+    },
+    {
+     "ad": "Gri",
+     "ad_en": "Grey",
+     "renk": "#b3b3b3",
+     "gorsel": "polo-gri"
+    },
+    {
+     "ad": "Antrasit",
+     "ad_en": "Anthracite",
+     "renk": "#45474b",
+     "gorsel": "polo-antrasit"
+    },
+    {
+     "ad": "Kırmızı",
+     "ad_en": "Red",
+     "renk": "#c8102e",
+     "gorsel": "polo-kirmizi"
+    },
+    {
+     "ad": "Bordo",
+     "ad_en": "Burgundy",
+     "renk": "#7a1526",
+     "gorsel": "polo-bordo"
+    },
+    {
+     "ad": "Bebe mavisi",
+     "ad_en": "Baby blue",
+     "renk": "#a9d2ef",
+     "gorsel": "polo-bebe"
+    },
+    {
+     "ad": "Haki",
+     "ad_en": "Khaki",
+     "renk": "#6b7a4b",
+     "gorsel": "polo-haki"
+    }
+   ],
+   "detaylar": [
+    {
+     "ad": "Düğmeli pat",
+     "ad_en": "Button placket",
+     "gorsel": "polo-detay-1"
+    },
+    {
+     "ad": "Ribanalı yaka",
+     "ad_en": "Ribbed collar",
+     "gorsel": "polo-detay-2"
+    },
+    {
+     "ad": "Kol ağzı ribanası",
+     "ad_en": "Ribbed sleeve cuff",
+     "gorsel": "polo-detay-3"
+    }
+   ]
+  },
+  {
+   "id": "sifir-yaka",
+   "kategori": "polo-tisort",
+   "kaynak": "argent-stok",
+   "ad": "Sıfır Yaka Tişört",
+   "ad_en": "Crew Neck T-shirt",
+   "aciklama": "Günlük ekip tişörtü. Mutfak, depo ve üretim hattı için; logo baskı veya nakışla.",
+   "aciklama_en": "Everyday team T-shirt for kitchens, warehouses and production lines; logo printed or embroidered.",
+   "beden": "S – 3XL · geniş ve rahat kalıp",
+   "beden_en": "S – 3XL · relaxed, comfortable fit",
+   "varyantlar": [
+    {
+     "ad": "Gri",
+     "ad_en": "Grey",
+     "renk": "#b3b3b3",
+     "gorsel": "sy-gri"
+    },
+    {
+     "ad": "Siyah",
+     "ad_en": "Black",
+     "renk": "#1b1b1b",
+     "gorsel": "sy-siyah"
+    },
+    {
+     "ad": "Beyaz",
+     "ad_en": "White",
+     "renk": "#f4f4f2",
+     "gorsel": "sy-beyaz"
+    },
+    {
+     "ad": "Lacivert",
+     "ad_en": "Navy",
+     "renk": "#1f2c4d",
+     "gorsel": "sy-lacivert"
+    },
+    {
+     "ad": "Antrasit",
+     "ad_en": "Anthracite",
+     "renk": "#45474b",
+     "gorsel": "sy-antrasit"
+    },
+    {
+     "ad": "Kırmızı",
+     "ad_en": "Red",
+     "renk": "#c8102e",
+     "gorsel": "sy-kirmizi"
+    },
+    {
+     "ad": "Bordo",
+     "ad_en": "Burgundy",
+     "renk": "#7a1526",
+     "gorsel": "sy-bordo"
+    },
+    {
+     "ad": "Saks mavisi",
+     "ad_en": "Royal blue",
+     "renk": "#1f45b8",
+     "gorsel": "sy-saks"
+    },
+    {
+     "ad": "Bebe mavisi",
+     "ad_en": "Baby blue",
+     "renk": "#a9d2ef",
+     "gorsel": "sy-bebe"
+    },
+    {
+     "ad": "Haki",
+     "ad_en": "Khaki",
+     "renk": "#6b7a4b",
+     "gorsel": "sy-haki"
+    }
+   ],
+   "detaylar": [
+    {
+     "ad": "Ribanalı yaka",
+     "ad_en": "Ribbed neckband",
+     "gorsel": "sy-detay-1"
+    },
+    {
+     "ad": "Ense bandı",
+     "ad_en": "Back neck tape",
+     "gorsel": "sy-detay-2"
+    },
+    {
+     "ad": "Çift iğne kol dikişi",
+     "ad_en": "Double-needle sleeve hem",
+     "gorsel": "sy-detay-3"
+    }
+   ]
+  },
   {
    "id": "polar-mont",
    "kategori": "polar",
