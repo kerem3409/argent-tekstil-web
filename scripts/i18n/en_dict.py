@@ -911,4 +911,8 @@ T = {
 "Argent’in ofis kedisi ve maskotuyum. Burada olan her şeyi yakından görürüm: kumaşın kesilmesini, logoların nakışla işlenmesini, siparişlerin paketlenip yola çıkmasını. Bugün atölyemizi size ben tanıtacağım. Yolunuz düşerse beni sevmeye de beklerim 😊": "I'm Argent's office cat and mascot. I see everything that happens here up close: fabric being cut, logos being embroidered, orders being packed and sent on their way. Today I'll be the one showing you around our workshop. And if you're ever nearby, drop in and give me a pat 😊",
 "Logolu iş ve personel kıyafetleri: nakış ve baskıyla, kendi atölyemizde aracısız üretim.": "Branded workwear and staff uniforms, embroidered or printed and made in our own workshop with no middlemen.",
 "Ekibinizin kurumsal kıyafetlerini kendi atölyemizde üretiyoruz.": "We make your team's corporate wear in our own workshop.",
+"Tişört, sweatshirt, alt giyim ve takımlar. Renkleri ve detayları görmek için ürüne dokunun; fiyat ve sipariş için bize yazın.": "T-shirts, sweatshirts, bottoms and sets. Tap a product to see its colours and details; message us for prices and orders.",
+"Ekibiniz için kurumsal kıyafetler": "Corporate wear for your team",
+"Logolu polo, tişört, polar, yelek ve iş güvenliği ürünleri; hazır koleksiyonda 10 adetten itibaren.": "Branded polos, T-shirts, fleece, vests and safety wear; from 10 pieces in the ready collection.",
+"Kurumsal Giyimi İnceleyin": "Explore Corporate Wear",
 }

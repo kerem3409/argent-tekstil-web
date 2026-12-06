@@ -5,7 +5,7 @@ Kullanım:
 Kaynak: data/katalog.json  (tek kaynak; site sayfası ve PDF buradan üretilir)
 PDF:    assets/katalog/argent-kurumsal-giyim-katalog.pdf
 """
-import html, json, os, re, base64, io, urllib.parse
+import html, json, os, re, sys, base64, io, urllib.parse
 import segno
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -96,6 +96,31 @@ def inject(path, lang):
 def inject_en():
     if os.path.exists(f"{ROOT}/{EN_PAGE}"):
         inject(EN_PAGE, "en")
+    inject_feat("en")
+    sys.path.insert(0, f"{ROOT}/scripts/urunler")
+    import build_urunler
+    build_urunler.inject_all()
+
+
+# ---------------------------------------------------------------- Ürünler sayfası: öne çıkan 4 ürün (Kurumsal Giyim'e yönlendirir)
+F1, F2 = "<!-- ONE-CIKAN-BASLANGIC -->", "<!-- ONE-CIKAN-BITIS -->"
+FEAT = [("pike-polo", "polo-lacivert"), ("sifir-yaka", "sy-haki"), ("soft-polar-ceket", "ug-006"), ("muhendis-yelegi", "ik-024")]
+FEAT_PAGES = {"tr": ("urunler.html", "personel-kiyafetleri.html", "{p}: renkleri ve detayları gör"),
+              "en": ("en/products.html", "workwear.html", "{p}: see colours and details")}
+
+
+def feat_block(lang):
+    pre = "../" if lang == "en" else ""
+    imgs = "".join(f'<img src="{pre}{IMG.format(img)}" alt="" width="600" height="720" loading="lazy" decoding="async">' for _, img in FEAT)
+    return f'{F1}<span class="kp-band__imgs" aria-hidden="true">{imgs}</span>{F2}'
+
+
+def inject_feat(lang):
+    page = FEAT_PAGES[lang][0]
+    if not os.path.exists(f"{ROOT}/{page}"): return
+    s = open(f"{ROOT}/{page}", encoding="utf8").read()
+    s = re.sub(re.escape(F1) + r".*?" + re.escape(F2), lambda m: feat_block(lang), s, flags=re.S)
+    open(f"{ROOT}/{page}", "w", encoding="utf8").write(s)
 
 
 # ---------------------------------------------------------------- PDF
@@ -262,6 +287,7 @@ def build_pdf():
 if __name__ == "__main__":
     import subprocess, sys
     inject(TR_PAGE, "tr")
+    inject_feat("tr")
     subprocess.run([sys.executable, f"{ROOT}/scripts/i18n/make_en.py"], check=True, stdout=subprocess.DEVNULL)
     inject_en()
     build_pdf()

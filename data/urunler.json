@@ -1,0 +1,702 @@
+{
+ "_not": "Ürünler sayfası kataloğu. Stok bilgisi data/stok.json'dan gelir (model = ürün id).",
+ "gruplar": [
+  {
+   "id": "tisort",
+   "ad": "Tişört",
+   "ad_en": "T-shirts"
+  },
+  {
+   "id": "sweatshirt",
+   "ad": "Sweatshirt",
+   "ad_en": "Sweatshirts"
+  },
+  {
+   "id": "alt-giyim",
+   "ad": "Alt Giyim",
+   "ad_en": "Bottoms"
+  },
+  {
+   "id": "takimlar",
+   "ad": "Takımlar",
+   "ad_en": "Sets"
+  }
+ ],
+ "urunler": [
+  {
+   "id": "polo-yaka",
+   "grup": "tisort",
+   "ad": "Polo Yaka Tişört",
+   "ad_en": "Polo Shirt",
+   "aciklama": "Pike kumaş, düğmeli pat ve ribana yakayla; mağaza koleksiyonları ve kurumsal kullanım için.",
+   "aciklama_en": "Piqué fabric with a buttoned placket and rib collar; for retail collections and corporate wear.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "Pike örme · %100 pamuk veya pamuk/polyester",
+     "deger_en": "Piqué knit · 100% cotton or cotton/polyester"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "200 – 240 g/m²",
+     "deger_en": "200 – 240 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Regular · slim",
+     "deger_en": "Regular · slim"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Düğmeli pat, ribana yaka ve kol ağzı, yırtmaçlı etek",
+     "deger_en": "Buttoned placket, rib collar and cuffs, side-vented hem"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/polo-yaka/polo-front.webp",
+     "alt": "Polo Yaka Tişört Ön Görünüm",
+     "alt_en": "Polo shirt front view"
+    },
+    {
+     "src": "assets/images/products/polo-yaka/polo-detail-1.webp",
+     "alt": "Polo Yaka Tişört Pat ve Yaka Detayı",
+     "alt_en": "Polo shirt placket and collar detail"
+    },
+    {
+     "src": "assets/images/products/polo-yaka/polo-detail-2.webp",
+     "alt": "Polo Yaka Tişört Yırtmaç Detayı",
+     "alt_en": "Polo shirt side vent detail"
+    },
+    {
+     "src": "assets/images/products/polo-yaka/polo-back.webp",
+     "alt": "Polo Yaka Tişört Arka Görünüm",
+     "alt_en": "Polo shirt back view"
+    }
+   ]
+  },
+  {
+   "id": "sifir-yaka",
+   "grup": "tisort",
+   "ad": "Sıfır Yaka Tişört",
+   "ad_en": "Crew Neck T-Shirt",
+   "aciklama": "Süprem veya penye kumaşla, regular ve oversize kalıpta. Galerideki koyu renk örnek oversize kalıbı gösterir.",
+   "aciklama_en": "In single jersey or combed cotton, regular or oversized fit. The dark sample in the gallery shows the oversized fit.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "Süprem / penye · %100 pamuk",
+     "deger_en": "Single jersey · 100% cotton"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "150 – 200 g/m²",
+     "deger_en": "150 – 200 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Regular · oversize",
+     "deger_en": "Regular · oversized"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Ribana yaka, çift iğne dikişli kol ve etek",
+     "deger_en": "Rib collar, twin-needle sleeves and hem"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/sifir-yaka/sifir-yaka-front.webp",
+     "alt": "Ekru sıfır yaka tişört hayalet manken ön görünümü",
+     "alt_en": "Ecru crew neck t-shirt, ghost mannequin front view"
+    },
+    {
+     "src": "assets/images/products/sifir-yaka/sifir-yaka-detail-1.webp",
+     "alt": "Ekru sıfır yaka tişört yaka detayı",
+     "alt_en": "Ecru crew neck t-shirt collar detail"
+    },
+    {
+     "src": "assets/images/products/sifir-yaka/sifir-yaka-detail-2.webp",
+     "alt": "Ekru sıfır yaka tişört kol ve dikiş detayı",
+     "alt_en": "Ecru crew neck t-shirt sleeve and stitching detail"
+    },
+    {
+     "src": "assets/images/products/sifir-yaka/sifir-yaka-back.webp",
+     "alt": "Ekru sıfır yaka tişört hayalet manken arka görünümü",
+     "alt_en": "Ecru crew neck t-shirt, ghost mannequin back view"
+    },
+    {
+     "src": "assets/images/products/oversize/oversize-front.webp",
+     "alt": "Oversize kalıp örneği, koyu renk sıfır yaka tişört hayalet manken ön görünümü",
+     "alt_en": "Oversized fit sample, dark crew neck t-shirt, ghost mannequin front view"
+    },
+    {
+     "src": "assets/images/products/oversize/oversize-detail-1.webp",
+     "alt": "Oversize kalıp örneği, koyu renk sıfır yaka tişört yaka detayı",
+     "alt_en": "Oversized fit sample, dark crew neck t-shirt collar detail"
+    },
+    {
+     "src": "assets/images/products/oversize/oversize-detail-2.webp",
+     "alt": "Oversize kalıp örneği, koyu renk sıfır yaka tişört kol ve kumaş detayı",
+     "alt_en": "Oversized fit sample, dark crew neck t-shirt sleeve and fabric detail"
+    },
+    {
+     "src": "assets/images/products/oversize/oversize-back.webp",
+     "alt": "Oversize kalıp örneği, koyu renk sıfır yaka tişört hayalet manken arka görünümü",
+     "alt_en": "Oversized fit sample, dark crew neck t-shirt, ghost mannequin back view"
+    }
+   ]
+  },
+  {
+   "id": "hoodie",
+   "grup": "sweatshirt",
+   "ad": "Hoodie",
+   "ad_en": "Hoodie",
+   "aciklama": "Kapüşonlu ve kanguru cepli; şardonlu kumaşla kışlık, şardonsuz kumaşla mevsimlik kullanıma uygun.",
+   "aciklama_en": "Hooded with a kangaroo pocket; brushed fleece for winter, unbrushed for mild seasons.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "2 iplik veya 3 iplik · şardonlu / şardonsuz",
+     "deger_en": "2-thread or 3-thread fleece · brushed or unbrushed"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "280 – 350 g/m²",
+     "deger_en": "280 – 350 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Regular · oversize",
+     "deger_en": "Regular · oversized"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Kapüşon ve bağcık, kanguru cep, ribanalı kol ve etek",
+     "deger_en": "Drawcord hood, kangaroo pocket, rib cuffs and hem"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/hoodie/hoodie-front.webp",
+     "alt": "Bej hoodie hayalet manken ön görünümü",
+     "alt_en": "Beige hoodie, ghost mannequin front view"
+    },
+    {
+     "src": "assets/images/products/hoodie/hoodie-detail-1.webp",
+     "alt": "Bej hoodie kapüşon ve kordon detayı",
+     "alt_en": "Beige hoodie hood and drawcord detail"
+    },
+    {
+     "src": "assets/images/products/hoodie/hoodie-detail-2.webp",
+     "alt": "Bej hoodie cep ve ribana detayı",
+     "alt_en": "Beige hoodie pocket and rib detail"
+    },
+    {
+     "src": "assets/images/products/hoodie/hoodie-back.webp",
+     "alt": "Bej hoodie hayalet manken arka görünümü",
+     "alt_en": "Beige hoodie, ghost mannequin back view"
+    }
+   ]
+  },
+  {
+   "id": "sifir-yaka-sweatshirt",
+   "grup": "sweatshirt",
+   "ad": "Sıfır Yaka Sweatshirt",
+   "ad_en": "Crew Neck Sweatshirt",
+   "aciklama": "Ribanalı yaka, kol ağzı ve eteğiyle sade, her mevsim giyilen temel sweatshirt.",
+   "aciklama_en": "A simple, year-round basic sweatshirt with rib collar, cuffs and hem.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "2 iplik veya 3 iplik · şardonlu / şardonsuz",
+     "deger_en": "2-thread or 3-thread fleece · brushed or unbrushed"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "280 – 350 g/m²",
+     "deger_en": "280 – 350 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Regular · oversize",
+     "deger_en": "Regular · oversized"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Ribanalı yaka, kol ağzı ve etek",
+     "deger_en": "Rib collar, cuffs and hem"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/sifir-yaka-sweatshirt/sifir-yaka-sweatshirt-front.webp",
+     "alt": "Sıfır Yaka Sweatshirt ön görünümü",
+     "alt_en": "Crew neck sweatshirt front view"
+    },
+    {
+     "src": "assets/images/products/sifir-yaka-sweatshirt/sifir-yaka-sweatshirt-back.webp",
+     "alt": "Sıfır Yaka Sweatshirt arka görünümü",
+     "alt_en": "Crew neck sweatshirt back view"
+    }
+   ]
+  },
+  {
+   "id": "fermuarli-sweatshirt",
+   "grup": "sweatshirt",
+   "ad": "Fermuarlı Sweatshirt",
+   "ad_en": "Zip-Up Sweatshirt",
+   "aciklama": "Dik yaka ve boydan fermuarlı; ekip kıyafeti ve günlük kullanım için üst giyim.",
+   "aciklama_en": "Stand collar and full-length zip; outerwear for team uniforms and everyday use.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "3 iplik · şardonlu / şardonsuz",
+     "deger_en": "3-thread fleece · brushed or unbrushed"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "300 – 350 g/m²",
+     "deger_en": "300 – 350 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Regular",
+     "deger_en": "Regular"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Dik yaka, boydan fermuar, ribanalı kol ve etek",
+     "deger_en": "Stand collar, full-length zip, rib cuffs and hem"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/fermuarli-sweatshirt/fermuarli-sweatshirt-front.webp",
+     "alt": "Antrasit fermuarlı sweatshirt hayalet manken ön görünümü",
+     "alt_en": "Anthracite zip-up sweatshirt, ghost mannequin front view"
+    },
+    {
+     "src": "assets/images/products/fermuarli-sweatshirt/fermuarli-sweatshirt-detail-1.webp",
+     "alt": "Antrasit fermuarlı sweatshirt fermuar ve yaka detayı",
+     "alt_en": "Anthracite zip-up sweatshirt zip and collar detail"
+    },
+    {
+     "src": "assets/images/products/fermuarli-sweatshirt/fermuarli-sweatshirt-detail-2.webp",
+     "alt": "Antrasit fermuarlı sweatshirt cep ve ribana detayı",
+     "alt_en": "Anthracite zip-up sweatshirt pocket and rib detail"
+    },
+    {
+     "src": "assets/images/products/fermuarli-sweatshirt/fermuarli-sweatshirt-back.webp",
+     "alt": "Antrasit fermuarlı sweatshirt hayalet manken arka görünümü",
+     "alt_en": "Anthracite zip-up sweatshirt, ghost mannequin back view"
+    }
+   ]
+  },
+  {
+   "id": "esofman-alti",
+   "grup": "alt-giyim",
+   "ad": "Eşofman Altı",
+   "ad_en": "Sweatpants",
+   "aciklama": "Lastikli bel, bağcık ve yan ceplerle rahat kesim eşofman altı.",
+   "aciklama_en": "Relaxed-fit sweatpants with elastic waist, drawcord and side pockets.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "2 iplik veya 3 iplik · şardonlu / şardonsuz",
+     "deger_en": "2-thread or 3-thread fleece · brushed or unbrushed"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "280 – 350 g/m²",
+     "deger_en": "280 – 350 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Regular",
+     "deger_en": "Regular"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Lastikli bel ve bağcık, yan cepler",
+     "deger_en": "Elastic waist with drawcord, side pockets"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/esofman/esofman-front.webp",
+     "alt": "Gri melanj eşofman hayalet manken ön görünümü",
+     "alt_en": "Grey melange sweatpants, ghost mannequin front view"
+    },
+    {
+     "src": "assets/images/products/esofman/esofman-detail-1.webp",
+     "alt": "Gri melanj eşofman bel ve kordon detayı",
+     "alt_en": "Grey melange sweatpants waistband and drawcord detail"
+    },
+    {
+     "src": "assets/images/products/esofman/esofman-back.webp",
+     "alt": "Gri melanj eşofman hayalet manken arka görünümü",
+     "alt_en": "Grey melange sweatpants, ghost mannequin back view"
+    }
+   ]
+  },
+  {
+   "id": "jogger",
+   "grup": "alt-giyim",
+   "ad": "Jogger",
+   "ad_en": "Joggers",
+   "aciklama": "Ribanalı paçası ve daha dar kalıbıyla eşofman altının modern hali.",
+   "aciklama_en": "A modern take on sweatpants with ribbed cuffs and a slimmer fit.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "2 iplik veya 3 iplik · şardonlu / şardonsuz",
+     "deger_en": "2-thread or 3-thread fleece · brushed or unbrushed"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "280 – 350 g/m²",
+     "deger_en": "280 – 350 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Slim · regular",
+     "deger_en": "Slim · regular"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Lastikli bel ve bağcık, ribanalı paça, yan cepler",
+     "deger_en": "Elastic waist with drawcord, rib ankle cuffs, side pockets"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/jogger/jogger-front.webp",
+     "alt": "Jogger ön görünümü",
+     "alt_en": "Joggers front view"
+    },
+    {
+     "src": "assets/images/products/jogger/jogger-back.webp",
+     "alt": "Jogger arka görünümü",
+     "alt_en": "Joggers back view"
+    }
+   ]
+  },
+  {
+   "id": "sort",
+   "grup": "alt-giyim",
+   "ad": "Şort",
+   "ad_en": "Shorts",
+   "aciklama": "Lastikli bel ve yan ceplerle; tek başına ya da şortlu takımın parçası olarak.",
+   "aciklama_en": "Elastic waist and side pockets; on its own or as part of a shorts set.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "2 iplik veya süprem · %100 pamuk",
+     "deger_en": "2-thread fleece or single jersey · 100% cotton"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "220 – 300 g/m²",
+     "deger_en": "220 – 300 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Regular",
+     "deger_en": "Regular"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Lastikli bel ve bağcık, yan cepler",
+     "deger_en": "Elastic waist with drawcord, side pockets"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/sort/sort-front.webp",
+     "alt": "Şort ön görünümü",
+     "alt_en": "Shorts front view"
+    },
+    {
+     "src": "assets/images/products/sort/sort-back.webp",
+     "alt": "Şort arka görünümü",
+     "alt_en": "Shorts back view"
+    }
+   ]
+  },
+  {
+   "id": "sortlu-takim",
+   "grup": "takimlar",
+   "ad": "Şortlu Takım",
+   "ad_en": "T-Shirt & Shorts Set",
+   "aciklama": "Aynı renkte tişört ve şorttan oluşan yazlık takım.",
+   "aciklama_en": "A summer set of a T-shirt and shorts in the same colour.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "Üst: süprem · Alt: 2 iplik veya süprem",
+     "deger_en": "Top: single jersey · Bottom: 2-thread fleece or single jersey"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "Üst 160 – 200 · Alt 220 – 300 g/m²",
+     "deger_en": "Top 160 – 200 · Bottom 220 – 300 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Regular · oversize",
+     "deger_en": "Regular · oversized"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Tişört ve şort aynı renkte, takım olarak",
+     "deger_en": "T-shirt and shorts in a matching colour, as a set"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/sortlu-takim/sortlu-takim-front.webp",
+     "alt": "Zeytin tonlu şortlu takım hayalet manken ön görünümü",
+     "alt_en": "Olive t-shirt and shorts set, ghost mannequin front view"
+    },
+    {
+     "src": "assets/images/products/sortlu-takim/sortlu-takim-detail-1.webp",
+     "alt": "Zeytin tonlu şortlu takım tişört detayı",
+     "alt_en": "Olive set t-shirt detail"
+    },
+    {
+     "src": "assets/images/products/sortlu-takim/sortlu-takim-detail-2.webp",
+     "alt": "Zeytin tonlu şortlu takım bel ve cep detayı",
+     "alt_en": "Olive set waistband and pocket detail"
+    },
+    {
+     "src": "assets/images/products/sortlu-takim/sortlu-takim-back.webp",
+     "alt": "Zeytin tonlu şortlu takım hayalet manken arka görünümü",
+     "alt_en": "Olive t-shirt and shorts set, ghost mannequin back view"
+    }
+   ]
+  },
+  {
+   "id": "sweatshirt-takim",
+   "grup": "takimlar",
+   "ad": "Sweatshirt Takım",
+   "ad_en": "Sweatshirt Set",
+   "aciklama": "Aynı kumaş ve renkte sweatshirt ve eşofman altından oluşan takım.",
+   "aciklama_en": "A set of a sweatshirt and sweatpants in the same fabric and colour.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "2 iplik veya 3 iplik · şardonlu / şardonsuz",
+     "deger_en": "2-thread or 3-thread fleece · brushed or unbrushed"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "280 – 350 g/m²",
+     "deger_en": "280 – 350 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Regular · oversize",
+     "deger_en": "Regular · oversized"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Sweatshirt ve eşofman altı aynı kumaş ve renkte",
+     "deger_en": "Sweatshirt and joggers in the same fabric and colour"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/sweatshirt-takim/sweatshirt-takim-front.webp",
+     "alt": "Sweatshirt Takım ön görünümü",
+     "alt_en": "Sweatshirt set front view"
+    },
+    {
+     "src": "assets/images/products/sweatshirt-takim/sweatshirt-takim-back.webp",
+     "alt": "Sweatshirt Takım arka görünümü",
+     "alt_en": "Sweatshirt set back view"
+    }
+   ]
+  }
+ ]
+}

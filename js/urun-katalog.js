@@ -77,9 +77,14 @@
   };
   cards.forEach((c) => c.querySelector('button').addEventListener('click', () => open(c.dataset.id)));
   const fromHash = () => {
-    const h = new URLSearchParams(location.hash.slice(1));
-    if (h.get('urun')) open(h.get('urun'), (parseInt(h.get('renk'), 10) || 1) - 1);
-    else if (data[location.hash.slice(1)]) open(location.hash.slice(1));
+    const raw = location.hash.slice(1);
+    const h = new URLSearchParams(raw);
+    if (h.get('urun')) return open(h.get('urun'), (parseInt(h.get('renk'), 10) || 1) - 1);
+    if (data[raw]) return open(raw);
+    const bySid = Object.keys(data).find((k) => data[k].stok && data[k].stok.sid === raw);
+    if (bySid) return open(bySid);
+    const tab = root.querySelector(`.kc-tab[data-cat="${CSS.escape(raw)}"]`);
+    if (tab) { tab.click(); root.scrollIntoView({ behavior: 'smooth' }); }
   };
   fromHash();
   window.addEventListener('hashchange', fromHash);

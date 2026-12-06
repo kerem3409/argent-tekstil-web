@@ -35,6 +35,8 @@ def translate_html(s):
     def keep(m):
         blocks.append(m.group(0)); return f"\x00{len(blocks)-1}\x00"
     s = re.sub(r"<!-- KATALOG-(PENCERE-)?BASLANGIC -->.*?<!-- KATALOG-(PENCERE-)?BITIS -->", keep, s, flags=re.S)  # build_katalog doldurur
+    s = re.sub(r"<!-- ONE-CIKAN-BASLANGIC -->.*?<!-- ONE-CIKAN-BITIS -->", keep, s, flags=re.S)  # build_katalog doldurur
+    s = re.sub(r"<!-- URUN-KATALOG-BASLANGIC -->.*?<!-- URUN-KATALOG-BITIS -->", keep, s, flags=re.S)  # build_urunler doldurur
     s = re.sub(r"<(script|style)\b.*?</\1>", keep, s, flags=re.S)
     s = re.sub(r"<!--.*?-->", keep, s, flags=re.S)
     # attributes

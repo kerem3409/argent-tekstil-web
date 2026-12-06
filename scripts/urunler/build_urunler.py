@@ -1,0 +1,138 @@
+"""Ürünler sayfası tek katalog: data/urunler.json (+ stok bilgisi data/stok.json) -> urunler.html ve en/products.html
+
+Stok bilgisi build_stock.normalize() ile okunur; stok ürününün "model" alanı ürün id'siyle eşleşir.
+Renk fotoğrafı varsa (katalog/polo-<renk>.webp, katalog/sy-<renk>.webp, products/hoodie/hoodie-<renk>.webp) o renk seçilince gösterilir.
+Kullanım: python3 scripts/urunler/build_urunler.py   (make_en -> build_katalog.inject_en de bunu çağırır)
+"""
+import html, json, os, re, sys, unicodedata
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "scripts", "stock"))
+import build_stock  # noqa: E402
+
+E = lambda s: html.escape(str(s), quote=True)
+M1, M2 = "<!-- URUN-KATALOG-BASLANGIC -->", "<!-- URUN-KATALOG-BITIS -->"
+PAGES = {"tr": ("urunler.html", ""), "en": ("en/products.html", "../")}
+COLOR_IMG = {"polo-yaka": "assets/images/katalog/polo-{k}.webp", "sifir-yaka": "assets/images/katalog/sy-{k}.webp",
+             "hoodie": "assets/images/products/hoodie/hoodie-{k}.webp"}
+UI = {
+    "tr": {"all": "Tümü", "cats": "Kategoriler", "open": "{p} detayını aç", "close": "Kapat", "stock": "Stokta", "colours": "{n} renk",
+           "colour": "Renk", "status": {"stokta": "Stokta", "az": "Az kaldı", "tukendi": "Tükendi"},
+           "series": "Seri", "pcs": "{n} adet", "min": "En az {s} seri veya {p} adet", "fast": "Stoktan hızlı teslim",
+           "wa_stock": "Fiyat ve Sipariş İçin WhatsApp’tan Yazın", "wa_quote": "WhatsApp’tan Teklif İsteyin", "form": "Teklif formunu doldurun",
+           "msg_stock": "Merhaba, stoktaki \"{p}\" ürününü {c} renginde almak istiyorum. Fiyat ve stok bilgisi alabilir miyim?",
+           "msg_quote": "Merhaba, \"{p}\" için teklif almak istiyorum."},
+    "en": {"all": "All", "cats": "Categories", "open": "Open {p} details", "close": "Close", "stock": "In stock", "colours": "{n} colours",
+           "colour": "Colour", "status": {"stokta": "In stock", "az": "Low stock", "tukendi": "Sold out"},
+           "series": "Pack", "pcs": "{n} pcs", "min": "Minimum {s} pack or {p} pieces", "fast": "Fast delivery from stock",
+           "wa_stock": "Message Us on WhatsApp for Price & Order", "wa_quote": "Request a Quote on WhatsApp", "form": "Fill in the quote form",
+           "msg_stock": "Hello, I'd like to buy the in-stock \"{p}\" in {c}. Could you share the price and availability?",
+           "msg_quote": "Hello, I'd like a quote for \"{p}\"."},
+}
+COLOR_THUMBS = {
+    "polo-yaka": ["assets/images/katalog/polo-{k}.webp", "assets/images/katalog/polo-detay-1-{k}.webp", "assets/images/katalog/polo-detay-2-{k}.webp", "assets/images/katalog/polo-detay-3-{k}.webp"],
+    "sifir-yaka": ["assets/images/katalog/sy-{k}.webp", "assets/images/katalog/sy-detay-1-{k}.webp", "assets/images/katalog/sy-detay-2-{k}.webp", "assets/images/katalog/sy-detay-3-{k}.webp"],
+    "hoodie": ["assets/images/products/hoodie/hoodie-{k}.webp", "assets/images/products/hoodie/hoodie-detail-1-{k}.webp", "assets/images/products/hoodie/hoodie-detail-2-{k}.webp", "assets/images/products/hoodie/hoodie-back-{k}.webp"],
+}
+KEYS = {"siyah": "siyah", "beyaz": "beyaz", "lacivert": "lacivert", "gri": "gri", "antrasit": "antrasit", "kirmizi": "kirmizi",
+        "bordo": "bordo", "saks": "saks", "saksmavisi": "saks", "bebemavisi": "bebe", "bebe": "bebe", "haki": "haki"}
+
+
+def key(name):
+    s = unicodedata.normalize("NFKD", name.lower().replace("ı", "i")).encode("ascii", "ignore").decode()
+    return KEYS.get(re.sub(r"[^a-z]", "", s), "")
+
+
+def L(o, k, lang):
+    return (o.get(k + "_en") or o.get(k, "")) if lang == "en" else o.get(k, "")
+
+
+def load():
+    d = json.load(open(f"{ROOT}/data/urunler.json", encoding="utf8"))
+    st = build_stock.normalize(json.load(open(f"{ROOT}/data/stok.json", encoding="utf8")))
+    stock = {p["model"]: p for p in st["products"]}
+    return d, stock
+
+
+def color_img(pid, name):
+    pat = COLOR_IMG.get(pid); k = key(name)
+    if pat and k and os.path.exists(f"{ROOT}/{pat.format(k=k)}"):
+        return pat.format(k=k)
+    return ""
+
+
+def color_thumbs(pid, name):
+    """Rengin kendi fotoğrafları (ön + detaylar). Renge özel dosya yoksa katalogdaki temel detaya düşer."""
+    k = key(name); out = []
+    for pat in COLOR_THUMBS.get(pid, []):
+        f = pat.format(k=k)
+        if not os.path.exists(f"{ROOT}/{f}"):
+            f = re.sub(r"-" + k + r"\.webp$", ".webp", f)
+        if k and os.path.exists(f"{ROOT}/{f}"):
+            out.append(f)
+    return out
+
+
+def block(lang):
+    d, stock = load()
+    u = UI[lang]; pre = PAGES[lang][1]
+    gn = {g["id"]: L(g, "ad", lang) for g in d["gruplar"]}
+    tabs = f'<button class="kc-tab is-active" type="button" data-cat="all">{u["all"]}</button>' + "".join(
+        f'<button class="kc-tab" type="button" data-cat="{E(g["id"])}">{E(gn[g["id"]])}</button>' for g in d["gruplar"])
+    cards, data = "", {}
+    for p in d["urunler"]:
+        name = L(p, "ad", lang); s = stock.get(p["id"])
+        imgs = [{"src": pre + g["src"], "alt": L(g, "alt", lang)} for g in p["gorseller"]]
+        item = {"ad": name, "cat": gn[p["grup"]], "aciklama": L(p, "aciklama", lang),
+                "oz": [[L(o, "ad", lang), L(o, "deger", lang)] for o in p["ozellikler"]], "not": L(p, "not", lang),
+                "imgs": imgs, "form": ("contact.html" if lang == "en" else "iletisim.html") + f"?urun={p['id']}#teklif"}
+        cover = imgs[0]["src"] if imgs else ""
+        meta = ""
+        if s:
+            cols = [c for c in s["colors"]]
+            item["stok"] = {"sid": s["id"], "seri": " ".join(f"{z}{s['series'].get(z, 0)}" for z in s["sizes"]), "adet": sum(s["series"].values()),
+                            "minS": s["min_series"] if s["sell_series"] else 0, "minP": s["min_pieces"] if s["sell_pieces"] else 0,
+                            "renk": [{"ad": L(c, "name", lang), "hex": c["hex"], "durum": c.get("status", "stokta"),
+                                      "img": (pre + color_img(p["id"], c["name"])) if color_img(p["id"], c["name"]) else "",
+                                      "th": [pre + f for f in color_thumbs(p["id"], c["name"])]} for c in cols]}
+            first = next((c for c in item["stok"]["renk"] if c["img"]), None)
+            if first: cover = first["img"]
+            dots = "".join(f'<span class="kc-dot" style="--c:{E(c["hex"])}" title="{E(L(c, "name", lang))}"></span>' for c in cols[:8])
+            meta = f'<span class="kc-card__meta"><span class="kc-dots">{dots}</span><span class="kc-count">{E(u["colours"].format(n=len(cols)))}</span></span>'
+        badge = f'<span class="uk-badge">{u["stock"]}</span>' if s else ""
+        cards += (f'<article class="kc-card uk-card" data-cat="{E(p["grup"])}" data-id="{E(p["id"])}" id="{E(p["id"])}">'
+                  f'<button class="kc-card__btn" type="button" aria-label="{E(u["open"].format(p=name))}">'
+                  f'<span class="kc-card__media">{badge}<img src="{E(cover)}" alt="{E(name)}" width="600" height="720" loading="lazy" decoding="async"></span>'
+                  f'<span class="kc-card__body"><span class="kc-card__cat">{E(gn[p["grup"]])}</span><span class="kc-card__name">{E(name)}</span>{meta}</span></button></article>')
+        data[p["id"]] = item
+    ui = {k: u[k] for k in ("stock", "colour", "series", "pcs", "min", "fast", "wa_stock", "wa_quote", "form", "msg_stock", "msg_quote", "status")}
+    dlg = (f'<dialog class="kc-dialog uk-dialog" id="uk-dialog" aria-labelledby="uk-d-name">'
+           f'<button class="kc-dialog__close" type="button" aria-label="{u["close"]}">×</button><div class="kc-dialog__grid">'
+           f'<div class="kc-dialog__media"><img id="uk-d-img" src="" alt="" width="600" height="720"><div class="kc-details"><div class="kc-details__row" id="uk-d-thumbs"></div></div></div>'
+           f'<div class="kc-dialog__body"><span class="kc-card__cat" id="uk-d-cat"></span><h2 id="uk-d-name"></h2><p id="uk-d-desc"></p>'
+           f'<div id="uk-d-stock" hidden><p class="kc-d-label">{u["colour"]}: <b id="uk-d-vname"></b> <span class="uk-status" id="uk-d-vstat"></span></p>'
+           f'<div class="kc-variants" id="uk-d-variants"></div><ul class="uk-stockinfo" id="uk-d-sinfo"></ul></div>'
+           f'<dl class="uk-specs" id="uk-d-specs"></dl><p class="uk-note" id="uk-d-note"></p>'
+           f'<a class="btn kg-btn kc-d-wa" id="uk-d-wa" href="#" target="_blank" rel="noopener noreferrer"></a>'
+           f'</div></div></dialog>')
+    js = json.dumps({"ui": ui, "p": data}, ensure_ascii=False).replace("</", "<\\/")
+    return (f'{M1}<span id="hazir-stok"></span><div class="uk-catalog" id="urun-katalog"><div class="kc-tabs" role="tablist" aria-label="{u["cats"]}">{tabs}</div>'
+            f'<div class="kc-grid">{cards}</div>{dlg}<script type="application/json" id="uk-data">{js}</script></div>{M2}')
+
+
+def inject(lang):
+    path = f"{ROOT}/{PAGES[lang][0]}"
+    if not os.path.exists(path): return
+    s = open(path, encoding="utf8").read()
+    if M1 not in s: return
+    s = re.sub(re.escape(M1) + r".*?" + re.escape(M2), lambda m: block(lang), s, flags=re.S)
+    open(path, "w", encoding="utf8").write(s)
+
+
+def inject_all():
+    inject("tr"); inject("en")
+
+
+if __name__ == "__main__":
+    inject_all()
+    print("ürün kataloğu yazıldı")
