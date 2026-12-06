@@ -825,6 +825,7 @@ T = {
 "Soğuk depoya ve sürekli harekete uygun, dayanıklı ürünler.": "Durable items suited to cold storage and constant movement.",
 "Stoktaki ürünlere işlenen logolu siparişler 4 iş günü içinde kargoya verilir.": "Branded orders on stock items ship within 4 business days.",
 "Stoktaki ürünlere logo işlenen siparişler 4 iş günü içinde kargoya verilir. Özel üretimde süre adede ve kumaşa göre teklifte netleşir.": "Orders with your logo on stock items ship within 4 business days. For custom production, lead time depends on quantity and fabric and is confirmed in the quote.",
+"Stoktaki ürünlere logo işlenen siparişler 4 iş günü içinde kargoya verilir. Özel üretimde süre adede ve kumaşa göre teklifte netleşir. Türkiye’nin her yerine kargoyla gönderiyoruz.": "Orders with your logo on stock items ship within 4 business days. For custom production, lead time depends on quantity and fabric and is confirmed in the quote. We ship anywhere in Türkiye.",
 "Sıcak mutfağa, yoğun servise ve sık yıkamaya dayanıklı kıyafetler.": "Clothing that handles hot kitchens, busy service and frequent washing.",
 "Sık yıkanan, her gün temiz ve düzenli görünen personel kıyafetleri.": "Staff clothing that is washed often and looks clean and neat every day.",
 "Tek çatı": "One roof",
@@ -895,4 +896,9 @@ T = {
 "Aydın Efeler’de 2009’dan beri, aylık 15.000 adet kapasiteyle tişört, sweatshirt, private label ve personel kıyafeti üretimi. Hemen teklif alın.": "Apparel manufacturer in Aydın, Turkey since 2009, with 15,000 pieces/month capacity: t-shirts, sweatshirts, private label and workwear. Get a quote.",
 "Polo, sıfır yaka tişört, polar mont ve mühendis yeleği": "Polo shirt, crew neck T-shirt, fleece jacket and engineer's vest",
 "NELER ÜRETİYORUZ": "WHAT WE MAKE",
+"KARGO": "SHIPPING",
+"Türkiye’nin Her Yerine": "Anywhere in Türkiye",
+"Siparişleriniz kargoyla Türkiye’nin her yerine ulaşır.": "Your orders are shipped anywhere in Türkiye.",
+"Kendi atölyemizde üretiyor, kontrol edip paketliyor ve Türkiye’nin her yerine gönderiyoruz.": "We produce in our own workshop, inspect and pack every order, and ship anywhere in Türkiye.",
+"Türkiye haritası: tüm illere gönderim": "Map of Türkiye: shipping to every province",
 }
