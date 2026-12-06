@@ -1546,7 +1546,7 @@ body.dialog-open { overflow: hidden; }
 .kc-dialog::backdrop { background: rgba(20,24,35,.55); }
 .kc-dialog__close { position: absolute; top: 10px; right: 12px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 .kc-dialog__grid { display: grid; grid-template-columns: 1fr 1fr; }
-.kc-dialog__media { background: var(--kg-cream, #f6f1e7); display: flex; align-items: center; justify-content: center; }
+.kc-dialog__media { background: var(--kg-cream, #f6f1e7); display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .kc-dialog__media img { width: 100%; height: auto; max-height: 560px; object-fit: contain; }
 .kc-dialog__body { padding: 34px 30px; }
 .kc-dialog__body h2 { margin: 8px 0 12px; color: #1f2c4d; font-size: 1.7rem; }
@@ -1587,10 +1587,12 @@ body.dialog-open { overflow: hidden; }
 .kg-custom-box .eyebrow { color: #f0c08a; }
 .kg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
 .kg-chips li { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font-size: .86rem; }
-.kc-details { margin: -8px 0 22px; }
-.kc-details__row { display: flex; gap: 8px; margin-top: 10px; }
+.kc-details { width: 100%; padding: 0 12px 12px; }
+.kc-details__row { display: flex; gap: 8px; }
 .kc-details__row button { flex: 1 1 0; padding: 0; border: 1px solid #e7dfcf; border-radius: 10px; background: #fff; cursor: pointer; overflow: hidden; text-align: center; font: inherit; }
 .kc-details__row img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.kc-details__row span { display: block; padding: 5px 4px; font-size: .74rem; color: #4a4f5c; line-height: 1.25; }
+.kc-details__row span { display: block; padding: 4px 3px; font-size: .7rem; color: #4a4f5c; line-height: 1.25; }
 .kc-details__row button.is-active { border: 2px solid #1f2c4d; }
 .kg-page .kg-make .kg-make__sub { color: var(--ink); }
+.kc-variants button { width: 52px; height: 62px; }
+@media (max-width: 800px) { .kc-dialog__media img#kc-d-img { max-height: 40vh; } .kc-variants { gap: 6px; } .kc-variants button { width: calc((100% - 24px) / 5); height: auto; aspect-ratio: 5/6; } }

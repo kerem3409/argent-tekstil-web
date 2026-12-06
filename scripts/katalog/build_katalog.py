@@ -67,10 +67,10 @@ def block(lang):
                        ensure_ascii=False)
     dlg = (f'{D1}<dialog class="kc-dialog" id="kc-dialog" aria-labelledby="kc-d-name" data-msg="{E(u["msg"])}" data-fabric="{E(u["fabric"])}" data-size="{E(u["size"])}">'
            f'<button class="kc-dialog__close" type="button" aria-label="{u["close"]}">×</button><div class="kc-dialog__grid">'
-           f'<div class="kc-dialog__media"><img id="kc-d-img" src="" alt="" width="600" height="720"></div><div class="kc-dialog__body">'
+           f'<div class="kc-dialog__media"><img id="kc-d-img" src="" alt="" width="600" height="720">'
+           f'<div class="kc-details" id="kc-d-details" hidden><div class="kc-details__row"></div></div></div><div class="kc-dialog__body">'
            f'<span class="kc-card__cat" id="kc-d-cat"></span><h2 id="kc-d-name"></h2><p id="kc-d-desc"></p><p class="kc-d-fabric" id="kc-d-fabric"></p><p class="kc-d-fabric" id="kc-d-size"></p>'
            f'<p class="kc-d-label">{u["colour"]}: <b id="kc-d-vname"></b></p><div class="kc-variants" id="kc-d-variants"></div>'
-           f'<div class="kc-details" id="kc-d-details" hidden><p class="kc-d-label">{u["details"]}</p><div class="kc-details__row"></div></div>'
            f'<a class="btn kg-btn kc-d-wa" id="kc-d-wa" href="#" target="_blank" rel="noopener noreferrer">{u["cta"]}</a>'
            f'<p class="kc-d-note">{u["note"]}</p></div></div></dialog>'
            f'<script type="application/json" id="kc-data">{pdata}</script>{D2}')

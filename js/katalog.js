@@ -16,6 +16,7 @@
   const dlg = document.getElementById('kc-dialog');
   const $ = (id) => document.getElementById(id);
   let current = null;
+  const showTop = () => { if (dlg.scrollTop > 40) dlg.scrollTo({ top: 0, behavior: 'smooth' }); };
   const setVariant = (i) => {
     const v = current.v[i];
     $('kc-d-img').src = v.img;
@@ -40,13 +41,14 @@
     $('kc-d-size').hidden = !current.beden;
     $('kc-d-variants').innerHTML = current.v.map((v) =>
       `<button type="button" aria-label="${v.ad}"><img src="${v.img}" alt="" width="60" height="72"><span style="--c:${v.renk}"></span></button>`).join('');
-    $('kc-d-variants').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => setVariant(i)));
+    $('kc-d-variants').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { setVariant(i); showTop(); }));
     const det = $('kc-d-details');
     det.hidden = !(current.d && current.d.length);
     det.querySelector('.kc-details__row').innerHTML = (current.d || []).map((x) =>
       `<button type="button"><img src="${x.img}" alt="" width="96" height="96"><span>${x.ad}</span></button>`).join('');
     det.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
       $('kc-d-img').src = current.d[i].img; $('kc-d-img').alt = `${current.ad} – ${current.d[i].ad}`;
+      showTop();
       det.querySelectorAll('button').forEach((x, j) => x.classList.toggle('is-active', j === i));
     }));
     setVariant(Math.min(Math.max(vi, 0), current.v.length - 1));
