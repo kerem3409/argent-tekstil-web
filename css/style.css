@@ -1573,3 +1573,8 @@ body.dialog-open { overflow: hidden; }
   .kc-dialog__media img { max-height: 46vh; }
   .kc-dialog__body { padding: 20px 18px 24px; }
 }
+.kg-collection { display: flex; justify-content: space-between; align-items: center; gap: 24px 40px; flex-wrap: wrap; margin-top: 30px; padding: 28px 30px; border-radius: var(--radius); background: var(--kg); color: #fff; }
+.kg-collection h3 { margin: 6px 0 8px; color: #fff; font-size: 1.35rem; }
+.kg-collection p { margin: 0; max-width: 560px; color: #d6dbe8; }
+.kg-collection .eyebrow { color: #f0c08a; }
+.kg-collection .text-link { color: #fff; }

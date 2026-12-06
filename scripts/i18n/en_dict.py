@@ -853,4 +853,9 @@ T = {
 "Siyah tişört üzerine Argent Tekstil logo baskısı": "Argent Tekstil logo printed on a black T-shirt",
 "Nakış ve Baskı Kalitemiz": "Our Embroidery and Print Quality",
 "Kaliteli iplikle çalışıyoruz; girintili çıkıntılı hatlar, ince yazılar ve en küçük detaylar bile net ve temiz işlenir. Uzun ömürlüdür, sık yıkamaya dayanır.": "We work with quality thread; intricate contours, fine lettering and even the smallest details are stitched sharp and clean. It lasts long and stands up to frequent washing.",
+"HAZIR KOLEKSİYON": "READY COLLECTION",
+"Yelek, softshell, polar ve iş güvenliği ürünleri": "Vests, softshell, fleece and safety wear",
+"Stoktan hızlıca teslim edilen ürünlerimizi renk seçenekleriyle inceleyin; beğendiğiniz ürün için tek tuşla teklif isteyin.": "Browse our quick-delivery stock items with their colour options and request a quote for any product in one tap.",
+"Koleksiyonu İnceleyin": "Browse the Collection",
+"Kataloğu İndir (PDF)": "Download Catalogue (PDF)",
 }

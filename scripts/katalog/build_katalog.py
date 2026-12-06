@@ -1,7 +1,7 @@
 """Argent Kurumsal Giyim – Hazır Koleksiyon kataloğunu üretir.
 
 Kullanım:
-  python3 scripts/katalog/build_katalog.py           # taslak-katalog.html + PDF
+  python3 scripts/katalog/build_katalog.py           # kurumsal-katalog.html + PDF
 Kaynak: data/katalog.json  (tek kaynak; site sayfası ve PDF buradan üretilir)
 PDF:    assets/katalog/argent-kurumsal-giyim-katalog.pdf
 """
@@ -13,7 +13,7 @@ E = lambda s: html.escape(str(s), quote=True)
 WA = "905425135777"
 PDF_REL = "assets/katalog/argent-kurumsal-giyim-katalog.pdf"
 IMG = "assets/images/katalog/{}.webp"
-PAGE = "taslak-katalog.html"
+PAGE = "kurumsal-katalog.html"
 
 data = json.load(open(f"{ROOT}/data/katalog.json", encoding="utf8"))
 cats = data["kategoriler"]
@@ -42,9 +42,12 @@ def site_page():
     shell = open(f"{ROOT}/personel-kiyafetleri.html", encoding="utf8").read()
     head, rest = shell.split('<main class="workwear-page kg-page">', 1)
     _, tail = rest.split("</main>", 1)
-    head = head.replace("<head>", '<head><meta name="robots" content="noindex, nofollow">', 1)
     head = re.sub(r"<title>.*?</title>", "<title>Hazır Koleksiyon | Argent Kurumsal Giyim</title>", head)
-    head = head.replace('<body class="kg-body">', '<body class="kg-body"><div style="position:sticky;top:0;z-index:999;background:#c0392b;color:#fff;text-align:center;font:600 13px/1.4 sans-serif;padding:6px">TASLAK – Hazır Koleksiyon kataloğu önizlemesi</div>')
+    head = head.replace("https://argenttekstil.com/personel-kiyafetleri.html", "https://argenttekstil.com/" + PAGE)
+    head = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Argent Kurumsal Giyim hazır koleksiyonu: yelek, softshell, polar ve iş güvenliği ürünleri. Logonuz nakış veya baskıyla, 10 adetten itibaren. PDF kataloğu indirin.', head)
+    head = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]*">', "", head)
+    head = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*', r'\1Yelek, softshell, polar ve iş güvenliği ürünleri; logonuz nakış veya baskıyla. PDF kataloğu indirin.', head)
+    head = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*', r'\1Hazır Koleksiyon | Argent Kurumsal Giyim', head)
     tabs = '<button class="kc-tab is-active" type="button" data-cat="all">Tümü</button>' + "".join(
         f'<button class="kc-tab" type="button" data-cat="{E(c["id"])}">{E(c["ad"])}</button>' for c in cats)
     grid = "".join(card(p) for p in prods)

@@ -79,6 +79,8 @@ def fix_links(s):
     for tr, en in SLUG.items():
         s = s.replace(SITE + tr, SITE + "en/" + en)
     s = s.replace('href="' + SITE + '"', 'href="' + SITE + 'en/"')
+    # TR-only pages (no EN version yet)
+    s = s.replace('href="kurumsal-katalog.html"', 'href="../kurumsal-katalog.html"')
     return s
 
 def hreflang(tr_file):
