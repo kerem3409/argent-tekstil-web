@@ -1578,3 +1578,12 @@ body.dialog-open { overflow: hidden; }
 .kg-collection p { margin: 0; max-width: 560px; color: #d6dbe8; }
 .kg-collection .eyebrow { color: #f0c08a; }
 .kg-collection .text-link { color: #fff; }
+.kg-coll-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; margin: 8px 0 20px; }
+.kg-coll-head .kg-make__sub { margin: 0 0 6px; }
+.kg-coll-head p { margin: 0; color: #4a4f5c; max-width: 560px; }
+.kg-custom-box { display: flex; justify-content: space-between; align-items: center; gap: 24px 40px; flex-wrap: wrap; margin-top: 28px; padding: 28px 30px; border-radius: var(--radius); background: var(--kg); color: #fff; }
+.kg-custom-box h3 { margin: 6px 0 8px; color: #fff; font-size: 1.35rem; }
+.kg-custom-box p { margin: 0; max-width: 560px; color: #d6dbe8; }
+.kg-custom-box .eyebrow { color: #f0c08a; }
+.kg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.kg-chips li { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font-size: .86rem; }

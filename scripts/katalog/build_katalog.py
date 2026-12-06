@@ -13,7 +13,6 @@ E = lambda s: html.escape(str(s), quote=True)
 WA = "905425135777"
 PDF_REL = "assets/katalog/argent-kurumsal-giyim-katalog.pdf"
 IMG = "assets/images/katalog/{}.webp"
-PAGE = "kurumsal-katalog.html"
 
 data = json.load(open(f"{ROOT}/data/katalog.json", encoding="utf8"))
 cats = data["kategoriler"]
@@ -25,84 +24,66 @@ def wa(text):
     return f"https://wa.me/{WA}?text=" + urllib.parse.quote(text)
 
 
-# ---------------------------------------------------------------- site page
-def card(p):
-    v0 = p["varyantlar"][0]
-    dots = "".join(f'<span class="kc-dot" style="--c:{E(v["renk"])}" title="{E(v["ad"])}"></span>' for v in p["varyantlar"])
-    n = len(p["varyantlar"])
-    count = f'<span class="kc-count">{n} seçenek</span>' if n > 1 else f'<span class="kc-count">{E(v0["ad"])}</span>'
-    return (f'<article class="kc-card" data-cat="{E(p["kategori"])}" data-id="{E(p["id"])}">'
-            f'<button class="kc-card__btn" type="button" aria-label="{E(p["ad"])} detayını aç">'
-            f'<span class="kc-card__media"><img src="{IMG.format(v0["gorsel"])}" alt="{E(p["ad"])}" width="600" height="720" loading="lazy" decoding="async"></span>'
-            f'<span class="kc-card__body"><span class="kc-card__cat">{E(catname[p["kategori"]])}</span><span class="kc-card__name">{E(p["ad"])}</span>'
-            f'<span class="kc-card__meta"><span class="kc-dots">{dots}</span>{count}</span></span></button></article>')
+# ---------------------------------------------------------------- site (Kurumsal Giyim sayfasına gömülü)
+TR_PAGE, EN_PAGE = "personel-kiyafetleri.html", "en/workwear.html"
+M1, M2 = "<!-- KATALOG-BASLANGIC -->", "<!-- KATALOG-BITIS -->"
+D1, D2 = "<!-- KATALOG-PENCERE-BASLANGIC -->", "<!-- KATALOG-PENCERE-BITIS -->"
+UI = {
+    "tr": {"all": "Tümü", "opts": "{n} seçenek", "open": "{p} detayını aç", "cats": "Kategoriler", "close": "Kapat", "colour": "Renk",
+           "fabric": "Kumaş", "cta": "Bu Ürün İçin Teklif İsteyin", "note": "Logonuz nakış veya baskıyla işlenir · 10 adetten itibaren",
+           "msg": "Merhaba, Argent Kurumsal Giyim hazır koleksiyonundaki \"{p} ({v})\" için teklif almak istiyorum."},
+    "en": {"all": "All", "opts": "{n} options", "open": "Open {p} details", "cats": "Categories", "close": "Close", "colour": "Colour",
+           "fabric": "Fabric", "cta": "Request a Quote for This Item", "note": "Your logo embroidered or printed · from 10 pieces",
+           "msg": "Hello, I would like a quote for \"{p} ({v})\" from the Argent Corporate Wear ready collection."},
+}
 
 
-def site_page():
-    shell = open(f"{ROOT}/personel-kiyafetleri.html", encoding="utf8").read()
-    head, rest = shell.split('<main class="workwear-page kg-page">', 1)
-    _, tail = rest.split("</main>", 1)
-    head = re.sub(r"<title>.*?</title>", "<title>Hazır Koleksiyon | Argent Kurumsal Giyim</title>", head)
-    head = head.replace("https://argenttekstil.com/personel-kiyafetleri.html", "https://argenttekstil.com/" + PAGE)
-    head = re.sub(r'(<meta name="description" content=")[^"]*', r'\1Argent Kurumsal Giyim hazır koleksiyonu: yelek, softshell, polar ve iş güvenliği ürünleri. Logonuz nakış veya baskıyla, 10 adetten itibaren. PDF kataloğu indirin.', head)
-    head = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]*">', "", head)
-    head = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*', r'\1Yelek, softshell, polar ve iş güvenliği ürünleri; logonuz nakış veya baskıyla. PDF kataloğu indirin.', head)
-    head = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*', r'\1Hazır Koleksiyon | Argent Kurumsal Giyim', head)
-    tabs = '<button class="kc-tab is-active" type="button" data-cat="all">Tümü</button>' + "".join(
-        f'<button class="kc-tab" type="button" data-cat="{E(c["id"])}">{E(c["ad"])}</button>' for c in cats)
-    grid = "".join(card(p) for p in prods)
-    pdata = json.dumps({p["id"]: {"ad": p["ad"], "cat": catname[p["kategori"]], "aciklama": p["aciklama"], "kumas": p.get("kumas", ""),
-                                 "v": [{"ad": v["ad"], "renk": v["renk"], "img": IMG.format(v["gorsel"])} for v in p["varyantlar"]]} for p in prods},
+def L(obj, key, lang):
+    return obj.get(key + "_en", obj.get(key, "")) if lang == "en" else obj.get(key, "")
+
+
+def block(lang):
+    u = UI[lang]
+    pre = "../" if lang == "en" else ""
+    cn = {c["id"]: L(c, "ad", lang) for c in cats}
+    tabs = f'<button class="kc-tab is-active" type="button" data-cat="all">{u["all"]}</button>' + "".join(
+        f'<button class="kc-tab" type="button" data-cat="{E(c["id"])}">{E(cn[c["id"]])}</button>' for c in cats)
+    cards = ""
+    for p in prods:
+        v0 = p["varyantlar"][0]; n = len(p["varyantlar"]); name = L(p, "ad", lang)
+        dots = "".join(f'<span class="kc-dot" style="--c:{E(v["renk"])}" title="{E(L(v, "ad", lang))}"></span>' for v in p["varyantlar"])
+        cnt = u["opts"].format(n=n) if n > 1 else L(v0, "ad", lang)
+        cards += (f'<article class="kc-card" data-cat="{E(p["kategori"])}" data-id="{E(p["id"])}">'
+                  f'<button class="kc-card__btn" type="button" aria-label="{E(u["open"].format(p=name))}">'
+                  f'<span class="kc-card__media"><img src="{pre}{IMG.format(v0["gorsel"])}" alt="{E(name)}" width="600" height="720" loading="lazy" decoding="async"></span>'
+                  f'<span class="kc-card__body"><span class="kc-card__cat">{E(cn[p["kategori"]])}</span><span class="kc-card__name">{E(name)}</span>'
+                  f'<span class="kc-card__meta"><span class="kc-dots">{dots}</span><span class="kc-count">{E(cnt)}</span></span></span></button></article>')
+    sec = f'{M1}<div class="kc-tabs" role="tablist" aria-label="{u["cats"]}">{tabs}</div><div class="kc-grid">{cards}</div>{M2}'
+    pdata = json.dumps({p["id"]: {"ad": L(p, "ad", lang), "cat": cn[p["kategori"]], "aciklama": L(p, "aciklama", lang), "kumas": L(p, "kumas", lang),
+                                 "v": [{"ad": L(v, "ad", lang), "renk": v["renk"], "img": pre + IMG.format(v["gorsel"])} for v in p["varyantlar"]]} for p in prods},
                        ensure_ascii=False)
-    main = f'''<main class="workwear-page kg-page kc-page">
-    <section class="kc-hero">
-      <div class="container kc-hero__inner">
-        <div class="kc-hero__copy reveal">
-          <span class="kg-mark">ARGENT <b>KURUMSAL GİYİM</b></span>
-          <h1>Hazır Koleksiyon</h1>
-          <p class="kc-lead">Stoktan hızlıca teslim edilen yelek, mont, softshell ve polar ürünler. İşinizin koşuluna uygun modeli birlikte seçer, logonuzu nakış ya da baskıyla işleriz.</p>
-          <ul class="kc-facts"><li><b>10 adetten</b> itibaren</li><li>Logonuz <b>nakış veya baskıyla</b></li><li>Fiyat <b>teklif üzerinden</b></li></ul>
-          <div class="button-row"><a class="btn kg-btn" href="{PDF_REL}" download>Kataloğu İndir (PDF)</a><a class="text-link text-link--arrow" href="personel-kiyafetleri.html">Özel Üretim</a></div>
-        </div>
-        <p class="kg-says kc-hero__mona reveal"><img src="assets/images/is-elbiseleri/mona-goster.webp" alt="" width="240" height="326" decoding="async"><span>Bir ürüne dokunun; renklerini görün, tek tuşla teklif isteyin.</span></p>
-      </div>
-    </section>
+    dlg = (f'{D1}<dialog class="kc-dialog" id="kc-dialog" aria-labelledby="kc-d-name" data-msg="{E(u["msg"])}" data-fabric="{E(u["fabric"])}">'
+           f'<button class="kc-dialog__close" type="button" aria-label="{u["close"]}">×</button><div class="kc-dialog__grid">'
+           f'<div class="kc-dialog__media"><img id="kc-d-img" src="" alt="" width="600" height="720"></div><div class="kc-dialog__body">'
+           f'<span class="kc-card__cat" id="kc-d-cat"></span><h2 id="kc-d-name"></h2><p id="kc-d-desc"></p><p class="kc-d-fabric" id="kc-d-fabric"></p>'
+           f'<p class="kc-d-label">{u["colour"]}: <b id="kc-d-vname"></b></p><div class="kc-variants" id="kc-d-variants"></div>'
+           f'<a class="btn kg-btn kc-d-wa" id="kc-d-wa" href="#" target="_blank" rel="noopener noreferrer">{u["cta"]}</a>'
+           f'<p class="kc-d-note">{u["note"]}</p></div></div></dialog>'
+           f'<script type="application/json" id="kc-data">{pdata}</script>{D2}')
+    return sec, dlg
 
-    <section class="kc-list section" id="koleksiyon">
-      <div class="container">
-        <div class="kc-tabs" role="tablist" aria-label="Kategoriler">{tabs}</div>
-        <div class="kc-grid">{grid}</div>
-        <p class="kg-note">Ürün görselleri renk ve model fikri vermek içindir; kumaş ve renk seçeneklerini teklif aşamasında netleştiriyoruz.</p>
-      </div>
-    </section>
 
-    <section class="kc-custom">
-      <div class="container kc-custom__inner">
-        <div><span class="eyebrow">ARADIĞINIZ BURADA YOK MU?</span><h2>Size Özel Üretim</h2><p>Kumaşından gramajına, renginden modeline kadar ekibinize özel üretim: 30 adetten itibaren, kendi atölyemizde.</p></div>
-        <div class="button-row"><a class="btn kg-btn" href="personel-kiyafetleri.html">Özel Üretimi İnceleyin</a><a class="btn btn--outline kg-btn-ghost" href="https://wa.me/{WA}" target="_blank" rel="noopener noreferrer">WhatsApp’tan Yazın</a></div>
-      </div>
-    </section>
+def inject(path, lang):
+    s = open(f"{ROOT}/{path}", encoding="utf8").read()
+    sec, dlg = block(lang)
+    s = re.sub(re.escape(M1) + r".*?" + re.escape(M2), lambda m: sec, s, flags=re.S)
+    s = re.sub(re.escape(D1) + r".*?" + re.escape(D2), lambda m: dlg, s, flags=re.S)
+    open(f"{ROOT}/{path}", "w", encoding="utf8").write(s)
 
-    <dialog class="kc-dialog" id="kc-dialog" aria-labelledby="kc-d-name">
-      <button class="kc-dialog__close" type="button" aria-label="Kapat">×</button>
-      <div class="kc-dialog__grid">
-        <div class="kc-dialog__media"><img id="kc-d-img" src="" alt="" width="600" height="720"></div>
-        <div class="kc-dialog__body">
-          <span class="kc-card__cat" id="kc-d-cat"></span>
-          <h2 id="kc-d-name"></h2>
-          <p id="kc-d-desc"></p>
-          <p class="kc-d-fabric" id="kc-d-fabric"></p>
-          <p class="kc-d-label">Renk: <b id="kc-d-vname"></b></p>
-          <div class="kc-variants" id="kc-d-variants"></div>
-          <a class="btn kg-btn kc-d-wa" id="kc-d-wa" href="#" target="_blank" rel="noopener noreferrer">Bu Ürün İçin Teklif İsteyin</a>
-          <p class="kc-d-note">Logonuz nakış veya baskıyla işlenir · 10 adetten itibaren</p>
-        </div>
-      </div>
-    </dialog>
-    <script type="application/json" id="kc-data">{pdata}</script>
-  </main>'''
-    tail = tail.replace("</body>", '<script src="js/katalog.js?v=2" defer></script></body>', 1)
-    open(f"{ROOT}/{PAGE}", "w", encoding="utf8").write(head + main + tail)
+
+def inject_en():
+    if os.path.exists(f"{ROOT}/{EN_PAGE}"):
+        inject(EN_PAGE, "en")
 
 
 # ---------------------------------------------------------------- PDF
@@ -238,6 +219,9 @@ def build_pdf():
 
 
 if __name__ == "__main__":
-    site_page()
+    import subprocess, sys
+    inject(TR_PAGE, "tr")
+    subprocess.run([sys.executable, f"{ROOT}/scripts/i18n/make_en.py"], check=True, stdout=subprocess.DEVNULL)
+    inject_en()
     build_pdf()
     print("katalog:", len(prods), "ürün,", os.path.getsize(f"{ROOT}/{PDF_REL}") // 1024, "KB PDF")

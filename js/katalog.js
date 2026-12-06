@@ -23,7 +23,7 @@
     $('kc-d-vname').textContent = v.ad;
     $('kc-d-variants').querySelectorAll('button').forEach((b, j) => b.classList.toggle('is-active', j === i));
     const link = `${location.origin}${location.pathname}#urun=${current.id}&renk=${i + 1}`;
-    const msg = `Merhaba, Argent Kurumsal Giyim hazır koleksiyonundaki "${current.ad} (${v.ad})" için teklif almak istiyorum.\n${link}`;
+    const msg = `${dlg.dataset.msg.replace('{p}', current.ad).replace('{v}', v.ad)}\n${link}`;
     $('kc-d-wa').href = `https://wa.me/905425135777?text=${encodeURIComponent(msg)}`;
   };
   const open = (id, vi = 0) => {
@@ -33,7 +33,7 @@
     $('kc-d-cat').textContent = current.cat;
     $('kc-d-name').textContent = current.ad;
     $('kc-d-desc').textContent = current.aciklama;
-    $('kc-d-fabric').textContent = current.kumas ? `Kumaş: ${current.kumas}` : '';
+    $('kc-d-fabric').textContent = current.kumas ? `${dlg.dataset.fabric}: ${current.kumas}` : '';
     $('kc-d-fabric').hidden = !current.kumas;
     $('kc-d-variants').innerHTML = current.v.map((v) =>
       `<button type="button" aria-label="${v.ad}"><img src="${v.img}" alt="" width="60" height="72"><span style="--c:${v.renk}"></span></button>`).join('');

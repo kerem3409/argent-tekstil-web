@@ -1,61 +1,353 @@
 {
-  "_not": "Argent Kurumsal Giyim – Hazır Koleksiyon. 'kaynak' alanı yalnızca iç kayıt içindir, sitede ve PDF'te gösterilmez.",
-  "kategoriler": [
-    {"id": "is-guvenligi", "ad": "İş Güvenliği ve Saha"},
-    {"id": "yelek", "ad": "Yelekler"},
-    {"id": "softshell", "ad": "Softshell"},
-    {"id": "polar", "ad": "Polar"}
-  ],
-  "urunler": [
-    {"id": "ikaz-yelegi", "kategori": "is-guvenligi", "kaynak": "formatek", "ad": "İkaz Yeleği",
-     "aciklama": "Reflektör şeritli, hafif ikaz yeleği. Depo, otopark, etkinlik ve saha ekiplerinin uzaktan kolayca görünmesi için.",
-     "varyantlar": [{"ad": "Sarı", "renk": "#e9e31f", "gorsel": "ik-030"}, {"ad": "Turuncu", "renk": "#f26a1b", "gorsel": "ik-027"}, {"ad": "Kırmızı", "renk": "#d1262c", "gorsel": "ik-028"}, {"ad": "Yeşil", "renk": "#2a9a4a", "gorsel": "ik-029"}]},
-    {"id": "muhendis-yelegi", "kategori": "is-guvenligi", "kaynak": "formatek", "ad": "Mühendis Yeleği",
-     "aciklama": "Çok cepli, reflektör şeritli, siyah kombinli yelek. Şantiye ve saha yöneticileri için hem görünür hem kullanışlı.",
-     "varyantlar": [{"ad": "Sarı", "renk": "#e9e31f", "gorsel": "ik-023"}, {"ad": "Turuncu", "renk": "#f26a1b", "gorsel": "ik-024"}]},
-    {"id": "fileli-muhendis-yelegi", "kategori": "is-guvenligi", "kaynak": "formatek", "ad": "Fileli Mühendis Yeleği",
-     "aciklama": "Fileli bölümleri sayesinde sıcak havada nefes alır. Çok cepli, reflektör şeritli, siyah kombinli.",
-     "varyantlar": [{"ad": "Sarı", "renk": "#e9e31f", "gorsel": "ik-021"}, {"ad": "Turuncu", "renk": "#f26a1b", "gorsel": "ik-022"}]},
-    {"id": "oxford-kaban", "kategori": "is-guvenligi", "kaynak": "formatek", "ad": "Reflektörlü Oxford Kaban",
-     "aciklama": "Lacivert kombinli, reflektör şeritli kışlık kaban. Soğukta açık alanda ve gece çalışan ekipler için.",
-     "kumas": "Oxford",
-     "varyantlar": [{"ad": "Sarı", "renk": "#e9e31f", "gorsel": "ik-025"}, {"ad": "Turuncu", "renk": "#f26a1b", "gorsel": "ik-026"}]},
-    {"id": "kapitone-yelek", "kategori": "yelek", "kaynak": "formatek", "ad": "Kapitone Yelek",
-     "aciklama": "Baklava kapitoneli, çıtçıtlı klasik yelek. Mağaza, otel ve ofis ekipleri için şık ve sıcak bir kat.",
-     "varyantlar": [{"ad": "Lacivert", "renk": "#1f2c4d", "gorsel": "yl-004"}, {"ad": "Siyah", "renk": "#1b1b1b", "gorsel": "yl-005"}, {"ad": "Kiremit", "renk": "#a8432f", "gorsel": "yl-006"}, {"ad": "Kahverengi", "renk": "#8a5a2b", "gorsel": "yl-007"}]},
-    {"id": "kombinli-kapitone-yelek", "kategori": "yelek", "kaynak": "formatek", "ad": "Kombinli Kapitone Yelek",
-     "aciklama": "Kapitone gövde ve düz yan paneller. Hafif, hareket rahatlığı veren, günlük kullanıma uygun yelek.",
-     "varyantlar": [{"ad": "Siyah", "renk": "#1b1b1b", "gorsel": "yl-001"}]},
-    {"id": "polar-astarli-yelek", "kategori": "yelek", "kaynak": "formatek", "ad": "Polar Astarlı Mikro Yelek",
-     "aciklama": "İçi polar astarlı, fermuarlı mikro kumaş yelek. Soğuk depolar ve kış ayları için.",
-     "kumas": "Mikro kumaş, polar astar",
-     "varyantlar": [{"ad": "Siyah / kırmızı astar", "renk": "#1b1b1b", "gorsel": "yl-002"}, {"ad": "Siyah / gri biye", "renk": "#3a3a3a", "gorsel": "yl-003"}]},
-    {"id": "peto-yelek", "kategori": "yelek", "kaynak": "formatek", "ad": "Peto Kombin Yelek",
-     "aciklama": "Siyah kapitone gövde, saks mavisi yan paneller. Sportif görünümlü, hafif yelek.",
-     "varyantlar": [{"ad": "Siyah / saks", "renk": "#1b1b1b", "gorsel": "yl-008"}]},
-    {"id": "softshell-mont", "kategori": "softshell", "kaynak": "formatek", "ad": "Softshell Mont",
-     "aciklama": "Rüzgâr kesen softshell kumaş, fermuarlı cepler. Dış saha, servis ve sürücü ekipleri için.",
-     "kumas": "Softshell",
-     "varyantlar": [{"ad": "Siyah", "renk": "#1b1b1b", "gorsel": "ug-007"}]},
-    {"id": "softshell-mont-kapusonlu", "kategori": "softshell", "kaynak": "formatek", "ad": "Kapüşonlu Softshell Mont",
-     "aciklama": "Kapüşonlu softshell mont. Yağmurlu ve rüzgârlı havalarda açık alanda çalışanlar için.",
-     "kumas": "Softshell",
-     "varyantlar": [{"ad": "Siyah", "renk": "#1b1b1b", "gorsel": "ug-008"}]},
-    {"id": "softshell-yelek-pilot", "kategori": "softshell", "kaynak": "formatek", "ad": "Softshell Yelek, Pilot Model",
-     "aciklama": "Dik yakalı, pilot model softshell yelek. Reflektör biyeli, fermuarlı cepli.",
-     "kumas": "Softshell",
-     "varyantlar": [{"ad": "Siyah", "renk": "#1b1b1b", "gorsel": "ug-009"}]},
-    {"id": "softshell-yelek-su-gecirmez", "kategori": "softshell", "kaynak": "formatek", "ad": "Su Geçirmez Softshell Yelek",
-     "aciklama": "Su geçirmez softshell kumaş, ters fermuar detayı. Değişken havalarda dışarıda çalışan ekipler için.",
-     "kumas": "Su geçirmez softshell",
-     "varyantlar": [{"ad": "Siyah", "renk": "#1b1b1b", "gorsel": "ug-010"}]},
-    {"id": "polar-mont", "kategori": "polar", "kaynak": "formatek", "ad": "Polar Mont",
-     "aciklama": "Fermuarlı, cepli polar mont. Hafif 220 gr ve daha sıcak 280 gr seçenekleriyle.",
-     "kumas": "Polar, 220 veya 280 gr",
-     "varyantlar": [{"ad": "Kırmızı, 220 gr", "renk": "#c3202b", "gorsel": "ug-003"}, {"ad": "Siyah, 220 gr", "renk": "#1b1b1b", "gorsel": "ug-005"}, {"ad": "Siyah, 280 gr", "renk": "#2b2b2b", "gorsel": "ug-004"}]},
-    {"id": "soft-polar-ceket", "kategori": "polar", "kaynak": "formatek", "ad": "Soft Polar Ceket",
-     "aciklama": "Yumuşak dokulu polar ceket, kolda fermuarlı cep. Gri gövde, siyah omuz kombini.",
-     "kumas": "Soft polar",
-     "varyantlar": [{"ad": "Gri / siyah", "renk": "#6b6b6b", "gorsel": "ug-006"}]}
-  ]
+ "_not": "Argent Kurumsal Giyim – Hazır Koleksiyon. 'kaynak' alanı yalnızca iç kayıt içindir, sitede ve PDF'te gösterilmez.",
+ "kategoriler": [
+  {
+   "id": "is-guvenligi",
+   "ad": "İş Güvenliği ve Saha",
+   "ad_en": "Safety & Field"
+  },
+  {
+   "id": "yelek",
+   "ad": "Yelekler",
+   "ad_en": "Vests"
+  },
+  {
+   "id": "softshell",
+   "ad": "Softshell",
+   "ad_en": "Softshell"
+  },
+  {
+   "id": "polar",
+   "ad": "Polar",
+   "ad_en": "Fleece"
+  }
+ ],
+ "urunler": [
+  {
+   "id": "ikaz-yelegi",
+   "kategori": "is-guvenligi",
+   "kaynak": "formatek",
+   "ad": "İkaz Yeleği",
+   "aciklama": "Reflektör şeritli, hafif ikaz yeleği. Depo, otopark, etkinlik ve saha ekiplerinin uzaktan kolayca görünmesi için.",
+   "varyantlar": [
+    {
+     "ad": "Sarı",
+     "renk": "#e9e31f",
+     "gorsel": "ik-030",
+     "ad_en": "Yellow"
+    },
+    {
+     "ad": "Turuncu",
+     "renk": "#f26a1b",
+     "gorsel": "ik-027",
+     "ad_en": "Orange"
+    },
+    {
+     "ad": "Kırmızı",
+     "renk": "#d1262c",
+     "gorsel": "ik-028",
+     "ad_en": "Red"
+    },
+    {
+     "ad": "Yeşil",
+     "renk": "#2a9a4a",
+     "gorsel": "ik-029",
+     "ad_en": "Green"
+    }
+   ],
+   "ad_en": "Hi-Vis Vest",
+   "aciklama_en": "Lightweight hi-vis vest with reflective tape, so warehouse, parking, event and field teams are easy to spot."
+  },
+  {
+   "id": "muhendis-yelegi",
+   "kategori": "is-guvenligi",
+   "kaynak": "formatek",
+   "ad": "Mühendis Yeleği",
+   "aciklama": "Çok cepli, reflektör şeritli, siyah kombinli yelek. Şantiye ve saha yöneticileri için hem görünür hem kullanışlı.",
+   "varyantlar": [
+    {
+     "ad": "Sarı",
+     "renk": "#e9e31f",
+     "gorsel": "ik-023",
+     "ad_en": "Yellow"
+    },
+    {
+     "ad": "Turuncu",
+     "renk": "#f26a1b",
+     "gorsel": "ik-024",
+     "ad_en": "Orange"
+    }
+   ],
+   "ad_en": "Engineer's Vest",
+   "aciklama_en": "Multi-pocket hi-vis vest with reflective tape and black panels; visible and practical for site supervisors."
+  },
+  {
+   "id": "fileli-muhendis-yelegi",
+   "kategori": "is-guvenligi",
+   "kaynak": "formatek",
+   "ad": "Fileli Mühendis Yeleği",
+   "aciklama": "Fileli bölümleri sayesinde sıcak havada nefes alır. Çok cepli, reflektör şeritli, siyah kombinli.",
+   "varyantlar": [
+    {
+     "ad": "Sarı",
+     "renk": "#e9e31f",
+     "gorsel": "ik-021",
+     "ad_en": "Yellow"
+    },
+    {
+     "ad": "Turuncu",
+     "renk": "#f26a1b",
+     "gorsel": "ik-022",
+     "ad_en": "Orange"
+    }
+   ],
+   "ad_en": "Mesh Engineer's Vest",
+   "aciklama_en": "Mesh panels keep it breathable in hot weather. Multi-pocket, reflective tape, black panels."
+  },
+  {
+   "id": "oxford-kaban",
+   "kategori": "is-guvenligi",
+   "kaynak": "formatek",
+   "ad": "Reflektörlü Oxford Kaban",
+   "aciklama": "Lacivert kombinli, reflektör şeritli kışlık kaban. Soğukta açık alanda ve gece çalışan ekipler için.",
+   "kumas": "Oxford",
+   "varyantlar": [
+    {
+     "ad": "Sarı",
+     "renk": "#e9e31f",
+     "gorsel": "ik-025",
+     "ad_en": "Yellow"
+    },
+    {
+     "ad": "Turuncu",
+     "renk": "#f26a1b",
+     "gorsel": "ik-026",
+     "ad_en": "Orange"
+    }
+   ],
+   "ad_en": "Reflective Oxford Parka",
+   "aciklama_en": "Winter parka with navy panels and reflective tape, for teams working outdoors in the cold and at night.",
+   "kumas_en": "Oxford"
+  },
+  {
+   "id": "kapitone-yelek",
+   "kategori": "yelek",
+   "kaynak": "formatek",
+   "ad": "Kapitone Yelek",
+   "aciklama": "Baklava kapitoneli, çıtçıtlı klasik yelek. Mağaza, otel ve ofis ekipleri için şık ve sıcak bir kat.",
+   "varyantlar": [
+    {
+     "ad": "Lacivert",
+     "renk": "#1f2c4d",
+     "gorsel": "yl-004",
+     "ad_en": "Navy"
+    },
+    {
+     "ad": "Siyah",
+     "renk": "#1b1b1b",
+     "gorsel": "yl-005",
+     "ad_en": "Black"
+    },
+    {
+     "ad": "Kiremit",
+     "renk": "#a8432f",
+     "gorsel": "yl-006",
+     "ad_en": "Brick red"
+    },
+    {
+     "ad": "Kahverengi",
+     "renk": "#8a5a2b",
+     "gorsel": "yl-007",
+     "ad_en": "Brown"
+    }
+   ],
+   "ad_en": "Quilted Vest",
+   "aciklama_en": "Classic diamond-quilted snap vest; a smart, warm layer for retail, hotel and office teams."
+  },
+  {
+   "id": "kombinli-kapitone-yelek",
+   "kategori": "yelek",
+   "kaynak": "formatek",
+   "ad": "Kombinli Kapitone Yelek",
+   "aciklama": "Kapitone gövde ve düz yan paneller. Hafif, hareket rahatlığı veren, günlük kullanıma uygun yelek.",
+   "varyantlar": [
+    {
+     "ad": "Siyah",
+     "renk": "#1b1b1b",
+     "gorsel": "yl-001",
+     "ad_en": "Black"
+    }
+   ],
+   "ad_en": "Panelled Quilted Vest",
+   "aciklama_en": "Quilted body with flat side panels; light, easy to move in and made for daily wear."
+  },
+  {
+   "id": "polar-astarli-yelek",
+   "kategori": "yelek",
+   "kaynak": "formatek",
+   "ad": "Polar Astarlı Mikro Yelek",
+   "aciklama": "İçi polar astarlı, fermuarlı mikro kumaş yelek. Soğuk depolar ve kış ayları için.",
+   "kumas": "Mikro kumaş, polar astar",
+   "varyantlar": [
+    {
+     "ad": "Siyah / kırmızı astar",
+     "renk": "#1b1b1b",
+     "gorsel": "yl-002",
+     "ad_en": "Black / red lining"
+    },
+    {
+     "ad": "Siyah / gri biye",
+     "renk": "#3a3a3a",
+     "gorsel": "yl-003",
+     "ad_en": "Black / grey piping"
+    }
+   ],
+   "ad_en": "Fleece-Lined Micro Vest",
+   "aciklama_en": "Zip-up micro-fabric vest with fleece lining, for cold storage and winter months.",
+   "kumas_en": "Micro fabric, fleece lining"
+  },
+  {
+   "id": "peto-yelek",
+   "kategori": "yelek",
+   "kaynak": "formatek",
+   "ad": "Peto Kombin Yelek",
+   "aciklama": "Siyah kapitone gövde, saks mavisi yan paneller. Sportif görünümlü, hafif yelek.",
+   "varyantlar": [
+    {
+     "ad": "Siyah / saks",
+     "renk": "#1b1b1b",
+     "gorsel": "yl-008",
+     "ad_en": "Black / royal blue"
+    }
+   ],
+   "ad_en": "Peto Contrast Vest",
+   "aciklama_en": "Black quilted body with royal blue side panels; a light vest with a sporty look."
+  },
+  {
+   "id": "softshell-mont",
+   "kategori": "softshell",
+   "kaynak": "formatek",
+   "ad": "Softshell Mont",
+   "aciklama": "Rüzgâr kesen softshell kumaş, fermuarlı cepler. Dış saha, servis ve sürücü ekipleri için.",
+   "kumas": "Softshell",
+   "varyantlar": [
+    {
+     "ad": "Siyah",
+     "renk": "#1b1b1b",
+     "gorsel": "ug-007",
+     "ad_en": "Black"
+    }
+   ],
+   "ad_en": "Softshell Jacket",
+   "aciklama_en": "Wind-resistant softshell with zip pockets, for field, service and driver teams.",
+   "kumas_en": "Softshell"
+  },
+  {
+   "id": "softshell-mont-kapusonlu",
+   "kategori": "softshell",
+   "kaynak": "formatek",
+   "ad": "Kapüşonlu Softshell Mont",
+   "aciklama": "Kapüşonlu softshell mont. Yağmurlu ve rüzgârlı havalarda açık alanda çalışanlar için.",
+   "kumas": "Softshell",
+   "varyantlar": [
+    {
+     "ad": "Siyah",
+     "renk": "#1b1b1b",
+     "gorsel": "ug-008",
+     "ad_en": "Black"
+    }
+   ],
+   "ad_en": "Hooded Softshell Jacket",
+   "aciklama_en": "Hooded softshell jacket for people working outdoors in wind and rain.",
+   "kumas_en": "Softshell"
+  },
+  {
+   "id": "softshell-yelek-pilot",
+   "kategori": "softshell",
+   "kaynak": "formatek",
+   "ad": "Softshell Yelek, Pilot Model",
+   "aciklama": "Dik yakalı, pilot model softshell yelek. Reflektör biyeli, fermuarlı cepli.",
+   "kumas": "Softshell",
+   "varyantlar": [
+    {
+     "ad": "Siyah",
+     "renk": "#1b1b1b",
+     "gorsel": "ug-009",
+     "ad_en": "Black"
+    }
+   ],
+   "ad_en": "Pilot Softshell Vest",
+   "aciklama_en": "Stand-collar pilot-style softshell vest with reflective piping and zip pockets.",
+   "kumas_en": "Softshell"
+  },
+  {
+   "id": "softshell-yelek-su-gecirmez",
+   "kategori": "softshell",
+   "kaynak": "formatek",
+   "ad": "Su Geçirmez Softshell Yelek",
+   "aciklama": "Su geçirmez softshell kumaş, ters fermuar detayı. Değişken havalarda dışarıda çalışan ekipler için.",
+   "kumas": "Su geçirmez softshell",
+   "varyantlar": [
+    {
+     "ad": "Siyah",
+     "renk": "#1b1b1b",
+     "gorsel": "ug-010",
+     "ad_en": "Black"
+    }
+   ],
+   "ad_en": "Waterproof Softshell Vest",
+   "aciklama_en": "Waterproof softshell with a reverse zip, for teams working outdoors in changing weather.",
+   "kumas_en": "Waterproof softshell"
+  },
+  {
+   "id": "polar-mont",
+   "kategori": "polar",
+   "kaynak": "formatek",
+   "ad": "Polar Mont",
+   "aciklama": "Fermuarlı, cepli polar mont. Hafif 220 gr ve daha sıcak 280 gr seçenekleriyle.",
+   "kumas": "Polar, 220 veya 280 gr",
+   "varyantlar": [
+    {
+     "ad": "Kırmızı, 220 gr",
+     "renk": "#c3202b",
+     "gorsel": "ug-003",
+     "ad_en": "Red, 220 gsm"
+    },
+    {
+     "ad": "Siyah, 220 gr",
+     "renk": "#1b1b1b",
+     "gorsel": "ug-005",
+     "ad_en": "Black, 220 gsm"
+    },
+    {
+     "ad": "Siyah, 280 gr",
+     "renk": "#2b2b2b",
+     "gorsel": "ug-004",
+     "ad_en": "Black, 280 gsm"
+    }
+   ],
+   "ad_en": "Fleece Jacket",
+   "aciklama_en": "Full-zip fleece jacket with pockets, in a light 220 gsm or warmer 280 gsm option.",
+   "kumas_en": "Fleece, 220 or 280 gsm"
+  },
+  {
+   "id": "soft-polar-ceket",
+   "kategori": "polar",
+   "kaynak": "formatek",
+   "ad": "Soft Polar Ceket",
+   "aciklama": "Yumuşak dokulu polar ceket, kolda fermuarlı cep. Gri gövde, siyah omuz kombini.",
+   "kumas": "Soft polar",
+   "varyantlar": [
+    {
+     "ad": "Gri / siyah",
+     "renk": "#6b6b6b",
+     "gorsel": "ug-006",
+     "ad_en": "Grey / black"
+    }
+   ],
+   "ad_en": "Soft Fleece Jacket",
+   "aciklama_en": "Soft-touch fleece jacket with a zip sleeve pocket; grey body with black shoulders.",
+   "kumas_en": "Soft fleece"
+  }
+ ]
 }

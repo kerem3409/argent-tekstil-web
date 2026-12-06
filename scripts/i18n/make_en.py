@@ -34,6 +34,7 @@ def translate_html(s):
     blocks = []
     def keep(m):
         blocks.append(m.group(0)); return f"\x00{len(blocks)-1}\x00"
+    s = re.sub(r"<!-- KATALOG-(PENCERE-)?BASLANGIC -->.*?<!-- KATALOG-(PENCERE-)?BITIS -->", keep, s, flags=re.S)  # build_katalog doldurur
     s = re.sub(r"<(script|style)\b.*?</\1>", keep, s, flags=re.S)
     s = re.sub(r"<!--.*?-->", keep, s, flags=re.S)
     # attributes
@@ -79,8 +80,6 @@ def fix_links(s):
     for tr, en in SLUG.items():
         s = s.replace(SITE + tr, SITE + "en/" + en)
     s = s.replace('href="' + SITE + '"', 'href="' + SITE + 'en/"')
-    # TR-only pages (no EN version yet)
-    s = s.replace('href="kurumsal-katalog.html"', 'href="../kurumsal-katalog.html"')
     return s
 
 def hreflang(tr_file):
@@ -140,6 +139,14 @@ for tr_file, en_file in SLUG.items():
         return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "</script>"
     s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, s, flags=re.S)
     open(f"{ROOT}/en/{en_file}", "w", encoding="utf8").write(s)
+
+# Kurumsal Giyim kataloğu (EN içerik data/katalog.json'dan)
+try:
+    sys.path.insert(0, os.path.join(ROOT, "scripts", "katalog"))
+    import build_katalog
+    build_katalog.inject_en()
+except Exception as e:
+    print("katalog EN atlandı:", e)
 
 if missing:
     print("MISSING:", *sorted(missing), sep="\n  ")
