@@ -1,0 +1,78 @@
+// Ürünler: tek katalog – kategori filtresi ve ürün penceresi (stok bilgisi dahil)
+(() => {
+  const root = document.getElementById('urun-katalog');
+  if (!root) return;
+  const { ui, p: data } = JSON.parse(document.getElementById('uk-data').textContent);
+  const cards = [...root.querySelectorAll('.uk-card')];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  root.querySelectorAll('.kc-tab').forEach((tab) => tab.addEventListener('click', () => {
+    root.querySelectorAll('.kc-tab').forEach((t) => t.classList.toggle('is-active', t === tab));
+    cards.forEach((c) => { c.hidden = tab.dataset.cat !== 'all' && c.dataset.cat !== tab.dataset.cat; });
+  }));
+
+  const dlg = $('uk-dialog');
+  let cur = null;
+  const top = () => { if (dlg.scrollTop > 40) dlg.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const show = (src, alt) => { $('uk-d-img').src = src; $('uk-d-img').alt = alt; };
+  const wa = (msg) => `https://wa.me/905425135777?text=${encodeURIComponent(`${msg}\n${location.origin}${location.pathname}#urun=${cur.id}${cur.ci != null ? `&renk=${cur.ci + 1}` : ''}`)}`;
+
+  const setColor = (i) => {
+    const r = cur.stok.renk[i]; cur.ci = i;
+    $('uk-d-vname').textContent = r.ad;
+    $('uk-d-vstat').textContent = ui.status[r.durum] || ''; $('uk-d-vstat').dataset.s = r.durum;
+    $('uk-d-variants').querySelectorAll('button').forEach((b, j) => b.classList.toggle('is-active', j === i));
+    if (r.img) show(r.img, `${cur.ad} – ${r.ad}`);
+    $('uk-d-thumbs').querySelectorAll('button').forEach((b) => b.classList.remove('is-active'));
+    $('uk-d-wa').href = wa(ui.msg_stock.replace('{p}', cur.ad).replace('{c}', r.ad.toLocaleLowerCase(document.documentElement.lang)));
+  };
+
+  const open = (id, ci = 0) => {
+    cur = data[id]; if (!cur) return;
+    cur.id = id; cur.ci = null;
+    $('uk-d-cat').textContent = cur.cat;
+    $('uk-d-name').innerHTML = esc(cur.ad) + (cur.stok ? ` <span class="uk-badge uk-badge--inline">${esc(ui.stock)}</span>` : '');
+    $('uk-d-desc').textContent = cur.aciklama;
+    $('uk-d-specs').innerHTML = cur.oz.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    $('uk-d-note').textContent = cur.not || ''; $('uk-d-note').hidden = !cur.not;
+    $('uk-d-form').href = cur.form;
+    const th = $('uk-d-thumbs');
+    th.innerHTML = cur.imgs.map((g) => `<button type="button" aria-label="${esc(g.alt)}"><img src="${esc(g.src)}" alt="" width="96" height="96"></button>`).join('');
+    th.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+      show(cur.imgs[i].src, cur.imgs[i].alt); top();
+      th.querySelectorAll('button').forEach((x, j) => x.classList.toggle('is-active', j === i));
+    }));
+    const st = $('uk-d-stock');
+    if (cur.stok) {
+      st.hidden = false;
+      const s = cur.stok;
+      $('uk-d-variants').innerHTML = s.renk.map((r) =>
+        `<button type="button" aria-label="${esc(r.ad)}" class="${r.durum === 'tukendi' ? 'is-out' : ''}">${r.img ? `<img src="${esc(r.img)}" alt="" width="60" height="72">` : ''}<span style="--c:${esc(r.hex)}"></span></button>`).join('');
+      $('uk-d-variants').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { setColor(i); top(); }));
+      const minTxt = ui.min.replace('{s}', s.minS || 1).replace('{p}', s.minP || 10);
+      $('uk-d-sinfo').innerHTML = `<li><b>${esc(ui.series)}:</b> ${esc(s.seri)} (${esc(ui.pcs.replace('{n}', s.adet))})</li><li>${esc(minTxt)}</li><li>${esc(ui.fast)}</li>`;
+      $('uk-d-wa').textContent = ui.wa_stock;
+      show(cur.imgs[0].src, cur.imgs[0].alt);
+      setColor(Math.min(Math.max(ci, 0), s.renk.length - 1));
+    } else {
+      st.hidden = true;
+      $('uk-d-wa').textContent = ui.wa_quote;
+      $('uk-d-wa').href = wa(ui.msg_quote.replace('{p}', cur.ad));
+      show(cur.imgs[0].src, cur.imgs[0].alt);
+      th.querySelector('button')?.classList.add('is-active');
+    }
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    dlg.scrollTop = 0;
+  };
+  cards.forEach((c) => c.querySelector('button').addEventListener('click', () => open(c.dataset.id)));
+  const fromHash = () => {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (h.get('urun')) open(h.get('urun'), (parseInt(h.get('renk'), 10) || 1) - 1);
+    else if (data[location.hash.slice(1)]) open(location.hash.slice(1));
+  };
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+  dlg.querySelector('.kc-dialog__close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+})();

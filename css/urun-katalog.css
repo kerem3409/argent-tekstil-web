@@ -1,0 +1,29 @@
+/* Ürünler: tek katalog (kc-* katalog stillerini kullanır) */
+.uk-catalog { --kg: #1f2c4d; --kg-cream: #f4f0ea; --radius: 14px; margin-top: 8px; }
+.uk-catalog .kc-card__media { position: relative; background: #f4f0ea; }
+.uk-catalog .kc-card__media img { object-fit: contain; }
+.uk-badge { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 4px 10px; border-radius: 999px; background: #1f7a4d; color: #fff; font-size: .72rem; font-weight: 600; letter-spacing: .02em; }
+.uk-badge--inline { position: static; display: inline-block; vertical-align: middle; margin-left: 6px; font-size: .7rem; }
+.uk-dialog .kc-dialog__media { background: #f4f0ea; }
+.uk-dialog .kc-details { padding-top: 10px; }
+.uk-dialog .kc-details__row { flex-wrap: wrap; justify-content: center; }
+.uk-dialog .kc-details__row button { width: 64px; height: 64px; padding: 0; border: 1px solid #e3dccf; border-radius: 10px; background: #fff; overflow: hidden; cursor: pointer; }
+.uk-dialog .kc-details__row button.is-active { border: 2px solid #1f2c4d; }
+.uk-dialog .kc-details__row img { width: 100%; height: 100%; object-fit: cover; }
+.uk-dialog .kc-variants button.is-out { opacity: .45; }
+.uk-dialog .kc-variants button:not(:has(img)) { width: 40px; height: 40px; border-radius: 50%; background: var(--c, #ddd); }
+.uk-dialog .kc-variants button:not(:has(img)) span { left: 50%; bottom: 50%; transform: translate(-50%, 50%); width: 28px; height: 28px; box-shadow: 0 0 0 2px #fff; }
+.uk-status { font-size: .8rem; color: #1f7a4d; }
+.uk-status[data-s="az"] { color: #b56a12; }
+.uk-status[data-s="tukendi"] { color: #a33; }
+.uk-stockinfo { margin: -8px 0 18px; padding: 12px 14px; list-style: none; border-radius: 10px; background: #eef6f0; color: #24533a; font-size: .88rem; line-height: 1.6; }
+.uk-specs { display: grid; gap: 6px; margin: 6px 0 12px; font-size: .88rem; }
+.uk-specs div { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+.uk-specs dt { color: #8a8d97; }
+.uk-specs dd { margin: 0; color: #2c3140; }
+.uk-note { margin: 0 0 16px; font-size: .84rem; color: #8a8d97 !important; }
+.uk-form { display: block; width: max-content; margin: 14px auto 0; font-size: .9rem; }
+@media (max-width: 640px) { .uk-specs div { grid-template-columns: 100px 1fr; } }
+.uk-catalog { grid-column: 1 / -1; }
+.uk-dialog .kc-d-wa { background: #1f2c4d; border-color: #1f2c4d; color: #fff; }
+.uk-dialog .kc-d-wa:hover { background: #2b3b63; }
