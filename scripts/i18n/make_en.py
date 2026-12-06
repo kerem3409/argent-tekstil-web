@@ -10,7 +10,7 @@ SLUG = {
     "urunler.html": "products.html",
     "hizmetler.html": "services.html",
     "ozel-uretim.html": "private-label.html",
-    "is-elbiseleri.html": "workwear.html",
+    "personel-kiyafetleri.html": "workwear.html",
     "iletisim.html": "contact.html",
     "sss.html": "faq.html",
     "kvkk.html": "privacy.html",
