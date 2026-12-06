@@ -1,0 +1,33 @@
+/* Kurumsal: Türkiye'nin her yerine */
+.kg-reach { background: var(--kg-cream); }
+.kg-reach__grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: center; }
+.kg-reach__copy h2 { margin: 10px 0 12px; color: var(--kg); }
+.kg-reach__copy p { margin: 0; color: var(--ink); font-size: 1.05rem; line-height: 1.6; }
+.kg-map { display: block; width: 100%; height: auto; overflow: visible; }
+.kg-map__land { fill: rgba(31,44,77,.07); stroke: var(--kg); stroke-width: 1.6; stroke-linejoin: round; }
+.kg-map__pt .kg-map__dot { fill: var(--kg-orange); }
+.kg-map__pt .kg-map__ring { fill: none; stroke: var(--kg-orange); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.kg-map__box { fill: #c98a4e; stroke: var(--kg); stroke-width: 1.2; opacity: 0; }
+.kg-reach__map.is-visible .kg-map__dot { transform-box: fill-box; transform-origin: center; animation: kg-dot .45s calc(var(--d) + .5s) ease-out both, kg-twinkle var(--t) calc(var(--d) + 4.5s) ease-in-out infinite; }
+.kg-reach__map:not(.is-visible) .kg-map__dot { opacity: 0; }
+.kg-reach__map.is-visible .kg-map__box { animation: kg-drop .6s var(--d) ease-in both; }
+.kg-reach__map.is-visible .kg-map__ring { animation: kg-ring .9s calc(var(--d) + .5s) ease-out both; }
+@keyframes kg-drop { 0% { opacity: 0; transform: translateY(-22px); } 25% { opacity: 1; } 80% { opacity: 1; transform: translateY(14px); } 100% { opacity: 0; transform: translateY(18px) scale(.6); } }
+@keyframes kg-dot { 0% { opacity: 0; transform: scale(0); } 70% { opacity: 1; transform: scale(1.4); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes kg-ring { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes kg-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@media (max-width: 800px) { .kg-reach__grid { grid-template-columns: 1fr; gap: 22px; } .kg-reach__copy { order: -1; } }
+@media (prefers-reduced-motion: reduce) { .kg-reach__map .kg-map__dot { opacity: 1 !important; animation: none !important; } .kg-map__box, .kg-map__ring { display: none; } .kg-says img { animation: none !important; } }
+
+/* Mona zıplama */
+.kg-says img { transform-origin: 50% 100%; cursor: pointer; }
+.kg-says img.is-hop { animation: mona-hop 1.05s ease-out 1; }
+@keyframes mona-hop {
+  0% { transform: none; }
+  12% { transform: scale(1.06,.9); }
+  30% { transform: translate(-7px,-20px) rotate(-7deg); }
+  46% { transform: translateY(0) scale(1.05,.92); }
+  62% { transform: translate(7px,-14px) rotate(7deg); }
+  78% { transform: translateY(0) scale(1.02,.96); }
+  100% { transform: none; }
+}
