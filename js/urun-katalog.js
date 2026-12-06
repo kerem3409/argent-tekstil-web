@@ -36,7 +36,6 @@
     $('uk-d-desc').textContent = cur.aciklama;
     $('uk-d-specs').innerHTML = cur.oz.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     $('uk-d-note').textContent = cur.not || ''; $('uk-d-note').hidden = !cur.not;
-    $('uk-d-form').href = cur.form;
     const th = $('uk-d-thumbs');
     th.innerHTML = cur.imgs.map((g) => `<button type="button" aria-label="${esc(g.alt)}"><img src="${esc(g.src)}" alt="" width="96" height="96"></button>`).join('');
     th.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
