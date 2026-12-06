@@ -901,4 +901,6 @@ T = {
 "Siparişleriniz kargoyla Türkiye’nin her yerine ulaşır.": "Your orders are shipped anywhere in Türkiye.",
 "Kendi atölyemizde üretiyor, kontrol edip paketliyor ve Türkiye’nin her yerine gönderiyoruz.": "We produce in our own workshop, inspect and pack every order, and ship anywhere in Türkiye.",
 "Türkiye haritası: tüm illere gönderim": "Map of Türkiye: shipping to every province",
+"Her yere": "Nationwide",
+"Hazırlanan siparişler kargoyla Türkiye’nin her yerine gönderilir.": "Finished orders are shipped anywhere in Türkiye.",
 }
