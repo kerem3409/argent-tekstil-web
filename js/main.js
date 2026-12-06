@@ -190,33 +190,3 @@ document.addEventListener('DOMContentLoaded', () => {
   update();
 })();
 
-// Kurumsal giyim — ekip planlayıcı
-(() => {
-  const form = document.getElementById('kg-planner');
-  if (!form) return;
-  const d = form.dataset;
-  const checks = [...form.querySelectorAll('input[name="urun"]')];
-  const applySector = (radio) => {
-    const items = (radio.dataset.items || '').split(',');
-    checks.forEach((c) => { c.checked = items.includes(c.value); });
-  };
-  form.querySelectorAll('input[name="sektor"]').forEach((r) => {
-    r.addEventListener('change', () => applySector(r));
-    if (r.checked) applySector(r);
-  });
-  const labelOf = (input) => input.closest('label').querySelector('h3, span').textContent.trim();
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const sector = form.querySelector('input[name="sektor"]:checked');
-    const products = checks.filter((c) => c.checked).map(labelOf);
-    const count = form.kisi.value.trim();
-    const logo = form.querySelector('input[name="logo"]:checked');
-    const lines = [d.lIntro, ''];
-    if (form.firma.value.trim()) lines.push(`${d.lCompany}: ${form.firma.value.trim()}`);
-    if (sector) lines.push(`${d.lSector}: ${labelOf(sector)}`);
-    if (count) lines.push(`${d.lCount}: ${count}`);
-    if (products.length) lines.push(`${d.lProducts}: ${products.join(', ')}`);
-    if (logo) lines.push(`${d.lLogo}: ${labelOf(logo)}`);
-    window.open(`https://wa.me/905425135777?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
-  });
-})();
