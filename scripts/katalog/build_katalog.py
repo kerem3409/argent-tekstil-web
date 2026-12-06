@@ -40,6 +40,13 @@ UI = {
 }
 
 
+def detail_img(det, variant_img):
+    """Rengin kendi detay görseli varsa onu, yoksa temel detay görselini döndürür."""
+    key = variant_img.split("-", 1)[1] if "-" in variant_img else ""
+    cand = IMG.format(f"{det}-{key}")
+    return cand if os.path.exists(f"{ROOT}/{cand}") else IMG.format(det)
+
+
 def L(obj, key, lang):
     return obj.get(key + "_en", obj.get(key, "")) if lang == "en" else obj.get(key, "")
 
@@ -62,7 +69,8 @@ def block(lang):
                   f'<span class="kc-card__meta"><span class="kc-dots">{dots}</span><span class="kc-count">{E(cnt)}</span></span></span></button></article>')
     sec = f'{M1}<div class="kc-tabs" role="tablist" aria-label="{u["cats"]}">{tabs}</div><div class="kc-grid">{cards}</div>{M2}'
     pdata = json.dumps({p["id"]: {"ad": L(p, "ad", lang), "cat": cn[p["kategori"]], "aciklama": L(p, "aciklama", lang), "kumas": L(p, "kumas", lang), "beden": L(p, "beden", lang),
-                                 "v": [{"ad": L(v, "ad", lang), "renk": v["renk"], "img": pre + IMG.format(v["gorsel"])} for v in p["varyantlar"]],
+                                 "v": [{"ad": L(v, "ad", lang), "renk": v["renk"], "img": pre + IMG.format(v["gorsel"]),
+                                        "d": [pre + detail_img(x["gorsel"], v["gorsel"]) for x in p.get("detaylar", [])]} for v in p["varyantlar"]],
                                  "d": [{"ad": L(x, "ad", lang), "img": pre + IMG.format(x["gorsel"])} for x in p.get("detaylar", [])]} for p in prods},
                        ensure_ascii=False)
     dlg = (f'{D1}<dialog class="kc-dialog" id="kc-dialog" aria-labelledby="kc-d-name" data-msg="{E(u["msg"])}" data-fabric="{E(u["fabric"])}" data-size="{E(u["size"])}">'

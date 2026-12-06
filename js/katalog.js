@@ -19,6 +19,8 @@
   const showTop = () => { if (dlg.scrollTop > 40) dlg.scrollTo({ top: 0, behavior: 'smooth' }); };
   const setVariant = (i) => {
     const v = current.v[i];
+    current.vi = i;
+    document.querySelectorAll('#kc-d-details img').forEach((im, k) => { if (v.d && v.d[k]) im.src = v.d[k]; });
     $('kc-d-img').src = v.img;
     $('kc-d-img').alt = `${current.ad} – ${v.ad}`;
     $('kc-d-vname').textContent = v.ad;
@@ -47,7 +49,7 @@
     det.querySelector('.kc-details__row').innerHTML = (current.d || []).map((x) =>
       `<button type="button"><img src="${x.img}" alt="" width="96" height="96"><span>${x.ad}</span></button>`).join('');
     det.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
-      $('kc-d-img').src = current.d[i].img; $('kc-d-img').alt = `${current.ad} – ${current.d[i].ad}`;
+      $('kc-d-img').src = (current.v[current.vi].d || [])[i] || current.d[i].img; $('kc-d-img').alt = `${current.ad} – ${current.d[i].ad}`;
       showTop();
       det.querySelectorAll('button').forEach((x, j) => x.classList.toggle('is-active', j === i));
     }));
