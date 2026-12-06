@@ -740,4 +740,6 @@ T = {
 "Argent Tekstil dikim atölyesi": "Argent Tekstil sewing workshop",
 "Siyah tişörte serigrafi baskı": "Screen printing on a black T-shirt",
 "Kesim masasında kesilmiş lacivert parçalar ve dikiş makineleri": "Cut navy panels on the cutting table and sewing machines",
+"Nakışlı lacivert şapka ve bere": "Embroidered navy cap and beanie",
+"Sweatshirt ensesine dikilmiş özel dokuma marka etiketi": "Custom woven brand label sewn into a sweatshirt neck",
 }
