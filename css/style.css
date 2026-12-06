@@ -1429,8 +1429,8 @@ body.dialog-open { overflow: hidden; }
 .kg-hero2 { position: relative; height: clamp(560px, 50vw, 760px); padding-top: 76px; display: flex; align-items: center; overflow: hidden; background: var(--kg-cream); }
 .kg-hero2__art { position: absolute; top: 76px; right: 0; width: 64%; height: calc(100% - 76px); object-fit: cover; object-position: 60% 50%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%); mask-image: linear-gradient(90deg, transparent 0, #000 18%); }
 .kg-hero2__inner { position: relative; }
-.kg-hero2__copy { max-width: 470px; padding: 40px 0; }
-.kg-hero2 h1 { margin: 6px 0 20px; color: var(--kg); font-size: clamp(2.3rem, 4.6vw, 4rem); line-height: 1.04; letter-spacing: -.04em; }
+.kg-hero2__copy { max-width: 540px; padding: 40px 0; }
+.kg-hero2 h1 { margin: 6px 0 20px; color: var(--kg); font-size: clamp(2.1rem, 3.6vw, 3.2rem); line-height: 1.04; letter-spacing: -.04em; }
 .kg-hero2__mona { margin: 0 0 30px; color: #4a4f5c; font-size: 1.1rem; line-height: 1.55; }
 .kg-hero2__mona b { color: var(--kg); }
 .kg-says { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; color: var(--kg); font-size: 1.02rem; font-style: italic; line-height: 1.4; }
