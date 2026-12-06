@@ -325,14 +325,14 @@ LAYOUT = {
 
 LAYOUT_SIMPLE = {
     "tr": {
-        "lead": "Şu an stokta olan ürünlerimiz. Renkleri, seri bilgisini ve fiyatı görmek için ürüne dokunun; siparişinizi WhatsApp’tan iletin.",
+        "lead": "Şu an stokta olan ürünlerimiz. Renkleri ve seri bilgisini görmek için ürüne dokunun; fiyat ve sipariş için WhatsApp’tan yazın.",
         "steps": [("Ürünü inceleyin", "Renklere dokunarak fotoğrafları ve stok durumunu görün."),
                   ("Adetleri girin, gönderin", "Seri ya da beden bazında adetleri girin; “WhatsApp’tan Gönder” seçiminizle hazır bir mesaj açar."),
                   ("Hızlıca teslim alın", "Ürünler hazır olduğu için üretim süresi beklemeden siparişinizi hazırlarız.")],
         "how": "Nasıl sipariş verilir?",
     },
     "en": {
-        "lead": "Products currently in stock. Tap a product to see colours, pack details and price, and send your order via WhatsApp.",
+        "lead": "Products currently in stock. Tap a product to see colours and pack details; message us on WhatsApp for prices and orders.",
         "steps": [("Browse the product", "Tap the colours to see photos and stock status."),
                   ("Enter quantities and send", "Enter quantities by pack or by size; “Send via WhatsApp” opens a ready message with your selection."),
                   ("Receive it quickly", "Since the products are ready, we prepare your order without production lead time.")],
