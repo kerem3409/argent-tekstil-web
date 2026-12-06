@@ -941,4 +941,5 @@ T = {
 "Pijama Grubu": "Pyjamas",
 "Pijama takımları ve ev giyimi modelleri.": "Pyjama sets and loungewear styles.",
 "Teklif Alın →": "Get a Quote →",
+"Toptan Satış": "Wholesale",
 }
