@@ -17,6 +17,8 @@ IMG = "assets/images/katalog/{}.webp"
 data = json.load(open(f"{ROOT}/data/katalog.json", encoding="utf8"))
 cats = data["kategoriler"]
 prods = data["urunler"]
+_ci = {c["id"]: i for i, c in enumerate(cats)}
+prods = sorted(prods, key=lambda p: _ci[p["kategori"]])  # kategori sırasına göre
 catname = {c["id"]: c["ad"] for c in cats}
 
 

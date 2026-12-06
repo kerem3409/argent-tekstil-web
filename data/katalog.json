@@ -2,9 +2,9 @@
  "_not": "Argent Kurumsal Giyim – Hazır Koleksiyon. 'kaynak' alanı yalnızca iç kayıt içindir, sitede ve PDF'te gösterilmez.",
  "kategoriler": [
   {
-   "id": "is-guvenligi",
-   "ad": "İş Güvenliği ve Saha",
-   "ad_en": "Safety & Field"
+   "id": "polar",
+   "ad": "Polar",
+   "ad_en": "Fleece"
   },
   {
    "id": "yelek",
@@ -17,117 +17,61 @@
    "ad_en": "Softshell"
   },
   {
-   "id": "polar",
-   "ad": "Polar",
-   "ad_en": "Fleece"
+   "id": "is-guvenligi",
+   "ad": "İş Güvenliği ve Saha",
+   "ad_en": "Safety & Field"
   }
  ],
  "urunler": [
   {
-   "id": "ikaz-yelegi",
-   "kategori": "is-guvenligi",
+   "id": "polar-mont",
+   "kategori": "polar",
    "kaynak": "formatek",
-   "ad": "İkaz Yeleği",
-   "aciklama": "Reflektör şeritli, hafif ikaz yeleği. Depo, otopark, etkinlik ve saha ekiplerinin uzaktan kolayca görünmesi için.",
+   "ad": "Polar Mont",
+   "aciklama": "Fermuarlı, cepli polar mont. Hafif 220 gr ve daha sıcak 280 gr seçenekleriyle.",
+   "kumas": "Polar, 220 veya 280 gr",
    "varyantlar": [
     {
-     "ad": "Sarı",
-     "renk": "#e9e31f",
-     "gorsel": "ik-030",
-     "ad_en": "Yellow"
+     "ad": "Kırmızı, 220 gr",
+     "renk": "#c3202b",
+     "gorsel": "ug-003",
+     "ad_en": "Red, 220 gsm"
     },
     {
-     "ad": "Turuncu",
-     "renk": "#f26a1b",
-     "gorsel": "ik-027",
-     "ad_en": "Orange"
+     "ad": "Siyah, 220 gr",
+     "renk": "#1b1b1b",
+     "gorsel": "ug-005",
+     "ad_en": "Black, 220 gsm"
     },
     {
-     "ad": "Kırmızı",
-     "renk": "#d1262c",
-     "gorsel": "ik-028",
-     "ad_en": "Red"
-    },
-    {
-     "ad": "Yeşil",
-     "renk": "#2a9a4a",
-     "gorsel": "ik-029",
-     "ad_en": "Green"
+     "ad": "Siyah, 280 gr",
+     "renk": "#2b2b2b",
+     "gorsel": "ug-004",
+     "ad_en": "Black, 280 gsm"
     }
    ],
-   "ad_en": "Hi-Vis Vest",
-   "aciklama_en": "Lightweight hi-vis vest with reflective tape, so warehouse, parking, event and field teams are easy to spot."
+   "ad_en": "Fleece Jacket",
+   "aciklama_en": "Full-zip fleece jacket with pockets, in a light 220 gsm or warmer 280 gsm option.",
+   "kumas_en": "Fleece, 220 or 280 gsm"
   },
   {
-   "id": "muhendis-yelegi",
-   "kategori": "is-guvenligi",
+   "id": "soft-polar-ceket",
+   "kategori": "polar",
    "kaynak": "formatek",
-   "ad": "Mühendis Yeleği",
-   "aciklama": "Çok cepli, reflektör şeritli, siyah kombinli yelek. Şantiye ve saha yöneticileri için hem görünür hem kullanışlı.",
+   "ad": "Soft Polar Ceket",
+   "aciklama": "Yumuşak dokulu polar ceket, kolda fermuarlı cep. Gri gövde, siyah omuz kombini.",
+   "kumas": "Soft polar",
    "varyantlar": [
     {
-     "ad": "Sarı",
-     "renk": "#e9e31f",
-     "gorsel": "ik-023",
-     "ad_en": "Yellow"
-    },
-    {
-     "ad": "Turuncu",
-     "renk": "#f26a1b",
-     "gorsel": "ik-024",
-     "ad_en": "Orange"
+     "ad": "Gri / siyah",
+     "renk": "#6b6b6b",
+     "gorsel": "ug-006",
+     "ad_en": "Grey / black"
     }
    ],
-   "ad_en": "Engineer's Vest",
-   "aciklama_en": "Multi-pocket hi-vis vest with reflective tape and black panels; visible and practical for site supervisors."
-  },
-  {
-   "id": "fileli-muhendis-yelegi",
-   "kategori": "is-guvenligi",
-   "kaynak": "formatek",
-   "ad": "Fileli Mühendis Yeleği",
-   "aciklama": "Fileli bölümleri sayesinde sıcak havada nefes alır. Çok cepli, reflektör şeritli, siyah kombinli.",
-   "varyantlar": [
-    {
-     "ad": "Sarı",
-     "renk": "#e9e31f",
-     "gorsel": "ik-021",
-     "ad_en": "Yellow"
-    },
-    {
-     "ad": "Turuncu",
-     "renk": "#f26a1b",
-     "gorsel": "ik-022",
-     "ad_en": "Orange"
-    }
-   ],
-   "ad_en": "Mesh Engineer's Vest",
-   "aciklama_en": "Mesh panels keep it breathable in hot weather. Multi-pocket, reflective tape, black panels."
-  },
-  {
-   "id": "oxford-kaban",
-   "kategori": "is-guvenligi",
-   "kaynak": "formatek",
-   "ad": "Reflektörlü Oxford Kaban",
-   "aciklama": "Lacivert kombinli, reflektör şeritli kışlık kaban. Soğukta açık alanda ve gece çalışan ekipler için.",
-   "kumas": "Oxford",
-   "varyantlar": [
-    {
-     "ad": "Sarı",
-     "renk": "#e9e31f",
-     "gorsel": "ik-025",
-     "ad_en": "Yellow"
-    },
-    {
-     "ad": "Turuncu",
-     "renk": "#f26a1b",
-     "gorsel": "ik-026",
-     "ad_en": "Orange"
-    }
-   ],
-   "ad_en": "Reflective Oxford Parka",
-   "aciklama_en": "Winter parka with navy panels and reflective tape, for teams working outdoors in the cold and at night.",
-   "kumas_en": "Oxford"
+   "ad_en": "Soft Fleece Jacket",
+   "aciklama_en": "Soft-touch fleece jacket with a zip sleeve pocket; grey body with black shoulders.",
+   "kumas_en": "Soft fleece"
   },
   {
    "id": "kapitone-yelek",
@@ -300,54 +244,110 @@
    "kumas_en": "Waterproof softshell"
   },
   {
-   "id": "polar-mont",
-   "kategori": "polar",
+   "id": "ikaz-yelegi",
+   "kategori": "is-guvenligi",
    "kaynak": "formatek",
-   "ad": "Polar Mont",
-   "aciklama": "Fermuarlı, cepli polar mont. Hafif 220 gr ve daha sıcak 280 gr seçenekleriyle.",
-   "kumas": "Polar, 220 veya 280 gr",
+   "ad": "İkaz Yeleği",
+   "aciklama": "Reflektör şeritli, hafif ikaz yeleği. Depo, otopark, etkinlik ve saha ekiplerinin uzaktan kolayca görünmesi için.",
    "varyantlar": [
     {
-     "ad": "Kırmızı, 220 gr",
-     "renk": "#c3202b",
-     "gorsel": "ug-003",
-     "ad_en": "Red, 220 gsm"
+     "ad": "Sarı",
+     "renk": "#e9e31f",
+     "gorsel": "ik-030",
+     "ad_en": "Yellow"
     },
     {
-     "ad": "Siyah, 220 gr",
-     "renk": "#1b1b1b",
-     "gorsel": "ug-005",
-     "ad_en": "Black, 220 gsm"
+     "ad": "Turuncu",
+     "renk": "#f26a1b",
+     "gorsel": "ik-027",
+     "ad_en": "Orange"
     },
     {
-     "ad": "Siyah, 280 gr",
-     "renk": "#2b2b2b",
-     "gorsel": "ug-004",
-     "ad_en": "Black, 280 gsm"
+     "ad": "Kırmızı",
+     "renk": "#d1262c",
+     "gorsel": "ik-028",
+     "ad_en": "Red"
+    },
+    {
+     "ad": "Yeşil",
+     "renk": "#2a9a4a",
+     "gorsel": "ik-029",
+     "ad_en": "Green"
     }
    ],
-   "ad_en": "Fleece Jacket",
-   "aciklama_en": "Full-zip fleece jacket with pockets, in a light 220 gsm or warmer 280 gsm option.",
-   "kumas_en": "Fleece, 220 or 280 gsm"
+   "ad_en": "Hi-Vis Vest",
+   "aciklama_en": "Lightweight hi-vis vest with reflective tape, so warehouse, parking, event and field teams are easy to spot."
   },
   {
-   "id": "soft-polar-ceket",
-   "kategori": "polar",
+   "id": "muhendis-yelegi",
+   "kategori": "is-guvenligi",
    "kaynak": "formatek",
-   "ad": "Soft Polar Ceket",
-   "aciklama": "Yumuşak dokulu polar ceket, kolda fermuarlı cep. Gri gövde, siyah omuz kombini.",
-   "kumas": "Soft polar",
+   "ad": "Mühendis Yeleği",
+   "aciklama": "Çok cepli, reflektör şeritli, siyah kombinli yelek. Şantiye ve saha yöneticileri için hem görünür hem kullanışlı.",
    "varyantlar": [
     {
-     "ad": "Gri / siyah",
-     "renk": "#6b6b6b",
-     "gorsel": "ug-006",
-     "ad_en": "Grey / black"
+     "ad": "Sarı",
+     "renk": "#e9e31f",
+     "gorsel": "ik-023",
+     "ad_en": "Yellow"
+    },
+    {
+     "ad": "Turuncu",
+     "renk": "#f26a1b",
+     "gorsel": "ik-024",
+     "ad_en": "Orange"
     }
    ],
-   "ad_en": "Soft Fleece Jacket",
-   "aciklama_en": "Soft-touch fleece jacket with a zip sleeve pocket; grey body with black shoulders.",
-   "kumas_en": "Soft fleece"
+   "ad_en": "Engineer's Vest",
+   "aciklama_en": "Multi-pocket hi-vis vest with reflective tape and black panels; visible and practical for site supervisors."
+  },
+  {
+   "id": "fileli-muhendis-yelegi",
+   "kategori": "is-guvenligi",
+   "kaynak": "formatek",
+   "ad": "Fileli Mühendis Yeleği",
+   "aciklama": "Fileli bölümleri sayesinde sıcak havada nefes alır. Çok cepli, reflektör şeritli, siyah kombinli.",
+   "varyantlar": [
+    {
+     "ad": "Sarı",
+     "renk": "#e9e31f",
+     "gorsel": "ik-021",
+     "ad_en": "Yellow"
+    },
+    {
+     "ad": "Turuncu",
+     "renk": "#f26a1b",
+     "gorsel": "ik-022",
+     "ad_en": "Orange"
+    }
+   ],
+   "ad_en": "Mesh Engineer's Vest",
+   "aciklama_en": "Mesh panels keep it breathable in hot weather. Multi-pocket, reflective tape, black panels."
+  },
+  {
+   "id": "oxford-kaban",
+   "kategori": "is-guvenligi",
+   "kaynak": "formatek",
+   "ad": "Reflektörlü Oxford Kaban",
+   "aciklama": "Lacivert kombinli, reflektör şeritli kışlık kaban. Soğukta açık alanda ve gece çalışan ekipler için.",
+   "kumas": "Oxford",
+   "varyantlar": [
+    {
+     "ad": "Sarı",
+     "renk": "#e9e31f",
+     "gorsel": "ik-025",
+     "ad_en": "Yellow"
+    },
+    {
+     "ad": "Turuncu",
+     "renk": "#f26a1b",
+     "gorsel": "ik-026",
+     "ad_en": "Orange"
+    }
+   ],
+   "ad_en": "Reflective Oxford Parka",
+   "aciklama_en": "Winter parka with navy panels and reflective tape, for teams working outdoors in the cold and at night.",
+   "kumas_en": "Oxford"
   }
  ]
 }
