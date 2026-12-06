@@ -8,10 +8,10 @@
 .kg-map__pt .kg-map__dot { fill: var(--kg-orange); }
 .kg-map__pt .kg-map__ring { fill: none; stroke: var(--kg-orange); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .kg-map__box { fill: #c98a4e; stroke: var(--kg); stroke-width: 1.2; opacity: 0; }
-.kg-reach__map.is-visible .kg-map__dot { transform-box: fill-box; transform-origin: center; animation: kg-dot .45s calc(var(--d) + .5s) ease-out both, kg-twinkle var(--t) calc(var(--d) + 4.5s) ease-in-out infinite; }
-.kg-reach__map:not(.is-visible) .kg-map__dot { opacity: 0; }
-.kg-reach__map.is-visible .kg-map__box { animation: kg-drop .6s var(--d) ease-in both; }
-.kg-reach__map.is-visible .kg-map__ring { animation: kg-ring .9s calc(var(--d) + .5s) ease-out both; }
+.kg-reach__map.is-play .kg-map__dot { transform-box: fill-box; transform-origin: center; animation: kg-dot .45s calc(var(--d) + .5s) ease-out both; }
+.kg-reach__map:not(.is-play) .kg-map__dot { opacity: 0; }
+.kg-reach__map.is-play .kg-map__box { animation: kg-drop .6s var(--d) ease-in both; }
+.kg-reach__map.is-play .kg-map__ring { animation: kg-ring .9s calc(var(--d) + .5s) ease-out both; }
 @keyframes kg-drop { 0% { opacity: 0; transform: translateY(-22px); } 25% { opacity: 1; } 80% { opacity: 1; transform: translateY(14px); } 100% { opacity: 0; transform: translateY(18px) scale(.6); } }
 @keyframes kg-dot { 0% { opacity: 0; transform: scale(0); } 70% { opacity: 1; transform: scale(1.4); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes kg-ring { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.6); } }
@@ -31,3 +31,6 @@
   78% { transform: translateY(0) scale(1.02,.96); }
   100% { transform: none; }
 }
+
+.kg-map g.kg-map__pt { transition: opacity .5s ease; }
+.kg-reach__map.is-fade .kg-map__pt { opacity: 0; }
