@@ -1496,4 +1496,3 @@ body.dialog-open { overflow: hidden; }
 .kg-note { margin: 18px 0 0; color: #6b6f7b; font-size: .92rem; font-style: italic; }
 .kg-supply { margin: 30px 0 0; padding: 18px 22px; border-left: 3px solid var(--kg-orange); border-radius: 0 var(--radius) var(--radius) 0; background: #fff; color: #4a4f5c; font-size: 1.02rem; line-height: 1.55; }
 .kg-supply b { color: var(--kg); }
-.kg-facts2 span { font-style: italic; color: var(--kg); }
