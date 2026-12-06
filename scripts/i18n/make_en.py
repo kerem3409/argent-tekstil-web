@@ -119,6 +119,7 @@ for tr_file, en_file in SLUG.items():
                f'<div class="header-lang" role="group" aria-label="Language"><a href="../{tr_file}" hreflang="tr" lang="tr">TR</a><span class="is-current" aria-current="true">EN</span></div>', s, count=1, flags=re.S)
     # numbers
     s = s.replace("<strong>15.000</strong>", "<strong>15,000</strong>")
+    s = s.replace("images/home/kategori-kurumsal.webp", "images/home/kategori-kurumsal-en.webp")
     s = s.replace('<div class="stat"><strong>Efeler / Aydın, Türkiye</strong>', '<div class="stat"><strong>Aydın, Türkiye</strong>')
     s = s.replace('href="tel:+905425135777">0542 513 57 77</a>', 'href="tel:+905425135777">+90 542 513 57 77</a>')
     # stock WhatsApp prefill
