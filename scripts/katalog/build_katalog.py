@@ -98,7 +98,7 @@ def site_page():
     </dialog>
     <script type="application/json" id="kc-data">{pdata}</script>
   </main>'''
-    tail = tail.replace("</body>", '<script src="js/katalog.js?v=1" defer></script></body>', 1)
+    tail = tail.replace("</body>", '<script src="js/katalog.js?v=2" defer></script></body>', 1)
     open(f"{ROOT}/{PAGE}", "w", encoding="utf8").write(head + main + tail)
 
 
