@@ -692,4 +692,5 @@ T = {
 "Pike Polo Yaka Tişört – Siyah": "Piqué Polo Shirt – Black",
 "Sıfır Yaka Tişört – Siyah": "Crew Neck T-Shirt – Black",
 "Hoodie – Siyah": "Hoodie – Black",
+"Nakışlı lacivert polo, önlük ve iş pantolonu": "Embroidered navy polo, apron and work trousers",
 }
