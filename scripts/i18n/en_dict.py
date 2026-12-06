@@ -904,4 +904,6 @@ T = {
 "Her yere": "Nationwide",
 "Hazırlanan siparişler kargoyla Türkiye’nin her yerine gönderilir.": "Finished orders are shipped anywhere in Türkiye.",
 "Tüm üretim aşamalarını kendi atölyemizde, kendi ekibimizle yapıyoruz.": "Every stage of production is done in our own workshop, by our own team.",
+"İnşaat ve Saha": "Construction & Field Work",
+"Şantiyede ve sahada görünür, dayanıklı ve mevsime uygun kıyafetler.": "Visible, durable, season-ready clothing for building sites and field work.",
 }
