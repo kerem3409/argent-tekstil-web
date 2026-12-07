@@ -1022,4 +1022,5 @@ T = {
 'Hazır ürünlerle hemen başlamak istiyorum': 'I want to start right away with ready products',
 'Stoktaki ürünlerimizi seçin, dokuma etiketinizi biz takalım; ürünler markanızın ürünü olarak size teslim edilsin. Etiketiniz yoksa onu da birlikte hazırlarız.': "Choose from our stock products and we attach your woven label; the products are delivered to you as your brand's products. If you don't have a label yet, we prepare it together.",
 'Ürünlerimizi inceleyin': 'Explore our products',
+'Ürünleri Görün': 'See the Products',
 }

@@ -1684,3 +1684,9 @@ body.dialog-open { overflow: hidden; }
 .home-feature--kg .btn:hover { background: #c97d2e; border-color: #c97d2e; color: #1f2c4d; }
 .home-feature--kg .home-media { background: #f3ece0; }
 @media (min-width: 1025px) { .main-nav .nav-contact { display: none; } }
+
+.kg-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.kg-btn-line { background: transparent; border: 1.5px solid var(--kg); color: var(--kg); font-weight: 600; }
+.kg-btn-line span { margin-left: 6px; }
+.kg-btn-line:hover { background: var(--kg); color: #fff; }
+@media (max-width: 480px) { .kg-hero-actions .btn { flex: 1 1 100%; justify-content: center; } }
