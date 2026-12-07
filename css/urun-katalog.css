@@ -47,3 +47,6 @@
 .products-gallery-cta--ku p{color:rgba(243,238,230,.82)}
 .products-gallery-cta--ku .btn{background:#c0693f;color:#fff;border-color:#c0693f}
 .products-gallery-cta--ku .btn:hover{background:#a85a35;border-color:#a85a35;color:#fff}
+
+.uk-label-note { margin-top: 18px; padding: 14px 18px; border-left: 4px solid #c0693f; border-radius: 10px; background: #f3eee6; color: #16302f; font-size: .98rem; line-height: 1.55; }
+.uk-label-note strong { color: #173a3a; }
