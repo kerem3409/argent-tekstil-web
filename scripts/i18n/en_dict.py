@@ -982,4 +982,5 @@ T = {
 'İstediğiniz aşamadan başlayın': 'Start from any stage you like',
 'Kendi markanızı mı oluşturmak istiyorsunuz?': 'Want to build your own brand?',
 'Kendi Markanızı İnceleyin →': 'Explore Your Own Brand →',
+'Markanızı baştan sona birlikte oluşturalım': "Let's build your brand together, from start to finish",
 }

@@ -1662,3 +1662,18 @@ body.dialog-open { overflow: hidden; }
   .footer-col:not(.footer-contact) .footer-title { grid-column: 1 / -1; }
   .footer-col:not(.footer-contact) a { display: flex; align-items: center; min-height: 40px; margin: 0; }
 }
+
+/* Hizmet renkleri: Kendi Markanız (petrol–kiremit), Kurumsal Giyim (lacivert–turuncu) */
+.home-paths .path-card { border-left: 4px solid #b8a47c; }
+.home-paths .path-card--ku { border-left-color: #c0693f; }
+.path-card--ku .path-card__icon { background: #173a3a; }
+.path-card--ku .path-card__icon svg { stroke: #f0b48f; }
+.path-card--ku .path-card__go { color: #c0693f; }
+.home-paths .path-card--kg { border-left-color: #e0913f; }
+.path-card--kg .path-card__icon { background: #1f2c4d; }
+.path-card--kg .path-card__icon svg { stroke: #f3c48c; }
+.path-card--kg .path-card__go { color: #e0913f; }
+@media (hover: hover) { .path-card--ku:hover { border-color: #c0693f; } .path-card--kg:hover { border-color: #e0913f; } }
+.home-feature--ku .eyebrow { color: #c0693f; }
+.home-feature--ku .btn { background: #c0693f; border-color: #c0693f; color: #fff; }
+.home-feature--ku .btn:hover { background: #a85a35; border-color: #a85a35; color: #fff; }
