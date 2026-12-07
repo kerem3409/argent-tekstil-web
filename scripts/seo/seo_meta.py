@@ -25,9 +25,10 @@ SITE_ID = SITE + "#website"
 # ---------------------------------------------------------------- işletme bilgileri
 ADDRESS = {
     "@type": "PostalAddress",
-    "streetAddress": "Ata Mahallesi, Afrodisias Bulvarı, Demirciler Sitesi No: 6",
+    "streetAddress": "Ata Mahallesi, Afrodisias Bulvarı, Demirciler Sitesi No: 6/A",
     "addressLocality": "Efeler",
     "addressRegion": "Aydın",
+    "postalCode": "09010",
     "addressCountry": "TR",
 }
 SAME_AS = ["https://www.instagram.com/argenttekstil", "https://share.google/988z3aiq3tGLpRZs3"]

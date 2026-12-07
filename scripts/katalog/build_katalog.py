@@ -214,7 +214,7 @@ def pdf_html():
         <div><b>Önizleme</b><span>Logonuzun ürün üzerindeki dijital görselini onayınıza sunarız.</span></div>
       </div>
       <div class="contact">
-        <div><h3>Teklif için</h3><p>WhatsApp / Telefon: <b>0542 513 57 77</b><br>E-posta: argenttekstil@gmail.com<br>Web: argenttekstil.com · Instagram: @argenttekstil<br>Ata Mah., Afrodisias Bulvarı, Demirciler Sitesi No: 6, Efeler / Aydın</p></div>
+        <div><h3>Teklif için</h3><p>WhatsApp / Telefon: <b>0542 513 57 77</b><br>E-posta: argenttekstil@gmail.com<br>Web: argenttekstil.com · Instagram: @argenttekstil<br>Ata Mah., Afrodisias Bulvarı, Demirciler Sitesi No: 6/A, Efeler / Aydın</p></div>
         <div class="qr"><img src="{qr_uri}"><span>WhatsApp’tan yazın</span></div>
       </div>
       <p class="disc">Görseller renk ve model fikri vermek içindir. Kumaş ve renk seçenekleri teklif aşamasında netleşir.</p>
