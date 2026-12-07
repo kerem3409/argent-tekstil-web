@@ -1019,4 +1019,7 @@ T = {
 'Modeliniz belliyse numuneyle başlarız; değilse modellerimizden birlikte seçeriz. Stoktaki ürünlerimizi de kendi etiketinizle hemen alabilirsiniz. Kesimden paketlemeye kadar tüm üretim kendi atölyemizde, her aşamada kalite kontrolüyle yapılır. Ürünleriniz tek tek ya da seri halinde, istediğiniz şekilde paketlenip size teslim edilir.': 'If your model is decided, we start with a sample; if not, we choose from our models together. You can also get our stock products with your own label right away. All production, from cutting to packing, is done in our own workshop with quality control at every stage. Your products are packed individually or in series, as you prefer, and delivered to you.',
 'Stoktaki ürünlere kendi etiketimi taktırabilir miyim?': 'Can I have my own label attached to stock products?',
 'Evet. Stoktaki ürünlere dokuma etiketinizi biz takıyor, ürünleri markanızın ürünü olarak teslim ediyoruz.': "Yes. We attach your woven label to stock products and deliver them as your brand's products.",
+'Hazır ürünlerle hemen başlamak istiyorum': 'I want to start right away with ready products',
+'Stoktaki ürünlerimizi seçin, dokuma etiketinizi biz takalım; ürünler markanızın ürünü olarak size teslim edilsin. Etiketiniz yoksa onu da birlikte hazırlarız.': "Choose from our stock products and we attach your woven label; the products are delivered to you as your brand's products. If you don't have a label yet, we prepare it together.",
+'Ürünlerimizi inceleyin': 'Explore our products',
 }
