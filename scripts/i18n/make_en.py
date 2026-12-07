@@ -82,12 +82,13 @@ def fix_links(s):
     for tr, en in SLUG.items():
         s = s.replace(SITE + tr, SITE + "en/" + en)
     s = s.replace('href="' + SITE + '"', 'href="' + SITE + 'en/"')
+    s = s.replace('content="' + SITE + '"', 'content="' + SITE + 'en/"')
     return s
 
 def hreflang(tr_file):
     en = SLUG[tr_file]
-    tr_url = SITE + tr_file
-    en_url = SITE + "en/" + en
+    tr_url = SITE if tr_file == "index.html" else SITE + tr_file
+    en_url = SITE + "en/" if en == "index.html" else SITE + "en/" + en
     return (f'<link rel="alternate" hreflang="tr" href="{tr_url}">'
             f'<link rel="alternate" hreflang="en" href="{en_url}">'
             f'<link rel="alternate" hreflang="x-default" href="{tr_url}">')
@@ -152,6 +153,14 @@ try:
     build_katalog.inject_en()
 except Exception as e:
     print("katalog EN atlandı:", e)
+
+# SEO: kök adresler + yapılandırılmış veri (JSON-LD) + sitemap
+try:
+    sys.path.insert(0, os.path.join(ROOT, "scripts", "seo"))
+    import seo_meta
+    seo_meta.main()
+except Exception as e:
+    print("seo_meta atlandı:", e)
 
 if missing:
     print("MISSING:", *sorted(missing), sep="\n  ")
