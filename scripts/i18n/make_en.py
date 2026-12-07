@@ -157,6 +157,8 @@ except Exception as e:
 # SEO: kök adresler + yapılandırılmış veri (JSON-LD) + sitemap
 try:
     sys.path.insert(0, os.path.join(ROOT, "scripts", "seo"))
+    import guides
+    guides.main()
     import seo_meta
     seo_meta.main()
 except Exception as e:

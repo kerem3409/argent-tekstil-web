@@ -1690,3 +1690,21 @@ body.dialog-open { overflow: hidden; }
 .kg-btn-line span { margin-left: 6px; }
 .kg-btn-line:hover { background: var(--kg); color: #fff; }
 @media (max-width: 480px) { .kg-hero-actions .btn { flex: 1 1 100%; justify-content: center; } }
+
+/* Rehber sayfaları ve ilgili rehber blokları */
+.guide-page .guide-lead{font-size:1.08rem;line-height:1.65;border-left:3px solid var(--accent);padding-left:1rem;margin-bottom:1.6rem}
+.guide-page h2{margin-top:2rem}
+.guide-page ul{margin:.6rem 0 1rem 1.2rem}
+.guide-page li{margin:.35rem 0;line-height:1.6}
+.guide-page .faq-list{margin-top:1rem}
+.guide-more{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid rgba(0,0,0,.12)}
+.guide-list{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:1rem}
+.guide-list a{display:block;padding:1.1rem 1.2rem;border:1px solid rgba(0,0,0,.14);border-radius:10px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.guide-list a:hover{border-color:var(--accent);transform:translateY(-1px)}
+.guide-list strong{display:block;font-size:1.08rem;margin-bottom:.3rem}
+.guide-list span{display:block;opacity:.8;line-height:1.55}
+.related-guides{padding:2.5rem 0}
+.related-guides h2{font-size:1.25rem;margin-bottom:.8rem}
+.related-guides ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.related-guides a{display:inline-block;padding:.55rem .9rem;border:1px solid rgba(0,0,0,.16);border-radius:999px;text-decoration:none;color:inherit;font-size:.95rem}
+.related-guides a:hover{border-color:var(--accent)}

@@ -1024,3 +1024,25 @@ T = {
 'Ürünlerimizi inceleyin': 'Explore our products',
 'Ürünleri Görün': 'See the Products',
 }
+
+# --- SSS genişletmesi (2026-12-07)
+T['Fiyatları nasıl belirliyorsunuz?'] = 'How do you determine prices?'
+T['Fiyat; ürün grubuna, kumaşa, adede ve nakış ya da baskı gibi uygulamalara göre değişir. Sitede fiyat yayınlamıyoruz; ürün, adet ve varsa logonuzu paylaştığınızda talebinize özel teklif veriyoruz.'] = 'Price varies by product group, fabric, quantity and applications such as embroidery or printing. We do not publish prices on the site; once you share the product, quantity and your logo if you have one, we give a quote for your specific request.'
+T['Hazır stoktaki ürünleri nasıl sipariş ederim?'] = 'How do I order products from ready stock?'
+T['Stoktaki ürünleri Ürünlerimiz sayfasındaki hazır stok bölümünde görebilirsiniz. Beğendiğiniz ürün için WhatsApp’tan bize yazarak seri ya da adet olarak sipariş verebilirsiniz. Satış şekli ürüne göre değişir.'] = 'You can see stocked products in the ready stock section of the Our Products page. For a product you like, write to us on WhatsApp and order by series or by piece. The way of sale depends on the product.'
+T['Hangi şehirlere gönderim yapıyorsunuz?'] = 'Which cities do you ship to?'
+T['Siparişleri kargoyla Türkiye’nin her yerine gönderiyoruz.'] = 'We ship orders by cargo to everywhere in Turkey.'
+T['Ürünleri doğrudan müşterilerime gönderiyor musunuz?'] = 'Do you ship products directly to my customers?'
+T['Hayır. Ürünler size, yani markanıza teslim edilir; müşterilerinize gönderimi siz yönetirsiniz. Ürünleri istediğiniz şekilde, tek tek ya da seri halinde paketleyip teslim ediyoruz.'] = 'No. Products are delivered to you, meaning your brand; you manage delivery to your own customers. We pack products the way you prefer, individually or in series, and hand them over.'
+T['Logomu ürün üzerinde önceden görebilir miyim?'] = 'Can I see my logo on the product beforehand?'
+T['Evet. Logonuzun ürün üzerinde nasıl duracağını gösteren dijital bir görsel gönderiyoruz. Siz onaylamadan işleme başlamıyoruz.'] = 'Yes. We send a digital image showing how your logo will look on the product. We do not start work until you approve it.'
+T['Pijama ve ev giyimi üretiyor musunuz?'] = 'Do you make pyjamas and homewear?'
+T['Evet. Pijama takımları ve ev giyimi ürün gruplarımız arasında. Model, kumaş ve adet için teklif almanız yeterli.'] = 'Yes. Pyjama sets and homewear are among our product groups. Just request a quote for the model, fabric and quantity.'
+T['Nakış ve baskı yıkamada dayanıklı mı?'] = 'Are embroidery and printing durable in the wash?'
+T['Nakış kumaşa iplikle işlendiği için sık yıkamaya dayanıklıdır. Baskılarımızda ise 8 pass baskı ve çift pres standardını uyguluyoruz; baskı kumaşa sıkıca tutunur.'] = 'Because embroidery is stitched into the fabric with thread, it withstands frequent washing. For prints we apply 8-pass printing and a double-press standard, so the print holds firmly to the fabric.'
+T['Tekrar sipariş verirsem yeniden hazırlık gerekir mi?'] = 'Do I need new setup if I reorder?'
+T['Hayır. Nakış dosyanız bizde saklanır, onaylanan numune referans olarak kalır. İhtiyacınızı yazmanız yeterli.'] = 'No. We keep your embroidery file and the approved sample stays as a reference. Just tell us what you need.'
+T['Üretici misiniz, yoksa aracı mı?'] = 'Are you a manufacturer or a middleman?'
+T['Üreticiyiz. 2009’dan bu yana kesim, dikim, nakış, baskı, kalite kontrol ve paketlemeyi kendi tesisimizde yapıyoruz. Sorularınız ürünü üreten ekibe doğrudan gider.'] = 'We are a manufacturer. Since 2009 we have done cutting, sewing, embroidery, printing, quality control and packing in our own facility. Your questions go directly to the team that makes the product.'
+T["Rehber"] = "Guides"
+T["İlgili Rehberler"] = "Related Guides"

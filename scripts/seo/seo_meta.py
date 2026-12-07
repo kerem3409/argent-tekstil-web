@@ -16,6 +16,9 @@ import datetime
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = "https://argenttekstil.com/"
@@ -121,6 +124,16 @@ SITEMAP = ["index.html", "hakkimizda.html", "urunler.html", "hizmetler.html", "o
            "en/workwear.html", "en/contact.html", "en/faq.html", "en/privacy.html"]
 
 
+def _guide_pages():
+    try:
+        from guides_data import GUIDES, HUB
+    except Exception:
+        return []
+    out = [HUB["tr"]["slug"]] + [g["tr_slug"] for g in GUIDES]
+    out += ["en/" + HUB["en"]["slug"]] + ["en/" + g["en_slug"] for g in GUIDES]
+    return out
+
+
 def page_url(f):
     if f == "index.html":
         return SITE
@@ -223,7 +236,7 @@ def write_sitemap():
     today = datetime.date.today().isoformat()
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for f in SITEMAP:
+    for f in SITEMAP + _guide_pages():
         lines.append(f"  <url><loc>{page_url(f)}</loc><lastmod>{today}</lastmod></url>")
     lines.append("</urlset>")
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf8").write("\n".join(lines) + "\n")
