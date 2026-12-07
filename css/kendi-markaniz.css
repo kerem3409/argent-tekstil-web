@@ -55,3 +55,17 @@
 .ku-step:target .ku-step__media { box-shadow: 0 0 0 6px var(--ku-kiremit); }
 .custom-production-page .custom-hero { border-bottom: 0; padding-bottom: 36px; }
 .custom-production-page .ku-paths { padding-bottom: clamp(48px, 7vw, 84px); }
+
+/* 2 yol kartı */
+.ku-paths__grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.ku-path { position: relative; align-items: flex-start; }
+.ku-path__go { display: inline-block; margin-top: 10px; color: var(--ku-kiremit); font-weight: 600; font-size: .9rem; text-decoration: none; }
+.ku-path__go::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.ku-path__more { position: relative; z-index: 1; display: block; margin-top: 8px; color: var(--ku-ink); font-size: .88rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .ku-paths__grid { grid-template-columns: 1fr; } }
+/* Süreç ara başlıkları */
+.ku-group { list-style: none; display: flex; justify-content: flex-start; margin: 0 0 18px; scroll-margin-top: 110px; }
+.ku-group__tag { display: inline-block; padding: 7px 16px; border: 1px solid rgba(224,138,92,.55); border-radius: 999px; background: rgba(192,105,63,.14); color: #f0b48f; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.ku-arrow { position: relative; }
+#urun-ve-uretim { scroll-margin-top: 110px; }
+.ku-group__tag--mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 1; background: #173a3a; box-shadow: 0 0 0 6px #173a3a; white-space: nowrap; }
