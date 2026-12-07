@@ -1683,3 +1683,4 @@ body.dialog-open { overflow: hidden; }
 .home-feature--kg .btn { background: #e0913f; border-color: #e0913f; color: #1f2c4d; }
 .home-feature--kg .btn:hover { background: #c97d2e; border-color: #c97d2e; color: #1f2c4d; }
 .home-feature--kg .home-media { background: #f3ece0; }
+@media (min-width: 1025px) { .main-nav .nav-contact { display: none; } }

@@ -1006,4 +1006,10 @@ T = {
 'Polo, tişört, polar, yelek ve iş kıyafetlerini logonuzla kendi atölyemizde üretiyoruz. Hazır koleksiyonumuzdan seçebilir ya da size özel üretim isteyebilirsiniz.': 'We produce polos, T-shirts, fleeces, vests and workwear with your logo in our own workshop. You can choose from our ready collection or request custom production.',
 'Kurumsal Giyimi İnceleyin': 'Explore Corporate Wear',
 'Atölyede lacivert kurumsal kıyafetlerin yanında oturan Mona': 'Mona sitting next to navy corporate garments in the workshop',
+'Atölyemiz': 'Our Workshop',
+'Atölyemizi İnceleyin': 'See Our Workshop',
+'ATÖLYEMİZ': 'OUR WORKSHOP',
+'Kesimden Paketlemeye Kendi Bünyemizde': 'From Cutting to Packing, All In-House',
+'Atölyemiz: Kesim, Dikim, Nakış, Baskı | Argent Tekstil': 'Our Workshop: Cutting, Sewing, Embroidery, Printing | Argent Tekstil',
+'Kendi üretim tesisimizde, ihtiyacınıza göre komple üretim veya fason üretim hizmeti sunuyoruz.': 'In our own production facility, we offer full-package or contract (CMT) production according to your needs.',
 }
