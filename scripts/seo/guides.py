@@ -157,10 +157,14 @@ def build_main_guide(g, lang):
             f'</div></section></main>')
 
 
+def _cap(t):
+    return t[:1].upper() + t[1:]
+
+
 def build_main_hub(lang):
     h = HUB[lang]
     cards = "".join(
-        f'<li><a href="{g[lang + "_slug"]}"><strong>{esc(g[lang]["h1"])}</strong><span>{esc(g[lang]["lead"].split(": ", 1)[-1] if lang=="tr" else g[lang]["lead"].split(": ", 1)[-1])}</span></a></li>'
+        f'<li><a href="{g[lang + "_slug"]}"><strong>{esc(g[lang]["h1"])}</strong><span>{esc(_cap(g[lang]["lead"].split(": ", 1)[-1]))}</span></a></li>'
         for g in GUIDES)
     return (f'<main><section class="legal-page faq-page guide-page"><div class="container">'
             f'<span class="eyebrow">{h["eyebrow"]}</span><h1>{esc(h["h1"])}</h1><p class="faq-lead">{esc(h["lead"])}</p>'
