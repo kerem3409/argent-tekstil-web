@@ -1001,4 +1001,9 @@ T = {
 'Süreç Nasıl İşler?': 'How Does the Process Work?',
 'Tüm aşamaları biz yönetiyoruz; siz ihtiyacınız olan aşamadan başlarsınız. Tek muhatabınız biziz.': 'We manage every stage; you start from the stage you need. We are your single point of contact.',
 'Ürün ve üretimden başlar': 'Starts with product and production',
+'KURUMSAL GİYİM': 'CORPORATE WEAR',
+'Ekibiniz için kurumsal kıyafet': 'Corporate wear for your team',
+'Polo, tişört, polar, yelek ve iş kıyafetlerini logonuzla kendi atölyemizde üretiyoruz. Hazır koleksiyonumuzdan seçebilir ya da size özel üretim isteyebilirsiniz.': 'We produce polos, T-shirts, fleeces, vests and workwear with your logo in our own workshop. You can choose from our ready collection or request custom production.',
+'Kurumsal Giyimi İnceleyin': 'Explore Corporate Wear',
+'Atölyede lacivert kurumsal kıyafetlerin yanında oturan Mona': 'Mona sitting next to navy corporate garments in the workshop',
 }
