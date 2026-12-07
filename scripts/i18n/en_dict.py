@@ -980,4 +980,6 @@ T = {
 'Ürününüzü kendi atölyemizde üretiyor; logodan ambalaja, markanız için gereken her şeyi tek elden hazırlıyoruz.': 'We manufacture your product in our own workshop and prepare everything your brand needs, from logo to packaging, under one roof.',
 'İlk ürün hazırlanır; siz onaylamadan üretime geçilmez.': 'The first piece is made; production does not start until you approve it.',
 'İstediğiniz aşamadan başlayın': 'Start from any stage you like',
+'Kendi markanızı mı oluşturmak istiyorsunuz?': 'Want to build your own brand?',
+'Kendi Markanızı İnceleyin →': 'Explore Your Own Brand →',
 }

@@ -40,3 +40,10 @@
 .kp-band__imgs img { width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: contain; padding: 10px; border-radius: 12px; background: #f6f1e7; transition: transform .25s ease; }
 .kp-band:hover .kp-band__imgs img { transform: translateY(-3px); }
 @media (max-width: 768px) { .kp-band { grid-template-columns: 1fr; gap: 22px; } .kp-band__imgs { gap: 6px; } .kp-band__imgs img { padding: 6px; border-radius: 8px; } }
+
+/* Kendi Markanız yönlendirme kutusu: o sayfanın petrol–kiremit renkleri */
+.products-gallery-cta--ku{background:#173a3a;color:#f3eee6}
+.products-gallery-cta--ku h2{color:#f3eee6}
+.products-gallery-cta--ku p{color:rgba(243,238,230,.82)}
+.products-gallery-cta--ku .btn{background:#c0693f;color:#fff;border-color:#c0693f}
+.products-gallery-cta--ku .btn:hover{background:#a85a35;border-color:#a85a35;color:#fff}
