@@ -69,3 +69,6 @@
 .ku-arrow { position: relative; }
 #urun-ve-uretim { scroll-margin-top: 110px; }
 .ku-group__tag--mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 1; background: #173a3a; box-shadow: 0 0 0 6px #173a3a; white-space: nowrap; }
+
+.ku-group { flex-direction: column; align-items: flex-start; gap: 12px; }
+.ku-group__note { max-width: 620px; margin: 0; color: #d9e4e1; font-size: .98rem; line-height: 1.6; }

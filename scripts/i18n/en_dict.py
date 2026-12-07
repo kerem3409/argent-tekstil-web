@@ -1012,4 +1012,5 @@ T = {
 'Kesimden Paketlemeye Kendi Bünyemizde': 'From Cutting to Packing, All In-House',
 'Atölyemiz: Kesim, Dikim, Nakış, Baskı | Argent Tekstil': 'Our Workshop: Cutting, Sewing, Embroidery, Printing | Argent Tekstil',
 'Kendi üretim tesisimizde, ihtiyacınıza göre komple üretim veya fason üretim hizmeti sunuyoruz.': 'In our own production facility, we offer full-package or contract (CMT) production according to your needs.',
+'Bir ürünün son kullanıcıyı memnun etmesi yalnızca dikişine değil; nakışına, etiketine ve ambalajına da bağlı. Yılların üretim tecrübesiyle bu detayları da aynı özenle, son kullanıcıyı düşünerek hazırlıyoruz.': 'Whether a product satisfies the end user depends not only on its stitching but also on its embroidery, labels and packaging. With years of production experience, we prepare these details with the same care, always keeping the end user in mind.',
 }
