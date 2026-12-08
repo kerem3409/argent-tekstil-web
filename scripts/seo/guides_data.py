@@ -19,7 +19,7 @@ HUB = {
            "crumb": "Rehber", "eyebrow": "REHBER"},
     "en": {"slug": "guides.html", "title": "Apparel Manufacturing Guides | Argent Tekstil",
            "h1": "Apparel Manufacturing Guides",
-           "desc": "Argent Tekstil guides on starting a clothing brand, ordering branded uniforms, choosing between embroidery and printing, the sampling process and small-batch production.",
+           "desc": "Argent Tekstil guides on starting a clothing brand, ordering branded uniforms, embroidery or printing, sampling and small-batch production.",
            "lead": "Short guides on what to know before placing a manufacturing order, based on what we have learned in our workshop since 2009.",
            "crumb": "Guides", "eyebrow": "GUIDES"},
 }
@@ -70,7 +70,7 @@ GUIDES = [
             "title": "How to Start Your Own Clothing Brand | Argent Tekstil Guide",
             "h1": "How to Start Your Own Clothing Brand",
             "crumb": "How to Start Your Own Clothing Brand",
-            "desc": "Steps to launch your own clothing brand: choosing products, logo and labels, sampling, a small first collection and production. Argent Tekstil manages the process with you from start to finish.",
+            "desc": "Launch your own clothing brand: products, logo and labels, sampling, a small first collection and production. Argent Tekstil manages it with you.",
             "lead": "In short: decide what to sell, prepare brand details such as the logo and labels, approve a sample, and go into production with a small first collection. Argent Tekstil can manage this whole process together with you.",
             "sections": [
                 ("1. Decide what you will sell", [
@@ -109,10 +109,10 @@ GUIDES = [
         "en_slug": "how-to-order-branded-uniforms.html",
         "related_pages": ["personel-kiyafetleri.html"],
         "tr": {
-            "title": "Logolu Personel Kıyafeti Siparişi Nasıl Verilir? | Argent Tekstil Rehberi",
+            "title": "Logolu Personel Kıyafeti Siparişi Nasıl Verilir? | Argent Tekstil",
             "h1": "Logolu Personel Kıyafeti Siparişi Nasıl Verilir?",
             "crumb": "Logolu Personel Kıyafeti Siparişi",
-            "desc": "Logolu personel kıyafeti siparişinin adımları: ihtiyaç analizi, ürün seçimi, logo dosyası, dijital önizleme, beden toplama ve tekrar siparişler. Hazır koleksiyonda 10 adetten.",
+            "desc": "Logolu personel kıyafeti siparişi adımları: ürün seçimi, logo dosyası, dijital önizleme, beden toplama, tekrar sipariş. Hazır koleksiyonda 10 adetten.",
             "lead": "Kısaca: Ekibinizin çalışma koşullarını belirler, ürünü seçer, logonuzu iletir, dijital önizlemeyi onaylar ve bedenleri toplarsınız. Argent Kurumsal Giyim’de hazır koleksiyondan logolu sipariş 10 adetten, özel üretim 30 adetten başlar.",
             "sections": [
                 ("1. Ekibinizin ihtiyacını belirleyin", [
@@ -147,7 +147,7 @@ GUIDES = [
             "title": "How to Order Branded Uniforms | Argent Tekstil Guide",
             "h1": "How to Order Branded Uniforms",
             "crumb": "How to Order Branded Uniforms",
-            "desc": "Steps for ordering branded staff uniforms: needs analysis, product choice, logo file, digital preview, collecting sizes and reorders. From 10 pieces on ready collection items.",
+            "desc": "How to order branded staff uniforms: product choice, logo file, digital preview, sizes and reorders. From 10 pieces on ready collection items.",
             "lead": "In short: define your team’s working conditions, choose a product, send your logo, approve a digital preview and collect sizes. At Argent Corporate Wear, branded orders from the ready collection start at 10 pieces and custom production at 30.",
             "sections": [
                 ("1. Define your team’s needs", [
@@ -186,7 +186,7 @@ GUIDES = [
         "en_slug": "transfer-print-or-embroidery.html",
         "related_pages": ["hizmetler.html", "personel-kiyafetleri.html"],
         "tr": {
-            "title": "Transfer Baskı mı, Nakış mı? Hangisini Seçmeli? | Argent Tekstil Rehberi",
+            "title": "Transfer Baskı mı, Nakış mı? Hangisini Seçmeli? | Argent Tekstil",
             "h1": "Transfer Baskı mı, Nakış mı?",
             "crumb": "Transfer Baskı mı, Nakış mı?",
             "desc": "Logo uygulamasında nakış ve transfer baskı farkı: hangi üründe hangisi seçilir, nerede avantajlıdır. Argent Tekstil’de 8 pass baskı ve çift pres standardı.",
@@ -217,7 +217,7 @@ GUIDES = [
             "cta_href": "hizmetler.html",
         },
         "en": {
-            "title": "Transfer Print or Embroidery? How to Choose | Argent Tekstil Guide",
+            "title": "Transfer Print or Embroidery? How to Choose | Argent Tekstil",
             "h1": "Transfer Print or Embroidery?",
             "crumb": "Transfer Print or Embroidery?",
             "desc": "The difference between embroidery and transfer printing for logos, and which to choose for which product. Argent Tekstil’s 8-pass printing and double-press standard.",
@@ -255,10 +255,10 @@ GUIDES = [
         "en_slug": "small-batch-apparel-production.html",
         "related_pages": ["ozel-uretim.html", "urunler.html"],
         "tr": {
-            "title": "Az Adetle Tekstil Üretimi: E-Ticaret Satıcıları İçin Rehber | Argent Tekstil",
+            "title": "Az Adetle Tekstil Üretimi: E-Ticaret Rehberi | Argent Tekstil",
             "h1": "Az Adetle Tekstil Üretimi",
             "crumb": "Az Adetle Tekstil Üretimi",
-            "desc": "E-ticaret satıcıları için az adetle kendi markanızla tekstil üretimi: iki yol, satışa hazır paketleme ve tekrar sipariş. Minimum adet ürün grubuna ve kumaşa göre değişir.",
+            "desc": "E-ticaret satıcıları için kendi markanızla az adetli tekstil üretimi: iki yol, satışa hazır paketleme ve tekrar sipariş.",
             "lead": "Kısaca: Evet, kendi markanızla az adetle başlamak mümkün. Stoktaki ürünlere kendi dokuma etiketinizi taktırabilir ya da özel üretim yaptırabilirsiniz. Minimum adet ürün grubuna ve kumaşa göre değişir; talebinize özel bildiriyoruz.",
             "sections": [
                 ("Neden az adetle başlamalı?", [
@@ -288,10 +288,10 @@ GUIDES = [
             "cta_href": "ozel-uretim.html",
         },
         "en": {
-            "title": "Small-Batch Apparel Production: A Guide for E-Commerce Sellers | Argent Tekstil",
+            "title": "Small-Batch Apparel Production Guide | Argent Tekstil",
             "h1": "Small-Batch Apparel Production",
             "crumb": "Small-Batch Apparel Production",
-            "desc": "Small-batch apparel production under your own brand for e-commerce sellers: two routes, sales-ready packing and reorders. Minimum quantities vary by product group and fabric.",
+            "desc": "Small-batch apparel production under your own brand for e-commerce sellers: two routes, sales-ready packing and reorders.",
             "lead": "In short: yes, you can start small under your own brand. You can have your woven label attached to stock products or order custom production. Minimum quantities vary by product group and fabric; we tell you for your specific request.",
             "sections": [
                 ("Why start small?", [
@@ -328,7 +328,7 @@ GUIDES = [
         "en_slug": "sampling-process-in-apparel-production.html",
         "related_pages": ["hizmetler.html", "ozel-uretim.html"],
         "tr": {
-            "title": "Tekstil Üretiminde Numune ve Onay Süreci Nasıl İşler? | Argent Tekstil Rehberi",
+            "title": "Tekstil Üretiminde Numune ve Onay Süreci | Argent Tekstil",
             "h1": "Tekstil Üretiminde Numune ve Onay Süreci",
             "crumb": "Numune ve Onay Süreci",
             "desc": "Seri üretimden önce numune neden gerekir, hangi adımlardan geçer ve neler kontrol edilir? Argent Tekstil’de siz onaylamadan üretime geçilmez.",
@@ -362,7 +362,7 @@ GUIDES = [
             "cta_href": "hizmetler.html",
         },
         "en": {
-            "title": "How the Sampling and Approval Process Works in Apparel Production | Argent Tekstil",
+            "title": "Apparel Sampling and Approval Process | Argent Tekstil",
             "h1": "Sampling and Approval in Apparel Production",
             "crumb": "Sampling and Approval",
             "desc": "Why a sample is needed before series production, what steps it goes through and what is checked. At Argent Tekstil we do not move to production until you approve.",
@@ -403,10 +403,10 @@ GUIDES = [
         "en_slug": "buying-wholesale-t-shirts-and-sweatshirts.html",
         "related_pages": ["urunler.html"],
         "tr": {
-            "title": "Toptan Tişört ve Sweatshirt Alırken Nelere Dikkat Edilir? | Argent Tekstil Rehberi",
+            "title": "Toptan Tişört ve Sweatshirt Alma Rehberi | Argent Tekstil",
             "h1": "Toptan Tişört ve Sweatshirt Alırken Nelere Dikkat Edilir?",
             "crumb": "Toptan Tişört ve Sweatshirt Alırken",
-            "desc": "Toptan tişört ve sweatshirt alırken kumaş, kalıp, dikiş, baskı ve nakış kalitesi, etiket ve tedarikçi seçimi için kontrol listesi. Argent’te hazır stok seri ya da adet satılır.",
+            "desc": "Toptan tişört ve sweatshirt alırken kumaş, kalıp, dikiş, baskı, nakış, etiket ve tedarikçi seçimi için kontrol listesi.",
             "lead": "Kısaca: Kumaşa, kalıba ve beden dağılımına, dikiş ve baskı kalitesine bakın; mümkünse numune isteyin ve aracı değil üretici ile çalışın. Argent Tekstil’de hazır stok seri ya da adet olarak, istenirse kendi etiketinizle satılır.",
             "sections": [
                 ("1. Kumaşa bakın", [
@@ -437,10 +437,10 @@ GUIDES = [
             "cta_href": "urunler.html",
         },
         "en": {
-            "title": "What to Look For When Buying Wholesale T-Shirts and Sweatshirts | Argent Tekstil",
+            "title": "Buying Wholesale T-Shirts and Sweatshirts | Argent Tekstil",
             "h1": "What to Look For When Buying Wholesale T-Shirts and Sweatshirts",
             "crumb": "Buying Wholesale T-Shirts and Sweatshirts",
-            "desc": "A checklist for buying wholesale t-shirts and sweatshirts: fabric, pattern, stitching, print and embroidery quality, labels and choosing a supplier. At Argent, ready stock is sold by series or by piece.",
+            "desc": "A checklist for buying wholesale t-shirts and sweatshirts: fabric, fit, stitching, print and embroidery quality, labels and supplier choice.",
             "lead": "In short: check the fabric, the pattern and size breakdown, and the stitching and print quality; ask for a sample if you can and work with a manufacturer rather than a middleman. At Argent Tekstil, ready stock is sold by series or by piece, with your own label if you wish.",
             "sections": [
                 ("1. Look at the fabric", [
