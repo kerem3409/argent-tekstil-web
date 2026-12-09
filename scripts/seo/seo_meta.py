@@ -34,7 +34,7 @@ ADDRESS = {
     "postalCode": "09010",
     "addressCountry": "TR",
 }
-SAME_AS = ["https://www.instagram.com/argenttekstil", "https://share.google/988z3aiq3tGLpRZs3"]
+SAME_AS = ["https://www.instagram.com/argenttekstil", "https://www.youtube.com/@ArgentTekstil", "https://share.google/988z3aiq3tGLpRZs3"]
 
 TEXT = {
     "tr": {
