@@ -1708,3 +1708,50 @@ body.dialog-open { overflow: hidden; }
 .related-guides ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
 .related-guides a{display:inline-block;padding:.55rem .9rem;border:1px solid rgba(0,0,0,.16);border-radius:999px;text-decoration:none;color:inherit;font-size:.95rem}
 .related-guides a:hover{border-color:var(--accent)}
+
+
+.analytics-settings {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.analytics-preferences {
+  position: fixed;
+  z-index: 100;
+  inset-inline-start: 1rem;
+  bottom: max(5rem, calc(4rem + env(safe-area-inset-bottom)));
+  width: min(24rem, calc(100% - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: .9rem;
+}
+
+.analytics-preferences p { margin: 0 0 .35rem; }
+.analytics-preferences a { text-decoration: underline; }
+
+.analytics-preferences__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+
+.analytics-preferences__actions button {
+  flex: 1 0 auto;
+  padding: .45rem .55rem;
+  border: 1px solid var(--ink);
+  border-radius: .4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
