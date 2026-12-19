@@ -216,3 +216,126 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!sec || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(es => es.forEach(e => sec.classList.toggle('is-on', e.isIntersecting)), { threshold: 0.1 }).observe(sec);
 })();
+
+
+// Load the Google tag only when the visitor allows analytics cookies.
+(() => {
+  const footer = document.querySelector('.footer-bottom');
+  if (!footer || location.hostname !== 'argenttekstil.com') return;
+
+  const measurementId = 'G-BLQLZMEXF2';
+  const preferenceKey = 'argentAnalyticsConsent';
+  const copy = document.documentElement.lang === 'en'
+    ? {
+        settings: 'Cookie settings',
+        message: 'With your permission, we use Google Analytics cookies to measure website visits.',
+        reject: 'Reject analytics',
+        accept: 'Allow analytics',
+        details: 'Privacy notice',
+        detailsUrl: '/en/privacy.html#cerezler'
+      }
+    : {
+        settings: 'Çerez tercihleri',
+        message: 'İzin verirseniz site ziyaretlerini ölçmek için Google Analytics çerezleri kullanırız.',
+        reject: 'Analitiği reddet',
+        accept: 'Analitiğe izin ver',
+        details: 'KVKK Aydınlatma Metni',
+        detailsUrl: '/kvkk.html#cerezler'
+      };
+
+  let choice;
+  try {
+    choice = localStorage.getItem(preferenceKey);
+  } catch {
+    // The visitor can still choose on the current page.
+  }
+
+  let loaded = false;
+  function allowAnalytics() {
+    window['ga-disable-' + measurementId] = false;
+    if (loaded) return;
+    loaded = true;
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', measurementId, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: location.origin + location.pathname,
+      page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+    });
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    document.head.append(script);
+  }
+
+  function denyAnalytics() {
+    window['ga-disable-' + measurementId] = true;
+    for (const name of ['_ga', '_ga_' + measurementId.slice(2)]) {
+      const expired = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax';
+      document.cookie = expired;
+      document.cookie = expired + '; Domain=argenttekstil.com';
+    }
+  }
+
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.className = 'analytics-settings';
+  settings.textContent = copy.settings;
+  settings.setAttribute('aria-controls', 'analytics-preferences');
+  footer.append(document.createTextNode(' · '), settings);
+
+  const panel = document.createElement('section');
+  panel.id = 'analytics-preferences';
+  panel.className = 'analytics-preferences';
+  panel.setAttribute('aria-label', copy.settings);
+  panel.innerHTML = '<p></p><a></a><div class="analytics-preferences__actions"><button type="button"></button><button type="button"></button></div>';
+  panel.querySelector('p').textContent = copy.message;
+  const details = panel.querySelector('a');
+  details.href = copy.detailsUrl;
+  details.textContent = copy.details;
+  const [reject, accept] = panel.querySelectorAll('button');
+  reject.textContent = copy.reject;
+  accept.textContent = copy.accept;
+  document.body.append(panel);
+
+  function showPreferences(show) {
+    panel.hidden = !show;
+    settings.setAttribute('aria-expanded', String(show));
+  }
+
+  function choose(value) {
+    try {
+      localStorage.setItem(preferenceKey, value);
+    } catch {
+      // Honor the choice even when it cannot be stored.
+    }
+    showPreferences(false);
+    settings.focus({ preventScroll: true });
+    if (value === 'granted') allowAnalytics();
+    else denyAnalytics();
+  }
+
+  settings.addEventListener('click', () => {
+    showPreferences(panel.hidden);
+    if (!panel.hidden) details.focus({ preventScroll: true });
+  });
+  reject.addEventListener('click', () => choose('denied'));
+  accept.addEventListener('click', () => choose('granted'));
+
+  showPreferences(choice !== 'granted' && choice !== 'denied');
+  if (choice === 'granted') allowAnalytics();
+})();
