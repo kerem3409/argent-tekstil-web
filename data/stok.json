@@ -36,6 +36,72 @@
   },
   {
    "active": true,
+   "name": "AH-101 Oversize Hoodie",
+   "name_en": "AH-101 Oversize Hoodie",
+   "category": "sweatshirt",
+   "model": "ah-101",
+   "show_price": false,
+   "fabric": "3 iplik şardonlu",
+   "gsm": "280–320 g/m²",
+   "series": "S1 M2 L2 XL1 XXL1",
+   "sale_type": "ikisi",
+   "min_series": 1,
+   "min_pieces": 10,
+   "colors": [
+    {
+     "name": "Saks Mavisi",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-101/ah-101-saks.webp"
+    },
+    {
+     "name": "Koyu Saks",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-101/ah-101-koyu-saks.webp"
+    },
+    {
+     "name": "Siyah",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-101/ah-101-siyah.webp"
+    },
+    {
+     "name": "Beyaz",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-101/ah-101-beyaz.webp"
+    },
+    {
+     "name": "Gri Melanj",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-101/ah-101-gri-melanj.webp"
+    },
+    {
+     "name": "Bej",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-101/ah-101-bej.webp"
+    },
+    {
+     "name": "Krem – Pembe Ribana",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-101/ah-101-krem.webp"
+    },
+    {
+     "name": "Yeşil",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-101/ah-101-yesil.webp"
+    },
+    {
+     "name": "Çam Yeşili",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-101/ah-101-cam-yesili.webp"
+    },
+    {
+     "name": "Hardal",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-101/ah-101-hardal.webp"
+    }
+   ]
+  },
+  {
+   "active": true,
    "name": "Pike Polo Yaka Tişört",
    "name_en": "Piqué Polo Shirt",
    "category": "tisort",

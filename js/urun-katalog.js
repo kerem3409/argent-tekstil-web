@@ -25,6 +25,7 @@
     $('uk-d-variants').querySelectorAll('button').forEach((b, j) => b.classList.toggle('is-active', j === i));
     const th = $('uk-d-thumbs');
     if (r.th && r.th.length) {
+      th.parentElement.hidden = false;
       th.innerHTML = r.th.map((src) => `<button type="button"><img src="${esc(src)}" alt="" width="96" height="96"></button>`).join('');
       th.querySelectorAll('button').forEach((b, k) => b.addEventListener('click', () => {
         show(r.th[k], `${cur.ad} – ${r.ad}`); top();
@@ -35,6 +36,7 @@
     } else {
       if (r.img) show(r.img, `${cur.ad} – ${r.ad}`);
       th.querySelectorAll('button').forEach((b) => b.classList.remove('is-active'));
+      if (cur.imgs.length < 2) { th.innerHTML = ''; th.parentElement.hidden = true; }
     }
     $('uk-d-wa').href = wa(ui.msg_stock.replace('{p}', cur.ad).replace('{c}', r.ad.toLocaleLowerCase(document.documentElement.lang)));
   };
@@ -48,6 +50,7 @@
     $('uk-d-specs').innerHTML = cur.oz.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     $('uk-d-note').textContent = cur.not || ''; $('uk-d-note').hidden = !cur.not;
     const th = $('uk-d-thumbs');
+    th.parentElement.hidden = cur.imgs.length < 2;
     th.innerHTML = cur.imgs.map((g) => `<button type="button" aria-label="${esc(g.alt)}"><img src="${esc(g.src)}" alt="" width="96" height="96"></button>`).join('');
     th.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
       show(cur.imgs[i].src, cur.imgs[i].alt); top();
