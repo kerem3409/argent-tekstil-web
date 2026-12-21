@@ -50,3 +50,17 @@
 
 .uk-label-note { margin-top: 18px; padding: 14px 18px; border-left: 4px solid #c0693f; border-radius: 10px; background: #f3eee6; color: #16302f; font-size: .98rem; line-height: 1.55; }
 .uk-label-note strong { color: #173a3a; }
+
+/* Mobil: renk seçimi fotoğrafın hemen altında görünsün (açıklama ve özellikler renklerin altına iner) */
+@media (max-width: 800px) {
+  .uk-dialog .kc-dialog__media img#uk-d-img { max-height: 36vh; }
+  .uk-dialog .kc-dialog__body { display: flex; flex-direction: column; padding-top: 14px; }
+  .uk-dialog #uk-d-stock { order: 1; }
+  .uk-dialog #uk-d-desc { order: 2; margin: 0 0 14px; }
+  .uk-dialog #uk-d-specs { order: 3; }
+  .uk-dialog #uk-d-note { order: 4; }
+  .uk-dialog .kc-d-wa { order: 5; }
+  .uk-dialog .kc-dialog__body h2 { margin: 4px 0 8px; font-size: 1.4rem; }
+  .uk-dialog .kc-variants { margin: 6px 0 14px; }
+  .uk-dialog .uk-stockinfo { margin-bottom: 12px; }
+}
