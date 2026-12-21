@@ -46,7 +46,6 @@ content:
               values:
                 - { value: polo-yaka, label: Polo Yaka Tişört }
                 - { value: sifir-yaka, label: Sıfır Yaka Tişört }
-                - { value: hoodie, label: Hoodie }
                 - { value: ah-101, label: AH-101 Oversize Hoodie }
                 - { value: sifir-yaka-sweatshirt, label: Sıfır Yaka Sweatshirt }
                 - { value: fermuarli-sweatshirt, label: Fermuarlı Sweatshirt }

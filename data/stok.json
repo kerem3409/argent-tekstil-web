@@ -2,40 +2,6 @@
  "products": [
   {
    "active": true,
-   "name": "Hoodie",
-   "name_en": "Hoodie",
-   "category": "sweatshirt",
-   "model": "hoodie",
-   "show_price": false,
-   "series": "S1 M2 L2 XL1 XXL1",
-   "sale_type": "ikisi",
-   "min_series": 1,
-   "min_pieces": 10,
-   "colors": [
-    {
-     "name": "Siyah",
-     "status": "stokta",
-     "image": "/assets/images/products/hoodie/hoodie-front.webp"
-    },
-    {
-     "name": "Beyaz",
-     "status": "stokta",
-     "image": "/assets/images/products/hoodie/hoodie-front.webp"
-    },
-    {
-     "name": "Lacivert",
-     "status": "stokta",
-     "image": "/assets/images/products/hoodie/hoodie-front.webp"
-    },
-    {
-     "name": "Bebe Mavisi",
-     "status": "stokta",
-     "image": "/assets/images/products/hoodie/hoodie-front.webp"
-    }
-   ]
-  },
-  {
-   "active": true,
    "name": "AH-101 Oversize Hoodie",
    "name_en": "AH-101 Oversize Hoodie",
    "category": "sweatshirt",
