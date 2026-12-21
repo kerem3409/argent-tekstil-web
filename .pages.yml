@@ -49,7 +49,6 @@ content:
                 - { value: ah-101, label: AH-101 Oversize Hoodie }
                 - { value: ah-102, label: AH-102 Fermuarlı Hoodie }
                 - { value: sifir-yaka-sweatshirt, label: Sıfır Yaka Sweatshirt }
-                - { value: fermuarli-sweatshirt, label: Fermuarlı Sweatshirt }
                 - { value: esofman-alti, label: Eşofman Altı }
                 - { value: jogger, label: Jogger }
                 - { value: sort, label: Şort }
