@@ -296,66 +296,6 @@
    "kod": "AH-102"
   },
   {
-   "id": "sifir-yaka-sweatshirt",
-   "grup": "sweatshirt",
-   "ad": "Sıfır Yaka Sweatshirt",
-   "ad_en": "Crew Neck Sweatshirt",
-   "aciklama": "Ribanalı yaka, kol ağzı ve eteğiyle sade, her mevsim giyilen temel sweatshirt.",
-   "aciklama_en": "A simple, year-round basic sweatshirt with rib collar, cuffs and hem.",
-   "ozellikler": [
-    {
-     "ad": "Standart kumaş",
-     "ad_en": "Standard fabric",
-     "deger": "2 iplik veya 3 iplik · şardonlu / şardonsuz",
-     "deger_en": "2-thread or 3-thread fleece · brushed or unbrushed"
-    },
-    {
-     "ad": "Standart gramaj",
-     "ad_en": "Standard weight",
-     "deger": "280 – 350 g/m²",
-     "deger_en": "280 – 350 g/m²"
-    },
-    {
-     "ad": "Kalıp",
-     "ad_en": "Fit",
-     "deger": "Regular · oversize",
-     "deger_en": "Regular · oversized"
-    },
-    {
-     "ad": "Bedenler",
-     "ad_en": "Sizes",
-     "deger": "S – 3XL",
-     "deger_en": "S – 3XL"
-    },
-    {
-     "ad": "Detaylar",
-     "ad_en": "Details",
-     "deger": "Ribanalı yaka, kol ağzı ve etek",
-     "deger_en": "Rib collar, cuffs and hem"
-    },
-    {
-     "ad": "Uygulamalar",
-     "ad_en": "Finishing",
-     "deger": "Baskı · nakış · özel etiket",
-     "deger_en": "Print · embroidery · custom label"
-    }
-   ],
-   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
-   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
-   "gorseller": [
-    {
-     "src": "assets/images/products/sifir-yaka-sweatshirt/sifir-yaka-sweatshirt-front.webp",
-     "alt": "Sıfır Yaka Sweatshirt ön görünümü",
-     "alt_en": "Crew neck sweatshirt front view"
-    },
-    {
-     "src": "assets/images/products/sifir-yaka-sweatshirt/sifir-yaka-sweatshirt-back.webp",
-     "alt": "Sıfır Yaka Sweatshirt arka görünümü",
-     "alt_en": "Crew neck sweatshirt back view"
-    }
-   ]
-  },
-  {
    "id": "esofman-alti",
    "grup": "alt-giyim",
    "ad": "Eşofman Altı",
