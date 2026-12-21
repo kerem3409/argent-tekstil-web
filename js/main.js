@@ -223,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
 (() => {
   window.argentTrack = window.argentTrack || (() => {});
   const footer = document.querySelector('.footer-bottom');
-  if (!footer || location.hostname !== 'argenttekstil.com') return;
+  if (!footer || !['argenttekstil.com', 'www.argenttekstil.com'].includes(location.hostname)) return;
 
   const measurementId = 'G-BLQLZMEXF2';
   const preferenceKey = 'argentAnalyticsConsent';
