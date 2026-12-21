@@ -50,11 +50,6 @@ content:
                 - { value: ah-102, label: AH-102 Fermuarlı Hoodie }
                 - { value: as-101, label: AS-101 Oversize Sıfır Yaka Sweatshirt }
                 - { value: as-102, label: AS-102 Yarım Fermuarlı Sweatshirt }
-                - { value: esofman-alti, label: Eşofman Altı }
-                - { value: jogger, label: Jogger }
-                - { value: sort, label: Şort }
-                - { value: sortlu-takim, label: Şortlu Takım }
-                - { value: sweatshirt-takim, label: Sweatshirt Takım }
                 - { value: ust-alt-takim, label: Üst + Alt Takım }
           - name: price
             label: Adet fiyatı (₺, KDV hariç)
