@@ -302,7 +302,12 @@ def jsonld(data, lang, page_url):
             prod["offers"] = {"@type": "Offer", "price": p["price"], "priceCurrency": data.get("currency", "TRY"),
                               "availability": avail, "url": f"{page_url}#{p['id']}",
                               "seller": {"@type": "Organization", "name": "Argent Tekstil"}}
-        items.append({"@type": "ListItem", "position": i, "item": prod})
+        if p.get("price"):
+            items.append({"@type": "ListItem", "position": i, "item": prod})
+        else:
+            # Fiyat yayınlanmadığı için Product (offers zorunlu) yerine sade liste öğesi: rich result hatası vermez.
+            items.append({"@type": "ListItem", "position": i, "name": prod["name"],
+                          "url": prod["url"], "image": prod["image"][0]})
     return '<script type="application/ld+json" data-stock-ld>' + json.dumps(
         {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": items}, ensure_ascii=False) + "</script>"
 

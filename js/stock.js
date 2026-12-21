@@ -99,6 +99,7 @@
         if (p.price) lines.push(`${t('Tutar', 'Amount')}: ${money(r.pcs * p.price)} ${t('+ KDV', '+ VAT')}`);
         if (r.state === 'low') lines.push('', t('(Minimum adedin altında; mümkün olup olmadığını sormak istiyorum.)', '(Below the minimum; asking whether it is possible.)'));
       }
+      window.argentTrack?.('generate_lead', { lead_source: 'stock_list' });
       window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
     });
 

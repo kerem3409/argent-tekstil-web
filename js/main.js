@@ -126,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
     event.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const whatsappUrl = `https://wa.me/905425135777?text=${encodeURIComponent(buildMessage().join('\n'))}`;
+    window.argentTrack?.('generate_lead', { lead_source: 'quote_form', topic: topicSelect instanceof HTMLSelectElement ? topicSelect.value : '' });
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   });
 
@@ -220,6 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Load the Google tag only when the visitor allows analytics cookies.
 (() => {
+  window.argentTrack = window.argentTrack || (() => {});
   const footer = document.querySelector('.footer-bottom');
   if (!footer || location.hostname !== 'argenttekstil.com') return;
 
@@ -251,15 +253,32 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let loaded = false;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+
+  // Conversion events (sent only after the visitor allowed analytics).
+  const pageType = (document.body.className.match(/([a-z-]+)-page/) || [])[1] || 'page';
+  window.argentTrack = (name, params) => {
+    if (!loaded || window['ga-disable-' + measurementId]) return;
+    gtag('event', name, Object.assign({ page_type: pageType, language: document.documentElement.lang || 'tr' }, params));
+  };
+  document.addEventListener('click', event => {
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    const place = link.closest('header') ? 'header' : link.closest('footer') ? 'footer'
+      : link.closest('dialog, [role="dialog"]') ? 'product_dialog' : 'content';
+    if (href.startsWith('tel:')) window.argentTrack('phone_click', { link_location: place });
+    else if (href.startsWith('mailto:')) window.argentTrack('email_click', { link_location: place });
+    else if (/^https:\/\/wa\.me\//.test(href)) window.argentTrack('whatsapp_click', { link_location: place });
+  }, true);
+
   function allowAnalytics() {
     window['ga-disable-' + measurementId] = false;
     if (loaded) return;
     loaded = true;
-
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      window.dataLayer.push(arguments);
-    }
 
     gtag('consent', 'default', {
       analytics_storage: 'denied',
