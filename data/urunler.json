@@ -354,6 +354,62 @@
    "kod": "AS-101"
   },
   {
+   "id": "as-102",
+   "grup": "sweatshirt",
+   "ad": "AS-102 Yarım Fermuarlı Sweatshirt",
+   "ad_en": "AS-102 Half-Zip Sweatshirt",
+   "aciklama": "3 iplik şardonlu kumaş, düşük omuzlu oversize kalıp. Dik yaka ve yarım fermuarlı; düz renk baskı ve nakışa uygun.",
+   "aciklama_en": "3-thread brushed fleece in a drop-shoulder oversized fit. Stand collar with a half zip; plain colours ready for print and embroidery.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "3 iplik şardonlu",
+     "deger_en": "3-thread brushed fleece"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "280 – 320 g/m²",
+     "deger_en": "280 – 320 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Oversize · düşük omuz",
+     "deger_en": "Oversized · drop shoulder"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Dik yaka, yarım fermuar, ribanalı kol ve etek",
+     "deger_en": "Stand collar, half zip, rib cuffs and hem"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/as-102/as-102-front.webp",
+     "alt": "AS-102 Yarım Fermuarlı Sweatshirt saks mavisi ön görünüm",
+     "alt_en": "AS-102 Half-Zip Sweatshirt, royal blue, front view"
+    }
+   ],
+   "kod": "AS-102"
+  },
+  {
    "id": "esofman-alti",
    "grup": "alt-giyim",
    "ad": "Eşofman Altı",
