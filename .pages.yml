@@ -44,8 +44,8 @@ content:
             description: Ürünlerimiz sayfasında bu modelin kartında "Stokta" etiketi çıkar. Listede yoksa boş bırakın.
             options:
               values:
-                - { value: polo-yaka, label: Polo Yaka Tişört }
-                - { value: sifir-yaka, label: Sıfır Yaka Tişört }
+                - { value: polo-yaka, label: AT-101 Polo Yaka Tişört }
+                - { value: sifir-yaka, label: AT-102 Sıfır Yaka Tişört }
                 - { value: ah-101, label: AH-101 Oversize Hoodie }
                 - { value: ah-102, label: AH-102 Fermuarlı Hoodie }
                 - { value: esofman-alti, label: Eşofman Altı }

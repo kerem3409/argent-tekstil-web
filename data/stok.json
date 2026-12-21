@@ -129,8 +129,8 @@
   },
   {
    "active": true,
-   "name": "Pike Polo Yaka Tişört",
-   "name_en": "Piqué Polo Shirt",
+   "name": "AT-101 Pike Polo Yaka Tişört",
+   "name_en": "AT-101 Piqué Polo Shirt",
    "category": "tisort",
    "model": "polo-yaka",
    "show_price": false,
@@ -193,8 +193,8 @@
   },
   {
    "active": true,
-   "name": "Sıfır Yaka Tişört",
-   "name_en": "Crew Neck T-Shirt",
+   "name": "AT-102 Sıfır Yaka Tişört",
+   "name_en": "AT-102 Crew Neck T-Shirt",
    "category": "tisort",
    "model": "sifir-yaka",
    "show_price": false,

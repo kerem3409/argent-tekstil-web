@@ -26,8 +26,8 @@
   {
    "id": "polo-yaka",
    "grup": "tisort",
-   "ad": "Polo Yaka Tişört",
-   "ad_en": "Polo Shirt",
+   "ad": "AT-101 Polo Yaka Tişört",
+   "ad_en": "AT-101 Polo Shirt",
    "aciklama": "Pike kumaş, düğmeli pat ve ribana yakayla; mağaza koleksiyonları ve kurumsal kullanım için.",
    "aciklama_en": "Piqué fabric with a buttoned placket and rib collar; for retail collections and corporate wear.",
    "ozellikler": [
@@ -91,13 +91,14 @@
      "alt": "Polo Yaka Tişört Arka Görünüm",
      "alt_en": "Polo shirt back view"
     }
-   ]
+   ],
+   "kod": "AT-101"
   },
   {
    "id": "sifir-yaka",
    "grup": "tisort",
-   "ad": "Sıfır Yaka Tişört",
-   "ad_en": "Crew Neck T-Shirt",
+   "ad": "AT-102 Sıfır Yaka Tişört",
+   "ad_en": "AT-102 Crew Neck T-Shirt",
    "aciklama": "Süprem veya penye kumaşla, regular ve oversize kalıpta. Galerideki koyu renk örnek oversize kalıbı gösterir.",
    "aciklama_en": "In single jersey or combed cotton, regular or oversized fit. The dark sample in the gallery shows the oversized fit.",
    "ozellikler": [
@@ -181,7 +182,8 @@
      "alt": "Oversize kalıp örneği, koyu renk sıfır yaka tişört hayalet manken arka görünümü",
      "alt_en": "Oversized fit sample, dark crew neck t-shirt, ghost mannequin back view"
     }
-   ]
+   ],
+   "kod": "AT-102"
   },
   {
    "id": "ah-101",
