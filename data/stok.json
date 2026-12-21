@@ -68,6 +68,67 @@
   },
   {
    "active": true,
+   "name": "AH-102 Fermuarlı Hoodie",
+   "name_en": "AH-102 Zip-Up Hoodie",
+   "category": "sweatshirt",
+   "model": "ah-102",
+   "show_price": false,
+   "fabric": "3 iplik şardonlu",
+   "gsm": "280–320 g/m²",
+   "series": "S1 M2 L2 XL1 XXL1",
+   "sale_type": "ikisi",
+   "min_series": 1,
+   "min_pieces": 10,
+   "colors": [
+    {
+     "name": "Lacivert",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-102/ah-102-lacivert.webp"
+    },
+    {
+     "name": "Krem",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-102/ah-102-krem.webp"
+    },
+    {
+     "name": "Beyaz",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-102/ah-102-beyaz.webp"
+    },
+    {
+     "name": "Siyah",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-102/ah-102-siyah.webp"
+    },
+    {
+     "name": "Camel",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-102/ah-102-camel.webp"
+    },
+    {
+     "name": "Saks Mavisi",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-102/ah-102-saks.webp"
+    },
+    {
+     "name": "Bordo",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-102/ah-102-bordo.webp"
+    },
+    {
+     "name": "Kahverengi",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-102/ah-102-kahverengi.webp"
+    },
+    {
+     "name": "Kırmızı",
+     "status": "stokta",
+     "image": "/assets/images/products/ah-102/ah-102-kirmizi.webp"
+    }
+   ]
+  },
+  {
+   "active": true,
    "name": "Pike Polo Yaka Tişört",
    "name_en": "Piqué Polo Shirt",
    "category": "tisort",

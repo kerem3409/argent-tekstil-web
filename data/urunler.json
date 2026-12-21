@@ -240,6 +240,62 @@
    "kod": "AH-101"
   },
   {
+   "id": "ah-102",
+   "grup": "sweatshirt",
+   "ad": "AH-102 Fermuarlı Hoodie",
+   "ad_en": "AH-102 Zip-Up Hoodie",
+   "aciklama": "3 iplik şardonlu kumaş, düşük omuzlu oversize kalıp. Boydan çift yönlü fermuarlı, kapüşonlu, kanguru cepli; düz renk baskı ve nakışa uygun.",
+   "aciklama_en": "3-thread brushed fleece in a drop-shoulder oversized fit. Full two-way zip, hood and kangaroo pocket; plain colours ready for print and embroidery.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "3 iplik şardonlu",
+     "deger_en": "3-thread brushed fleece"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "280 – 320 g/m²",
+     "deger_en": "280 – 320 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Oversize · düşük omuz",
+     "deger_en": "Oversized · drop shoulder"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Boydan çift yönlü fermuar, kapüşon, kanguru cep, ribanalı kol ve etek",
+     "deger_en": "Full two-way zip, hood, kangaroo pocket, rib cuffs and hem"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/ah-102/ah-102-front.webp",
+     "alt": "AH-102 Fermuarlı Hoodie saks mavisi ön görünüm",
+     "alt_en": "AH-102 Zip-Up Hoodie, royal blue, front view"
+    }
+   ],
+   "kod": "AH-102"
+  },
+  {
    "id": "sifir-yaka-sweatshirt",
    "grup": "sweatshirt",
    "ad": "Sıfır Yaka Sweatshirt",
