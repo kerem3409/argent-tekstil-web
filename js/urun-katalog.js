@@ -63,8 +63,10 @@
       $('uk-d-variants').innerHTML = s.renk.map((r) =>
         `<button type="button" aria-label="${esc(r.ad)}" class="${r.durum === 'tukendi' ? 'is-out' : ''}">${r.img ? `<img src="${esc(r.img)}" alt="" width="60" height="72">` : ''}<span style="--c:${esc(r.hex)}"></span></button>`).join('');
       $('uk-d-variants').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { setColor(i); top(); }));
-      const minTxt = ui.min.replace('{s}', s.minS || 1).replace('{p}', s.minP || 10);
-      $('uk-d-sinfo').innerHTML = `<li><b>${esc(ui.series)}:</b> ${esc(s.seri)} (${esc(ui.pcs.replace('{n}', s.adet))})</li><li>${esc(minTxt)}</li><li>${esc(ui.fast)}</li>`;
+      // Seri şartı yoksa (yalnızca adet bazlı satış) seri bilgisi gösterilmez, sadece en az adet yazılır
+      const bySeries = !!s.minS;
+      const minTxt = bySeries ? ui.min.replace('{s}', s.minS).replace('{p}', s.minP || 10) : ui.min_pcs.replace('{p}', s.minP || 10);
+      $('uk-d-sinfo').innerHTML = (bySeries ? `<li><b>${esc(ui.series)}:</b> ${esc(s.seri)} (${esc(ui.pcs.replace('{n}', s.adet))})</li>` : '') + `<li>${esc(minTxt)}</li><li>${esc(ui.fast)}</li>`;
       $('uk-d-wa').textContent = ui.wa_stock;
       show(cur.imgs[0].src, cur.imgs[0].alt);
       setColor(Math.min(Math.max(ci, 0), s.renk.length - 1));

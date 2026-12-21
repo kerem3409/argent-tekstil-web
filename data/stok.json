@@ -10,9 +10,9 @@
    "fabric": "3 iplik şardonlu",
    "gsm": "280–320 g/m²",
    "series": "S1 M2 L2 XL1",
-   "sale_type": "ikisi",
+   "sale_type": "adet",
    "min_series": 1,
-   "min_pieces": 10,
+   "min_pieces": 15,
    "colors": [
     {
      "name": "Saks Mavisi",
@@ -76,9 +76,9 @@
    "fabric": "3 iplik şardonlu",
    "gsm": "280–320 g/m²",
    "series": "S1 M2 L2 XL1",
-   "sale_type": "ikisi",
+   "sale_type": "adet",
    "min_series": 1,
-   "min_pieces": 10,
+   "min_pieces": 15,
    "colors": [
     {
      "name": "Lacivert",
@@ -137,9 +137,9 @@
    "fabric": "3 iplik şardonlu",
    "gsm": "280–320 g/m²",
    "series": "S1 M2 L2 XL1",
-   "sale_type": "ikisi",
+   "sale_type": "adet",
    "min_series": 1,
-   "min_pieces": 10,
+   "min_pieces": 15,
    "colors": [
     {
      "name": "Camel",
@@ -198,9 +198,9 @@
    "fabric": "3 iplik şardonlu",
    "gsm": "280–320 g/m²",
    "series": "S1 M2 L2 XL1",
-   "sale_type": "ikisi",
+   "sale_type": "adet",
    "min_series": 1,
-   "min_pieces": 10,
+   "min_pieces": 15,
    "colors": [
     {
      "name": "Siyah",
@@ -227,9 +227,9 @@
    "model": "polo-yaka",
    "show_price": false,
    "series": "S1 M2 L2 XL1",
-   "sale_type": "ikisi",
+   "sale_type": "adet",
    "min_series": 1,
-   "min_pieces": 10,
+   "min_pieces": 15,
    "colors": [
     {
      "name": "Haki",
@@ -291,9 +291,9 @@
    "model": "sifir-yaka",
    "show_price": false,
    "series": "S1 M2 L2 XL1",
-   "sale_type": "ikisi",
+   "sale_type": "adet",
    "min_series": 1,
-   "min_pieces": 10,
+   "min_pieces": 15,
    "colors": [
     {
      "name": "Kırmızı",
