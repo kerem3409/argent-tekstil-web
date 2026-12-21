@@ -140,6 +140,11 @@
    "min_pieces": 10,
    "colors": [
     {
+     "name": "Haki",
+     "status": "stokta",
+     "image": "/assets/images/products/polo-yaka/polo-front.webp"
+    },
+    {
      "name": "Siyah",
      "status": "stokta",
      "image": "/assets/images/products/polo-yaka/polo-front.webp"
@@ -183,11 +188,6 @@
      "name": "Saks Mavisi",
      "status": "stokta",
      "image": "/assets/images/products/polo-yaka/polo-front.webp"
-    },
-    {
-     "name": "Haki",
-     "status": "stokta",
-     "image": "/assets/images/products/polo-yaka/polo-front.webp"
     }
    ]
   },
@@ -203,6 +203,11 @@
    "min_series": 1,
    "min_pieces": 10,
    "colors": [
+    {
+     "name": "Kırmızı",
+     "status": "stokta",
+     "image": "/assets/images/products/sifir-yaka/sifir-yaka-front.webp"
+    },
     {
      "name": "Siyah",
      "status": "stokta",
@@ -230,11 +235,6 @@
     },
     {
      "name": "Antrasit",
-     "status": "stokta",
-     "image": "/assets/images/products/sifir-yaka/sifir-yaka-front.webp"
-    },
-    {
-     "name": "Kırmızı",
      "status": "stokta",
      "image": "/assets/images/products/sifir-yaka/sifir-yaka-front.webp"
     },
