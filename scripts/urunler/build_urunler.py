@@ -16,7 +16,8 @@ PAGES = {"tr": ("urunler.html", ""), "en": ("en/products.html", "../")}
 COLOR_IMG = {"polo-yaka": "assets/images/katalog/polo-{k}.webp", "sifir-yaka": "assets/images/katalog/sy-{k}.webp",
              "hoodie": "assets/images/products/hoodie/hoodie-{k}.webp",
              "ah-101": "assets/images/products/ah-101/ah-101-{k}.webp",
-             "ah-102": "assets/images/products/ah-102/ah-102-{k}.webp"}
+             "ah-102": "assets/images/products/ah-102/ah-102-{k}.webp",
+             "as-101": "assets/images/products/as-101/as-101-{k}.webp"}
 UI = {
     "tr": {"all": "Tümü", "cats": "Kategoriler", "open": "{p} detayını aç", "close": "Kapat", "stock": "Stokta", "colours": "{n} renk",
            "colour": "Renk", "status": {"stokta": "Stokta", "az": "Az kaldı", "tukendi": "Tükendi"},
@@ -34,14 +35,15 @@ UI = {
 COLOR_THUMBS = {
     "polo-yaka": ["assets/images/katalog/polo-{k}.webp", "assets/images/katalog/polo-detay-1-{k}.webp", "assets/images/katalog/polo-detay-2-{k}.webp", "assets/images/katalog/polo-detay-3-{k}.webp"],
     "sifir-yaka": ["assets/images/katalog/sy-{k}.webp", "assets/images/katalog/sy-detay-1-{k}.webp", "assets/images/katalog/sy-detay-2-{k}.webp", "assets/images/katalog/sy-detay-3-{k}.webp"],
-    "ah-101": [], "ah-102": [],
+    "ah-101": [], "ah-102": [], "as-101": [],
     "hoodie": ["assets/images/products/hoodie/hoodie-{k}.webp", "assets/images/products/hoodie/hoodie-detail-1-{k}.webp", "assets/images/products/hoodie/hoodie-detail-2-{k}.webp", "assets/images/products/hoodie/hoodie-back-{k}.webp"],
 }
 KEYS = {"siyah": "siyah", "beyaz": "beyaz", "lacivert": "lacivert", "gri": "gri", "antrasit": "antrasit", "kirmizi": "kirmizi",
         "bordo": "bordo", "saks": "saks", "saksmavisi": "saks", "bebemavisi": "bebe", "bebe": "bebe", "haki": "haki",
         "grimelanj": "gri-melanj", "bej": "bej", "yesil": "yesil", "koyusaks": "koyu-saks", "krempemberibana": "krem",
         "camyesili": "cam-yesili", "hardal": "hardal",
-        "krem": "krem", "camel": "camel", "kahverengi": "kahverengi"}
+        "krem": "krem", "camel": "camel", "kahverengi": "kahverengi",
+        "mor": "mor", "taspemberibana": "tas"}
 
 
 def key(name):

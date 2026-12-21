@@ -129,6 +129,67 @@
   },
   {
    "active": true,
+   "name": "AS-101 Oversize Sıfır Yaka Sweatshirt",
+   "name_en": "AS-101 Oversized Crew Neck Sweatshirt",
+   "category": "sweatshirt",
+   "model": "as-101",
+   "show_price": false,
+   "fabric": "3 iplik şardonlu",
+   "gsm": "280–320 g/m²",
+   "series": "S1 M2 L2 XL1 XXL1",
+   "sale_type": "ikisi",
+   "min_series": 1,
+   "min_pieces": 10,
+   "colors": [
+    {
+     "name": "Camel",
+     "status": "stokta",
+     "image": "/assets/images/products/as-101/as-101-camel.webp"
+    },
+    {
+     "name": "Mor",
+     "status": "stokta",
+     "image": "/assets/images/products/as-101/as-101-mor.webp"
+    },
+    {
+     "name": "Bebe Mavisi",
+     "status": "stokta",
+     "image": "/assets/images/products/as-101/as-101-bebe.webp"
+    },
+    {
+     "name": "Saks Mavisi",
+     "status": "stokta",
+     "image": "/assets/images/products/as-101/as-101-saks.webp"
+    },
+    {
+     "name": "Beyaz",
+     "status": "stokta",
+     "image": "/assets/images/products/as-101/as-101-beyaz.webp"
+    },
+    {
+     "name": "Siyah",
+     "status": "stokta",
+     "image": "/assets/images/products/as-101/as-101-siyah.webp"
+    },
+    {
+     "name": "Gri Melanj",
+     "status": "stokta",
+     "image": "/assets/images/products/as-101/as-101-gri-melanj.webp"
+    },
+    {
+     "name": "Yeşil",
+     "status": "stokta",
+     "image": "/assets/images/products/as-101/as-101-yesil.webp"
+    },
+    {
+     "name": "Taş – Pembe Ribana",
+     "status": "stokta",
+     "image": "/assets/images/products/as-101/as-101-tas.webp"
+    }
+   ]
+  },
+  {
+   "active": true,
    "name": "AT-101 Pike Polo Yaka Tişört",
    "name_en": "AT-101 Piqué Polo Shirt",
    "category": "tisort",

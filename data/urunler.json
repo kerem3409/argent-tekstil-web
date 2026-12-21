@@ -298,6 +298,62 @@
    "kod": "AH-102"
   },
   {
+   "id": "as-101",
+   "grup": "sweatshirt",
+   "ad": "AS-101 Oversize Sıfır Yaka Sweatshirt",
+   "ad_en": "AS-101 Oversized Crew Neck Sweatshirt",
+   "aciklama": "3 iplik şardonlu kumaş, düşük omuzlu oversize kalıp. Ribanalı yaka, kol ağzı ve etek; düz renk baskı ve nakışa uygun.",
+   "aciklama_en": "3-thread brushed fleece in a drop-shoulder oversized fit. Rib collar, cuffs and hem; plain colours ready for print and embroidery.",
+   "ozellikler": [
+    {
+     "ad": "Standart kumaş",
+     "ad_en": "Standard fabric",
+     "deger": "3 iplik şardonlu",
+     "deger_en": "3-thread brushed fleece"
+    },
+    {
+     "ad": "Standart gramaj",
+     "ad_en": "Standard weight",
+     "deger": "280 – 320 g/m²",
+     "deger_en": "280 – 320 g/m²"
+    },
+    {
+     "ad": "Kalıp",
+     "ad_en": "Fit",
+     "deger": "Oversize · düşük omuz",
+     "deger_en": "Oversized · drop shoulder"
+    },
+    {
+     "ad": "Bedenler",
+     "ad_en": "Sizes",
+     "deger": "S – 3XL",
+     "deger_en": "S – 3XL"
+    },
+    {
+     "ad": "Detaylar",
+     "ad_en": "Details",
+     "deger": "Ribanalı yaka, kol ağzı ve etek",
+     "deger_en": "Rib collar, cuffs and hem"
+    },
+    {
+     "ad": "Uygulamalar",
+     "ad_en": "Finishing",
+     "deger": "Baskı · nakış · özel etiket",
+     "deger_en": "Print · embroidery · custom label"
+    }
+   ],
+   "not": "Kumaş türü, gramaj ve kalıp tercihinize göre değiştirilebilir. Farklı seçenekler için bize yazın.",
+   "not_en": "Fabric type, weight and fit can be changed to suit your preference. Contact us for other options.",
+   "gorseller": [
+    {
+     "src": "assets/images/products/as-101/as-101-front.webp",
+     "alt": "AS-101 Oversize Sıfır Yaka Sweatshirt saks mavisi ön görünüm",
+     "alt_en": "AS-101 Oversized Crew Neck Sweatshirt, royal blue, front view"
+    }
+   ],
+   "kod": "AS-101"
+  },
+  {
    "id": "esofman-alti",
    "grup": "alt-giyim",
    "ad": "Eşofman Altı",
