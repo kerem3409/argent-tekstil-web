@@ -16,7 +16,30 @@
   let cur = null;
   const top = () => { if (dlg.scrollTop > 40) dlg.scrollTo({ top: 0, behavior: 'smooth' }); };
   const show = (src, alt) => { $('uk-d-img').src = src; $('uk-d-img').alt = alt; };
-  const wa = (msg) => `https://wa.me/905425135777?text=${encodeURIComponent(`${msg}\n${location.origin}${location.pathname}#urun=${cur.id}${cur.ci != null ? `&renk=${cur.ci + 1}` : ''}`)}`;
+  // Açık ürünün (ve seçili rengin) doğrudan bağlantısı
+  const link = () => `${location.origin}${location.pathname}#urun=${cur.id}${cur.ci != null ? `&renk=${cur.ci + 1}` : ''}`;
+  const wa = (msg) => `https://wa.me/905425135777?text=${encodeURIComponent(`${msg}\n${link()}`)}`;
+
+  const shareBtn = dlg.querySelector('.uk-share');
+  const shareText = shareBtn.querySelector('span');
+  let shareTimer = null;
+  const shareLabel = (text) => {
+    clearTimeout(shareTimer);
+    shareText.textContent = text;
+    if (text !== ui.share) shareTimer = setTimeout(() => shareLabel(ui.share), 2200);
+  };
+  shareBtn.addEventListener('click', async () => {
+    const color = cur.ci != null ? cur.stok.renk[cur.ci].ad : '';
+    const title = color ? `${cur.ad} – ${color}` : cur.ad;
+    const url = link();
+    window.argentTrack?.('share', { content_type: 'product', item_id: cur.id });
+    if (navigator.share) {
+      try { await navigator.share({ title, text: title, url }); return; } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    try { await navigator.clipboard.writeText(url); shareLabel(ui.copied); } catch (error) { window.prompt(ui.share, url); }
+  });
 
   const setColor = (i) => {
     const r = cur.stok.renk[i]; cur.ci = i;
@@ -44,6 +67,7 @@
   const open = (id, ci = 0) => {
     cur = data[id]; if (!cur) return;
     cur.id = id; cur.ci = null;
+    shareLabel(ui.share);
     $('uk-d-cat').textContent = cur.cat;
     $('uk-d-name').innerHTML = esc(cur.ad) + (cur.stok ? ` <span class="uk-badge uk-badge--inline">${esc(ui.stock)}</span>` : '');
     $('uk-d-desc').textContent = cur.aciklama;

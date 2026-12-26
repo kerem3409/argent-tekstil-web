@@ -21,13 +21,13 @@ COLOR_IMG = {"polo-yaka": "assets/images/katalog/polo-{k}.webp", "sifir-yaka": "
              "as-102": "assets/images/products/as-102/as-102-{k}.webp"}
 UI = {
     "tr": {"all": "Tümü", "cats": "Kategoriler", "open": "{p} detayını aç", "close": "Kapat", "stock": "Stokta", "colours": "{n} renk",
-           "colour": "Renk", "status": {"stokta": "Stokta", "az": "Az kaldı", "tukendi": "Tükendi"},
+           "colour": "Renk", "share": "Paylaş", "copied": "Bağlantı kopyalandı", "status": {"stokta": "Stokta", "az": "Az kaldı", "tukendi": "Tükendi"},
            "series": "Seri", "pcs": "{n} adet", "min": "En az {s} seri veya {p} adet", "min_pcs": "En az {p} adet", "fast": "Stoktan hızlı teslim",
            "wa_stock": "Fiyat ve Sipariş İçin WhatsApp’tan Yazın", "wa_quote": "WhatsApp’tan Teklif İsteyin", "form": "Teklif formunu doldurun",
            "msg_stock": "Merhaba, stoktaki \"{p}\" ürününü {c} renginde almak istiyorum. Fiyat ve stok bilgisi alabilir miyim?",
            "msg_quote": "Merhaba, \"{p}\" için teklif almak istiyorum."},
     "en": {"all": "All", "cats": "Categories", "open": "Open {p} details", "close": "Close", "stock": "In stock", "colours": "{n} colours",
-           "colour": "Colour", "status": {"stokta": "In stock", "az": "Low stock", "tukendi": "Sold out"},
+           "colour": "Colour", "share": "Share", "copied": "Link copied", "status": {"stokta": "In stock", "az": "Low stock", "tukendi": "Sold out"},
            "series": "Pack", "pcs": "{n} pcs", "min": "Minimum {s} pack or {p} pieces", "min_pcs": "Minimum {p} pieces", "fast": "Fast delivery from stock",
            "wa_stock": "Message Us on WhatsApp for Price & Order", "wa_quote": "Request a Quote on WhatsApp", "form": "Fill in the quote form",
            "msg_stock": "Hello, I'd like to buy the in-stock \"{p}\" in {c}. Could you share the price and availability?",
@@ -114,9 +114,10 @@ def block(lang):
                   f'<span class="kc-card__media">{badge}<img src="{E(cover)}" alt="{E(name)}" width="600" height="720" loading="lazy" decoding="async"></span>'
                   f'<span class="kc-card__body"><span class="kc-card__cat">{E(gn[p["grup"]])}</span><span class="kc-card__name">{E(name)}</span>{meta}</span></button></article>')
         data[p["id"]] = item
-    ui = {k: u[k] for k in ("stock", "colour", "series", "pcs", "min", "min_pcs", "fast", "wa_stock", "wa_quote", "form", "msg_stock", "msg_quote", "status")}
+    ui = {k: u[k] for k in ("stock", "colour", "series", "pcs", "min", "min_pcs", "fast", "wa_stock", "wa_quote", "form", "msg_stock", "msg_quote", "share", "copied", "status")}
     dlg = (f'<dialog class="kc-dialog uk-dialog" id="uk-dialog" aria-labelledby="uk-d-name">'
-           f'<button class="kc-dialog__close" type="button" aria-label="{u["close"]}">×</button><div class="kc-dialog__grid">'
+           f'<button class="kc-dialog__close" type="button" aria-label="{u["close"]}">×</button>'
+           f'<button class="uk-share" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span aria-live="polite">{u["share"]}</span></button><div class="kc-dialog__grid">'
            f'<div class="kc-dialog__media"><img id="uk-d-img" src="" alt="" width="600" height="720"><div class="kc-details"><div class="kc-details__row" id="uk-d-thumbs"></div></div></div>'
            f'<div class="kc-dialog__body"><span class="kc-card__cat" id="uk-d-cat"></span><h2 id="uk-d-name"></h2><p id="uk-d-desc"></p>'
            f'<div id="uk-d-stock" hidden><p class="kc-d-label">{u["colour"]}: <b id="uk-d-vname"></b> <span class="uk-status" id="uk-d-vstat"></span></p>'

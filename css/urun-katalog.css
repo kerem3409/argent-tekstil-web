@@ -5,6 +5,7 @@
 .uk-badge { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 4px 10px; border-radius: 999px; background: #1f7a4d; color: #fff; font-size: .72rem; font-weight: 600; letter-spacing: .02em; }
 .uk-badge--inline { position: static; display: inline-block; vertical-align: middle; margin-left: 6px; font-size: .7rem; }
 .uk-dialog .kc-dialog__media { background: #f4f0ea; }
+.uk-share { position: absolute; top: 10px; left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; color: #1f2c4d; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 .uk-dialog .kc-details { padding-top: 10px; }
 .uk-dialog .kc-details__row { flex-wrap: wrap; justify-content: center; }
 .uk-dialog .kc-details__row button { width: 64px; height: 64px; padding: 0; border: 1px solid #e3dccf; border-radius: 10px; background: #fff; overflow: hidden; cursor: pointer; }
