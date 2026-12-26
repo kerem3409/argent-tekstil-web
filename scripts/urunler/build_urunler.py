@@ -4,7 +4,7 @@ Stok bilgisi build_stock.normalize() ile okunur; stok ürününün "model" alan�
 Renk fotoğrafı varsa (katalog/polo-<renk>.webp, katalog/sy-<renk>.webp, products/hoodie/hoodie-<renk>.webp) o renk seçilince gösterilir.
 Kullanım: python3 scripts/urunler/build_urunler.py   (make_en -> build_katalog.inject_en de bunu çağırır)
 """
-import html, json, os, re, sys, unicodedata
+import html, io, json, os, re, sys, unicodedata
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "stock"))
@@ -82,6 +82,78 @@ def color_thumbs(pid, name):
     return out
 
 
+SITE = "https://argenttekstil.com"
+
+
+def slug(name):
+    s = unicodedata.normalize("NFKD", name.lower().replace("ı", "i")).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def share_list():
+    """Her ürün + renk için paylaşım kaydı: (dosya adı, ürün, renk ya da None, renk sırası, fotoğraf)."""
+    d, stock = load(); out = []; used = set()
+    for p in d["urunler"]:
+        base = p["gorseller"][0]["src"] if p["gorseller"] else ""
+        cols = stock.get(p["id"], {}).get("colors", [])
+        for i, c in enumerate(cols or [None]):
+            name = f"{p['id']}-{slug(c['name'])}" if c else p["id"]
+            while name in used: name += "-2"
+            used.add(name)
+            img = (color_img(p["id"], c["name"]) if c else "") or base
+            out.append((name, p, c, i, img))
+    return out
+
+
+def write_if_changed(path, data):
+    if os.path.exists(path) and open(path, "rb").read() == data: return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "wb").write(data)
+
+
+def share_image(src):
+    """WhatsApp önizlemesi için kare JPEG (webp her uygulamada görünmüyor)."""
+    from PIL import Image
+    im = Image.open(f"{ROOT}/{src}").convert("RGBA")
+    im.thumbnail((1080, 1080), Image.LANCZOS)
+    if max(im.size) < 1080:
+        k = 1080 / max(im.size)
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    bg = Image.new("RGBA", (1200, 1200), "#f4f0ea")
+    bg.alpha_composite(im, ((1200 - im.width) // 2, (1200 - im.height) // 2))
+    buf = io.BytesIO(); bg.convert("RGB").save(buf, "JPEG", quality=85)
+    return buf.getvalue()
+
+
+def write_shares():
+    """p/ ve en/p/ altında önizleme sayfaları; açan kişi ürün penceresine yönlendirilir."""
+    keep = set()
+    for name, p, c, i, src in share_list():
+        if not src: continue
+        jpg = f"assets/images/share/{name}.jpg"
+        write_if_changed(f"{ROOT}/{jpg}", share_image(src)); keep.add(jpg)
+        for lang, folder in (("tr", "p"), ("en", "en/p")):
+            title = L(p, "ad", lang) + (f" – {L(c, 'name', lang)}" if c else "")
+            target = "../" + os.path.basename(PAGES[lang][0]) + f"#urun={p['id']}" + (f"&renk={i + 1}" if c else "")
+            desc = "Argent Tekstil · Fiyat ve sipariş için WhatsApp’tan yazın." if lang == "tr" else "Argent Tekstil · Message us on WhatsApp for price and order."
+            go = "Ürünü aç" if lang == "tr" else "View product"
+            url = f"{SITE}/{folder}/{name}.html"
+            page = (f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                    f'<title>{E(title)} | Argent Tekstil</title><meta name="robots" content="noindex">'
+                    f'<meta property="og:type" content="website"><meta property="og:site_name" content="Argent Tekstil">'
+                    f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">'
+                    f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/{jpg}">'
+                    f'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200">'
+                    f'<script>location.replace({json.dumps(target)})</script></head>'
+                    f'<body><p><a href="{E(target)}">{go}: {E(title)}</a></p></body></html>\n')
+            write_if_changed(f"{ROOT}/{folder}/{name}.html", page.encode("utf8")); keep.add(f"{folder}/{name}.html")
+    # Kaldırılan renk/ürünlerin eski dosyalarını temizle
+    for folder in ("p", "en/p", "assets/images/share"):
+        if not os.path.isdir(f"{ROOT}/{folder}"): continue
+        for f in os.listdir(f"{ROOT}/{folder}"):
+            if f"{folder}/{f}" not in keep: os.remove(f"{ROOT}/{folder}/{f}")
+
+
 def block(lang):
     d, stock = load()
     u = UI[lang]; pre = PAGES[lang][1]
@@ -89,6 +161,7 @@ def block(lang):
     tabs = f'<button class="kc-tab is-active" type="button" data-cat="all">{u["all"]}</button>' + "".join(
         f'<button class="kc-tab" type="button" data-cat="{E(g["id"])}">{E(gn[g["id"]])}</button>' for g in d["gruplar"])
     cards, data = "", {}
+    shares = {(p["id"], i): f"p/{n}.html" for n, p, c, i, src in share_list() if src}
     for p in d["urunler"]:
         name = L(p, "ad", lang); s = stock.get(p["id"])
         imgs = [{"src": pre + g["src"], "alt": L(g, "alt", lang)} for g in p["gorseller"]]
@@ -113,6 +186,9 @@ def block(lang):
                   f'<button class="kc-card__btn" type="button" aria-label="{E(u["open"].format(p=name))}">'
                   f'<span class="kc-card__media">{badge}<img src="{E(cover)}" alt="{E(name)}" width="600" height="720" loading="lazy" decoding="async"></span>'
                   f'<span class="kc-card__body"><span class="kc-card__cat">{E(gn[p["grup"]])}</span><span class="kc-card__name">{E(name)}</span>{meta}</span></button></article>')
+        item["pay"] = shares.get((p["id"], 0), "")
+        if s:
+            for i, r in enumerate(item["stok"]["renk"]): r["pay"] = shares.get((p["id"], i), "")
         data[p["id"]] = item
     ui = {k: u[k] for k in ("stock", "colour", "series", "pcs", "min", "min_pcs", "fast", "wa_stock", "wa_quote", "form", "msg_stock", "msg_quote", "share", "copied", "status")}
     dlg = (f'<dialog class="kc-dialog uk-dialog" id="uk-dialog" aria-labelledby="uk-d-name">'
@@ -141,6 +217,7 @@ def inject(lang):
 
 def inject_all():
     inject("tr"); inject("en")
+    write_shares()
 
 
 if __name__ == "__main__":

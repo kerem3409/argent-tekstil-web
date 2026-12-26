@@ -28,6 +28,8 @@ jobs:
         run: pip install pillow pillow-heif
       - name: Katalogu üret
         run: python3 scripts/stock/build_stock.py
+      - name: Ürün penceresi ve paylaşım sayfaları
+        run: python3 scripts/urunler/build_urunler.py
       - name: Değişiklikleri kaydet
         run: |
           git config user.name "argent-stok-bot"

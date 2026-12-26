@@ -31,7 +31,9 @@
   shareBtn.addEventListener('click', async () => {
     const color = cur.ci != null ? cur.stok.renk[cur.ci].ad : '';
     const title = color ? `${cur.ad} – ${color}` : cur.ad;
-    const url = link();
+    // Paylaşımda, önizlemede rengin fotoğrafı çıkan sayfa kullanılır
+    const page = cur.ci != null ? cur.stok.renk[cur.ci].pay : cur.pay;
+    const url = page ? new URL(page, location.href.split('#')[0]).href : link();
     window.argentTrack?.('share', { content_type: 'product', item_id: cur.id });
     if (navigator.share) {
       try { await navigator.share({ title, text: title, url }); return; } catch (error) {
