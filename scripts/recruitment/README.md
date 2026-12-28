@@ -8,3 +8,5 @@ Bu dal yayına alınmamalıdır: form ve panel kapalı, kişisel veri alınmaz; 
 5. Test verileriyle anonim okuma/yazma engeli, normal kullanıcı erişim engeli, yönetici erişimi, durum güncellemesi, geçersiz captcha, başarılı başvuru, bildirim e-postası, tekrar gönderim ve mobil görünüm testleri. Canlı aday kaydına geçilmeden tüm testler geçmeli.
 6. js/is-basvurusu-config.js dosyasındaki yalnızca açık (publishable) URL/anahtar ve Turnstile site key ayarlansın. Gizli anahtarlar sunucu sırrı olarak kalır. Form ve sunucu enabled true; form noindex kaldırılıp sitemap'e eklenir. Değişiklikler onaylanıp main'e alınır.
 7. Bildirim gönderilemeyen kayıtları notification_state üzerinden kontrol edin ve yeniden bildirin; otomatik retry henüz eklenmemiştir. Ücretsiz proje duraklaması ve saklama süresi izlenmeli.
+
+8. Saklama kuralı: `retention-90d.sql` ayrı migration olarak uygulandı. Yönetici Olumsuz durumuna geçtiğinde 90 günlük sayaç başlar; Hukuki saklama otomatik silmeyi durdurur. Açık/işe alınan/arşiv kayıtları bu kuraldan etkilenmez. Günlük cron 02:15 UTC. Yedek ve log saklaması, diğer kayıtlar için kurallar ayrıca kesinleşmelidir.
