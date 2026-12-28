@@ -20,13 +20,18 @@ Deno.serve(async(req)=>{
   const d=JSON.parse(text);
   const clean=(v:unknown,max:number)=>typeof v==="string"&&v.trim().length<=max?v.trim():null;
   const full_name=clean(d.full_name,100),phone=clean(d.phone,25)?.replace(/[\s().-]/g,""),location=clean(d.location,120),notes=clean(d.notes??"",600);
-  if(!full_name||full_name.length<2||!phone||!/^\+?\d{10,15}$/.test(phone)||!location||location.length<2||notes===null||!positions.includes(d.position)||!experience.includes(d.experience)||!availability.includes(d.availability)||!["","Evet","Hayır",null].includes(d.employment)||d.notice!==true||d.website||!Array.isArray(d.machines)||d.machines.length>5||!d.machines.every((x:string)=>machines.includes(x))||(d.position!=="Dikim / Makineci"&&d.machines.length)||typeof d.request_id!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(d.request_id)||typeof d.captcha!=="string"||d.captcha.length>2048)return reply(400,{ok:false});
+  const selected=Array.isArray(d.positions)?d.positions:[];
+  if(!selected.length||selected.length>6||new Set(selected).size!==selected.length||!selected.every((p:unknown)=>typeof p==="string"&&positions.includes(p)))return reply(400,{ok:false});
+  const primary=selected.includes("Dikim / Makineci")?"Dikim / Makineci":selected[0];
+  const details=d.role_details;
+  if(!details||typeof details!=="object"||Array.isArray(details)||Object.keys(details).length!==selected.length||!Object.entries(details).every(([p,v])=>selected.includes(p)&&typeof v==="string"&&v.trim().length<=350))return reply(400,{ok:false});
+  if(!full_name||full_name.length<2||!phone||!/^\+?\d{10,15}$/.test(phone)||!location||location.length<2||notes===null||!experience.includes(d.experience)||!availability.includes(d.availability)||!["","Evet","Hayır",null].includes(d.employment)||d.notice!==true||d.website||!Array.isArray(d.machines)||d.machines.length>5||!d.machines.every((x:string)=>machines.includes(x))||(!selected.includes("Dikim / Makineci")&&d.machines.length)||typeof d.request_id!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(d.request_id)||typeof d.captcha!=="string"||d.captcha.length>2048)return reply(400,{ok:false});
   const captcha=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:new URLSearchParams({secret:env("TURNSTILE_SECRET"),response:d.captcha})});
   const result=await captcha.json();
   if(!result.success||!["argenttekstil.com","www.argenttekstil.com"].includes(result.hostname))return reply(400,{ok:false});
   const key=env("SUPABASE_SERVICE_ROLE_KEY"),db=env("SUPABASE_URL")+"/rest/v1/job_applications";
   const headers={apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"};
-  const inserted=await fetch(db+"?on_conflict=request_id&select=id",{method:"POST",headers:{...headers,Prefer:"resolution=ignore-duplicates,return=representation"},body:JSON.stringify({request_id:d.request_id,full_name,phone,location,position:d.position,experience:d.experience,employment:d.employment||null,availability:d.availability,machines:[...new Set(d.machines)],notes,notice_version:env("RECRUIT_NOTICE_VERSION")})});
+  const inserted=await fetch(db+"?on_conflict=request_id&select=id",{method:"POST",headers:{...headers,Prefer:"resolution=ignore-duplicates,return=representation"},body:JSON.stringify({request_id:d.request_id,full_name,phone,location,position:primary,positions:selected,role_details:details,experience:d.experience,employment:d.employment||null,availability:d.availability,machines:[...new Set(d.machines)],notes,notice_version:env("RECRUIT_NOTICE_VERSION")})});
   if(!inserted.ok)return reply(503,{ok:false});
   const rows=await inserted.json();
   if(rows.length){
