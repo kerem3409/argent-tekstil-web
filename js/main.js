@@ -230,18 +230,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const copy = document.documentElement.lang === 'en'
     ? {
         settings: 'Cookie settings',
-        message: 'With your permission, we use Google Analytics cookies to measure website visits.',
-        reject: 'Reject analytics',
-        accept: 'Allow analytics',
-        details: 'Privacy notice',
+        message: 'Allow Google Analytics cookies to measure visits?',
+        reject: 'Reject',
+        accept: 'Allow',
+        details: 'Details',
         detailsUrl: '/en/privacy.html#cerezler'
       }
     : {
         settings: 'Çerez tercihleri',
-        message: 'İzin verirseniz site ziyaretlerini ölçmek için Google Analytics çerezleri kullanırız.',
-        reject: 'Analitiği reddet',
-        accept: 'Analitiğe izin ver',
-        details: 'KVKK Aydınlatma Metni',
+        message: 'Ziyaret ölçümü için Google Analytics çerezlerine izin verir misiniz?',
+        reject: 'Reddet',
+        accept: 'İzin ver',
+        details: 'Ayrıntılar',
         detailsUrl: '/kvkk.html#cerezler'
       };
 
@@ -321,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.id = 'analytics-preferences';
   panel.className = 'analytics-preferences';
   panel.setAttribute('aria-label', copy.settings);
-  panel.innerHTML = '<p></p><a></a><div class="analytics-preferences__actions"><button type="button"></button><button type="button"></button></div>';
+  panel.innerHTML = '<div class="analytics-preferences__text"><p></p> <a></a></div><div class="analytics-preferences__actions"><button type="button"></button><button type="button"></button></div>';
   panel.querySelector('p').textContent = copy.message;
   const details = panel.querySelector('a');
   details.href = copy.detailsUrl;
