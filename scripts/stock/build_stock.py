@@ -22,14 +22,14 @@ UI = {
         "color": "Renk", "sizes": "Bedenler", "series": "1 seri", "pieces": "adet", "fabric": "Kumaş",
         "mode_series": "Seri", "mode_sizes": "Adet (beden bazında)", "qty_series": "Seri adedi",
         "min": "Minimum", "add": "Listeye Ekle", "soldout": "Bu renk tükendi",
-        "list_title": "Sipariş Talebi", "ask_price": "Fiyat için sorun", "ask": "WhatsApp’tan Gönder", "sale": "Satış", "sale_series": "Seri (en az {n} seri)", "sale_pieces": "Beden bazında adet (en az {n} adet)", "sizes_hint": "İstediğiniz bedenlerden adet girin. En az toplam {n} adet.", "ask_msg": "Merhaba, stoktaki {p} ({c}) hakkında bilgi almak istiyorum.", "cats": "Ürün kategorileri", "catalog": "Stoktaki ürünler",
+        "list_title": "Sipariş Talebi", "ask_price": "Fiyat için sorun", "ask": "WhatsApp’tan Gönder", "sale": "Satış", "sale_series": "Seri (en az {n} seri)", "sale_pieces": "Beden bazında adet (en az {n} adet)", "sizes_hint": "İstediğiniz bedenlerden adet girin. En az toplam {n} adet.", "ask_msg": "Merhaba, stoktaki {p} ({c}) hakkında bilgi almak istiyorum.", "cats": "Ürün kategorileri", "catalog": "Ürünler",
     },
     "en": {
         "all": "All", "per_piece": "/ piece", "status": {"stokta": "In stock", "az": "Low stock", "tukendi": "Sold out"},
         "color": "Colour", "sizes": "Sizes", "series": "1 pack", "pieces": "pcs", "fabric": "Fabric",
         "mode_series": "By pack", "mode_sizes": "By size", "qty_series": "Number of packs",
         "min": "Minimum", "add": "Add to List", "soldout": "This colour is sold out",
-        "list_title": "Order Request", "ask_price": "Price on request", "ask": "Send via WhatsApp", "sale": "Sold", "sale_series": "By pack (min. {n} packs)", "sale_pieces": "By size (min. {n} pcs)", "sizes_hint": "Enter quantities for the sizes you need. Minimum {n} pcs in total.", "ask_msg": "Hello, I would like information about {p} ({c}) from your stock.", "cats": "Product categories", "catalog": "Products in stock",
+        "list_title": "Order Request", "ask_price": "Price on request", "ask": "Send via WhatsApp", "sale": "Sold", "sale_series": "By pack (min. {n} packs)", "sale_pieces": "By size (min. {n} pcs)", "sizes_hint": "Enter quantities for the sizes you need. Minimum {n} pcs in total.", "ask_msg": "Hello, I would like information about {p} ({c}) from your stock.", "cats": "Product categories", "catalog": "Products",
     },
 }
 
@@ -70,6 +70,8 @@ EXTRA_COLORS = {  # serbest yazılan renk adları için (anahtar: Türkçe karak
     "murdum": ("Mürdüm", "Plum", "#5a2a4a"), "erguvan": ("Erguvan", "Magenta", "#9b2f6b"), "lacivertmelanj": ("Lacivert Melanj", "Navy Melange", "#3a4560"),
     "antrasitmelanj": ("Antrasit Melanj", "Anthracite Melange", "#4a4b4e"), "kirikbeyaz": ("Kırık Beyaz", "Off White", "#f1eee6"),
     "saks": ("Saks", "Royal Blue", "#2a5fb0"), "saksmavi": ("Saks Mavi", "Royal Blue", "#2a5fb0"), "bebekmavi": ("Bebek Mavi", "Baby Blue", "#a9c9e8"),
+    "camyesili": ("Çam Yeşili", "Pine Green", "#2f7a46"), "koyusaks": ("Koyu Saks", "Dark Royal Blue", "#2a5fb0"),
+    "krempemberibana": ("Krem – Pembe Ribana", "Cream – Pink Rib", "#efe6d2"), "taspemberibana": ("Taş – Pembe Ribana", "Stone – Pink Rib", "#cfc6b4"),
     "bebemavisi": ("Bebe Mavisi", "Baby Blue", "#a9c9e8"), "bebemavi": ("Bebe Mavi", "Baby Blue", "#a9c9e8"),
 }
 

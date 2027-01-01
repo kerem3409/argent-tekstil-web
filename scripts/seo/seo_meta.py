@@ -43,7 +43,7 @@ TEXT = {
         "biz_desc": "Argent Tekstil, 2009'dan bu yana Efeler / Aydın'daki kendi tesisinde tişört, polo, "
                     "sweatshirt, eşofman, pijama ve logolu personel kıyafeti üreten bir tekstil üreticisidir. "
                     "Markalar için kendi etiketiyle (private label) üretim, Argent Kurumsal Giyim adıyla logolu "
-                    "personel kıyafetleri, hazır stoktan toptan satış ile kesim, dikim, nakış, baskı ve paketleme "
+                    "personel kıyafetleri, toptan satış ile kesim, dikim, nakış, baskı ve paketleme "
                     "gibi fason hizmetler sunar. Aylık yaklaşık 15.000 adet kapasiteyle Türkiye'nin her yerine gönderim yapar.",
         "knows": ["Tekstil üretimi", "Private label üretim", "Fason tekstil üretimi", "Logolu personel kıyafetleri",
                   "Kurumsal giyim", "Tişört üretimi", "Sweatshirt ve hoodie üretimi", "Pijama üretimi",
@@ -57,7 +57,7 @@ TEXT = {
         "biz_desc": "Argent Tekstil is an apparel manufacturer producing t-shirts, polos, sweatshirts, joggers, "
                     "pyjamas and branded staff uniforms in its own facility in Efeler, Aydın, Turkey, since 2009. "
                     "It offers private label manufacturing for brands, branded staff uniforms under the name "
-                    "Argent Corporate Wear, wholesale from ready stock, and contract services such as cutting, sewing, "
+                    "Argent Corporate Wear, wholesale, and contract services such as cutting, sewing, "
                     "embroidery, printing and packing. Capacity is about 15,000 pieces per month, shipping across Turkey.",
         "knows": ["Apparel manufacturing", "Private label manufacturing", "Contract garment production",
                   "Branded staff uniforms", "Corporate wear", "T-shirt manufacturing",
@@ -161,7 +161,7 @@ def business(lang):
         "knowsAbout": t["knows"],
         "knowsLanguage": ["tr", "en"],
         "sameAs": SAME_AS,
-        "hasMap": SAME_AS[1],
+        "hasMap": SAME_AS[2],
     }
 
 

@@ -2,7 +2,7 @@
 """Rehber sayfalarının içeriği (TR + EN).
 
 Yalnızca sitede zaten yayınlanan bilgiler kullanılır: 2009'dan bu yana tekstil, aylık ~15.000 adet,
-hazır koleksiyonda 10 / özel üretimde 30 adet alt sınır, stoktan logolu siparişte 4 iş günü,
+hazır koleksiyonda 10 / özel üretimde 30 adet alt sınır,
 8 pass baskı + çift pres, dijital logo önizlemesi, nakış dosyasının saklanması, numune onayı.
 Fiyat, gramaj, yıkama sayısı gibi rakamlar bilerek yazılmaz.
 
@@ -52,10 +52,10 @@ GUIDES = [
                 ]),
                 ("4. Küçük başlayın, satışa göre büyüyün", [
                     "İlk siparişi küçük tutup satışlarınıza göre tekrar sipariş verebilirsiniz. Minimum adet ürün grubuna ve kumaşa göre değişir; talebinize özel bildiriyoruz.",
-                    "Hemen başlamak isterseniz stoktaki ürünlerimizi seçip dokuma etiketinizi bize taktırabilirsiniz. Ürünler markanızın ürünü olarak teslim edilir.",
+                    "Model geliştirmeden başlamak isterseniz ürünlerimizden seçip dokuma etiketinizi bize taktırabilirsiniz. Ürünler markanızın ürünü olarak teslim edilir.",
                 ]),
                 ("5. Üretim, paketleme ve teslim", [
-                    "Üretim kesimden paketlemeye kadar kendi atölyemizde, her aşamada kalite kontrolüyle yapılır. Ürünleriniz tek tek ya da seri halinde, istediğiniz şekilde paketlenir ve Türkiye’nin her yerine kargoyla gönderilir. Ürünler size, yani markanıza teslim edilir; müşterilerinize gönderimi siz yönetirsiniz.",
+                    "Üretim kesimden paketlemeye kadar kendi atölyemizde, her aşamada kalite kontrolüyle yapılır. Ürünleriniz tek tek ya da seri halinde, istediğiniz şekilde paketlenir ve Türkiye’nin her yerine kargoyla gönderilir. Ürünleri size teslim ederiz ya da sizin adınıza müşterilerinize kargoya veririz.",
                 ]),
             ],
             "faq": [
@@ -87,10 +87,10 @@ GUIDES = [
                 ]),
                 ("4. Start small, grow with your sales", [
                     "You can keep the first order small and reorder as your sales grow. Minimum quantities vary by product group and fabric; we tell you for your specific request.",
-                    "If you want to start right away, you can choose from our ready stock and have us attach your woven label. The products are delivered as your brand’s products.",
+                    "If you want to start without developing a style, you can choose from our products and have us attach your woven label. The products are delivered as your brand’s products.",
                 ]),
                 ("5. Production, packing and delivery", [
-                    "Production, from cutting to packing, takes place in our own workshop with quality control at every stage. Your products are packed individually or in series as you prefer and shipped across Turkey by cargo. Products are delivered to you, meaning your brand; you manage delivery to your own customers.",
+                    "Production, from cutting to packing, takes place in our own workshop with quality control at every stage. Your products are packed individually or in series as you prefer and shipped across Turkey by cargo. We deliver the products to you, or ship them to your customers on your behalf.",
                 ]),
             ],
             "faq": [
@@ -119,7 +119,7 @@ GUIDES = [
                     "Sıcak bir mutfağa ve soğuk bir depoya aynı ürün önerilmez. Ekibinizin nerede ve nasıl çalıştığını, kıyafetin ne sıklıkla yıkanacağını ve hangi mevsimde kullanılacağını netleştirmek doğru ürünü seçmenin ilk adımıdır.",
                 ]),
                 ("2. Hazır koleksiyon mu, özel üretim mi?", [
-                    ["Hazır koleksiyon: Stoktaki polo, tişört, polar, yelek, softshell ve iş güvenliği ürünlerinden seçilir. Logolu sipariş 10 adetten başlar; beden ve renkler karışık olabilir. Stoktaki ürünlere logo işlenen siparişler 4 iş günü içinde kargoya verilir.",
+                    ["Hazır koleksiyon: Polo, tişört, polar, yelek, softshell ve iş güvenliği ürünlerinden seçilir. Logolu sipariş 10 adetten başlar; beden ve renkler karışık olabilir.",
                      "Özel üretim: Özel renk, kumaş veya model gerekiyorsa alt sınır 30 adettir. Süre, adede ve kumaşa göre teklifte netleşir."],
                 ]),
                 ("3. Logo dosyanızı hazırlayın", [
@@ -137,7 +137,7 @@ GUIDES = [
             ],
             "faq": [
                 ("En az kaç adet sipariş verebilirim?", "Hazır koleksiyondaki ürünlerde logolu sipariş 10 adetten başlar. Özel renk, kumaş veya model için alt sınır 30 adettir. Daha azına ihtiyacınız varsa bize yazın."),
-                ("Siparişim ne zaman elime ulaşır?", "Stoktaki ürünlere logo işlenen siparişler 4 iş günü içinde kargoya verilir. Özel üretimde süre adede ve kumaşa göre teklifte netleşir."),
+                ("Siparişim ne zaman elime ulaşır?", "Süre; ürüne, adede ve kumaşa göre teklifte netleşir."),
                 ("Logomu ürün üzerinde önceden görebilir miyim?", "Evet. Dijital bir önizleme gönderiyoruz; onayınız olmadan işleme başlamıyoruz."),
             ],
             "cta_text": "Argent Kurumsal Giyim",
@@ -154,7 +154,7 @@ GUIDES = [
                     "The same product is not recommended for a hot kitchen and a cold warehouse. Clarifying where and how your team works, how often the clothes will be washed and in which season they will be used is the first step to choosing the right product.",
                 ]),
                 ("2. Ready collection or custom production?", [
-                    ["Ready collection: choose from stocked polos, t-shirts, fleece, vests, softshell and safety products. Branded orders start at 10 pieces; sizes and colours can be mixed. Orders where a logo is applied to stock items ship within 4 business days.",
+                    ["Ready collection: choose from polos, t-shirts, fleece, vests, softshell and safety products. Branded orders start at 10 pieces; sizes and colours can be mixed.",
                      "Custom production: if you need a special colour, fabric or model, the minimum is 30 pieces. Timing depends on quantity and fabric and is confirmed in the quote."],
                 ]),
                 ("3. Prepare your logo file", [
@@ -172,7 +172,7 @@ GUIDES = [
             ],
             "faq": [
                 ("What is the minimum order?", "Branded orders from the ready collection start at 10 pieces. For a special colour, fabric or model the minimum is 30 pieces. If you need fewer, write to us."),
-                ("When will my order arrive?", "Orders where a logo is applied to stock items ship within 4 business days. For custom production, timing depends on quantity and fabric and is confirmed in the quote."),
+                ("When will my order arrive?", "Timing depends on the product, quantity and fabric and is confirmed in the quote."),
                 ("Can I see my logo on the product beforehand?", "Yes. We send a digital preview and do not start work without your approval."),
             ],
             "cta_text": "Argent Corporate Wear",
@@ -259,17 +259,17 @@ GUIDES = [
             "h1": "Az Adetle Tekstil Üretimi",
             "crumb": "Az Adetle Tekstil Üretimi",
             "desc": "E-ticaret satıcıları için kendi markanızla az adetli tekstil üretimi: iki yol, satışa hazır paketleme ve tekrar sipariş.",
-            "lead": "Kısaca: Evet, kendi markanızla az adetle başlamak mümkün. Stoktaki ürünlere kendi dokuma etiketinizi taktırabilir ya da özel üretim yaptırabilirsiniz. Minimum adet ürün grubuna ve kumaşa göre değişir; talebinize özel bildiriyoruz.",
+            "lead": "Kısaca: Evet, kendi markanızla az adetle başlamak mümkün. Hazır modellerimize kendi dokuma etiketinizi taktırabilir ya da özel üretim yaptırabilirsiniz. Minimum adet ürün grubuna ve kumaşa göre değişir; talebinize özel bildiriyoruz.",
             "sections": [
                 ("Neden az adetle başlamalı?", [
                     "Online satışta ürünün tutup tutmayacağını görmeden büyük stok yapmak risklidir. Küçük bir ilk siparişle ürünü test eder, satışlarınıza göre tekrar sipariş verirsiniz.",
                 ]),
                 ("İki yol var", [
-                    ["Hazır stok + kendi etiketiniz: Stoktaki ürünlerimizi seçer, dokuma etiketinizi biz taktırırız. Ürünler markanızın ürünü olarak teslim edilir. Etiketiniz yoksa onu da birlikte hazırlarız.",
+                    ["Hazır model + kendi etiketiniz: Modellerimizden seçersiniz, dokuma etiketinizi biz takarız. Ürünler markanızın ürünü olarak teslim edilir. Etiketiniz yoksa onu da birlikte hazırlarız.",
                      "Özel üretim: Kendi modeliniz, kumaşınız ve etiketinizle üretim yapılır. Kumaş alımı nedeniyle bir alt sınır vardır; bunu ürün grubuna ve kumaşa göre teklif aşamasında bildiriyoruz."],
                 ]),
                 ("Satışa hazır paketleme", [
-                    "Ürünleri tek tek poşetleyip e-ticarete uygun şekilde gönderime hazır teslim ediyoruz. Dokuma etiket, yıkama talimatı ve sallama kartla ürünleriniz markanızı yansıtır. Ürünler size, yani markanıza teslim edilir; müşterilerinize gönderimi siz yönetirsiniz.",
+                    "Ürünleri tek tek poşetleyip e-ticarete uygun şekilde gönderime hazır teslim ediyoruz. Dokuma etiket, yıkama talimatı ve sallama kartla ürünleriniz markanızı yansıtır. Ürünleri size teslim ederiz ya da sizin adınıza müşterilerinize kargoya veririz.",
                 ]),
                 ("Tekrar sipariş ve büyüme", [
                     "Satışlar oturunca aynı ürünü tekrar sipariş edebilir, yeni modeller ekleyebilirsiniz. Onaylanan numune referans olarak saklandığı için tekrar siparişlerde aynı referansa dönülür.",
@@ -281,8 +281,8 @@ GUIDES = [
             ],
             "faq": [
                 ("E-ticaret için az adetle üretim yapıyor musunuz?", "Evet. Kendi markanız için az adetle başlayabilir, satışlarınıza göre tekrar sipariş verebilirsiniz."),
-                ("Ürünleri doğrudan müşterilerime gönderiyor musunuz?", "Hayır. Ürünler size, yani markanıza teslim edilir; müşterilerinize gönderimi siz yönetirsiniz."),
-                ("Stoktaki ürünlere kendi etiketimi taktırabilir miyim?", "Evet. Dokuma etiketinizi biz takıyor, ürünleri markanızın ürünü olarak teslim ediyoruz."),
+                ("Ürünleri doğrudan müşterilerime gönderiyor musunuz?", "Evet. Siparişi bize iletirsiniz; ürünü markanızla paketler, sizin adınıza müşterinize kargoya veririz. Gönderim ücretini ayrıca bildiririz."),
+                ("Modellerinize kendi etiketimi taktırabilir miyim?", "Evet. Dokuma etiketinizi biz takıyor, ürünleri markanızın ürünü olarak teslim ediyoruz."),
             ],
             "cta_text": "Kendi Markanız sayfası",
             "cta_href": "ozel-uretim.html",
@@ -292,17 +292,17 @@ GUIDES = [
             "h1": "Small-Batch Apparel Production",
             "crumb": "Small-Batch Apparel Production",
             "desc": "Small-batch apparel production under your own brand for e-commerce sellers: two routes, sales-ready packing and reorders.",
-            "lead": "In short: yes, you can start small under your own brand. You can have your woven label attached to stock products or order custom production. Minimum quantities vary by product group and fabric; we tell you for your specific request.",
+            "lead": "In short: yes, you can start small under your own brand. You can have your woven label attached to our ready styles or order custom production. Minimum quantities vary by product group and fabric; we tell you for your specific request.",
             "sections": [
                 ("Why start small?", [
                     "In online selling it is risky to build large stock before you know whether a product will sell. With a small first order you test the product and reorder as your sales grow.",
                 ]),
                 ("Two routes", [
-                    ["Ready stock + your own label: you choose from our stocked products and we attach your woven label. Products are delivered as your brand’s products. If you do not have a label yet, we prepare it together.",
+                    ["Ready styles + your own label: you choose from our styles and we attach your woven label. Products are delivered as your brand’s products. If you do not have a label yet, we prepare it together.",
                      "Custom production: production with your own model, fabric and label. Fabric purchasing means there is a minimum; we tell you what it is for your product group and fabric at the quote stage."],
                 ]),
                 ("Sales-ready packing", [
-                    "We bag products individually and hand them over ready to ship in a way that suits e-commerce. With woven labels, care instructions and hang tags, your products reflect your brand. Products are delivered to you, meaning your brand; you manage delivery to your own customers.",
+                    "We bag products individually and hand them over ready to ship in a way that suits e-commerce. With woven labels, care instructions and hang tags, your products reflect your brand. We deliver the products to you, or ship them to your customers on your behalf.",
                 ]),
                 ("Reorders and growth", [
                     "Once sales settle you can reorder the same product and add new models. Because the approved sample is kept as a reference, repeat orders return to the same reference.",
@@ -314,8 +314,8 @@ GUIDES = [
             ],
             "faq": [
                 ("Do you produce small quantities for e-commerce?", "Yes. You can start small for your own brand and reorder as your sales grow."),
-                ("Do you ship products directly to my customers?", "No. Products are delivered to you, meaning your brand; you manage delivery to your own customers."),
-                ("Can I have my own label attached to stock products?", "Yes. We attach your woven label and deliver the products as your brand’s products."),
+                ("Do you ship products directly to my customers?", "Yes. You send us the order; we pack the product under your brand and ship it to your customer on your behalf. The shipping fee is quoted separately."),
+                ("Can I have my own label attached to your products?", "Yes. We attach your woven label and deliver the products as your brand’s products."),
             ],
             "cta_text": "Private Label page",
             "cta_href": "private-label.html",
@@ -407,7 +407,7 @@ GUIDES = [
             "h1": "Toptan Tişört ve Sweatshirt Alırken Nelere Dikkat Edilir?",
             "crumb": "Toptan Tişört ve Sweatshirt Alırken",
             "desc": "Toptan tişört ve sweatshirt alırken kumaş, kalıp, dikiş, baskı, nakış, etiket ve tedarikçi seçimi için kontrol listesi.",
-            "lead": "Kısaca: Kumaşa, kalıba ve beden dağılımına, dikiş ve baskı kalitesine bakın; mümkünse numune isteyin ve aracı değil üretici ile çalışın. Argent Tekstil’de hazır stok seri ya da adet olarak, istenirse kendi etiketinizle satılır.",
+            "lead": "Kısaca: Kumaşa, kalıba ve beden dağılımına, dikiş ve baskı kalitesine bakın; mümkünse numune isteyin ve aracı değil üretici ile çalışın. Argent Tekstil’de ürünler seri ya da adet olarak, istenirse kendi etiketinizle satılır.",
             "sections": [
                 ("1. Kumaşa bakın", [
                     "Kumaşın türü ve gramajı ürünün hissini, dayanıklılığını ve kullanım mevsimini belirler. Gramaj arttıkça kumaş kalınlaşır. Satın almadan önce kumaşı elinize alın ya da numune isteyin.",
@@ -422,15 +422,15 @@ GUIDES = [
                     "Logolu ürün alıyorsanız uygulamanın nasıl yapıldığını sorun. Bizde baskıda 8 pass ve çift pres standardı uygulanır; nakış ve baskı seri üretimden önce numunede onaylanır.",
                 ]),
                 ("5. Etiket ve paketlemeyi unutmayın", [
-                    "Kendi markanızla satacaksanız dokuma etiket ve paketleme önemlidir. Stoktaki ürünlere kendi etiketinizi takabiliriz; e-ticaret için tek tek poşetleme de yapıyoruz.",
+                    "Kendi markanızla satacaksanız dokuma etiket ve paketleme önemlidir. Ürünlere kendi etiketinizi takabiliriz; e-ticaret için tek tek poşetleme de yapıyoruz.",
                 ]),
                 ("6. Üretici ile çalışın", [
                     "Aracı yerine üreticiyle çalışmak, sorularınızın ürünü diken ekibe doğrudan gitmesini sağlar. Argent Tekstil kendi atölyesinde, 2009’dan bu yana üretim yapar ve aylık yaklaşık 15.000 adet kapasiteyle çalışır.",
                 ]),
             ],
             "faq": [
-                ("Hazır stoktan seri ya da adet alabilir miyim?", "Evet. Stoktaki ürünleri seri ya da adet olarak satıyoruz. Satış şekli ürüne göre değişir."),
-                ("Toptan siparişte kendi etiketimi kullanabilir miyim?", "Evet. Stoktaki ürünlere dokuma etiketinizi biz takıyor, ürünleri markanızın ürünü olarak teslim ediyoruz."),
+                ("Seri ya da adet olarak alabilir miyim?", "Evet. Ürünleri seri ya da adet olarak satıyoruz. Satış şekli ürüne göre değişir."),
+                ("Toptan siparişte kendi etiketimi kullanabilir miyim?", "Evet. Dokuma etiketinizi biz takıyor, ürünleri markanızın ürünü olarak teslim ediyoruz."),
                 ("Tişört ve sweatshirt dışında ne üretiyorsunuz?", "Polo yaka tişört, hoodie, eşofman altı, jogger, şort, takımlar, pijama ve personel kıyafetleri üretiyoruz."),
             ],
             "cta_text": "Ürünlerimiz sayfası",
@@ -441,7 +441,7 @@ GUIDES = [
             "h1": "What to Look For When Buying Wholesale T-Shirts and Sweatshirts",
             "crumb": "Buying Wholesale T-Shirts and Sweatshirts",
             "desc": "A checklist for buying wholesale t-shirts and sweatshirts: fabric, fit, stitching, print and embroidery quality, labels and supplier choice.",
-            "lead": "In short: check the fabric, the pattern and size breakdown, and the stitching and print quality; ask for a sample if you can and work with a manufacturer rather than a middleman. At Argent Tekstil, ready stock is sold by series or by piece, with your own label if you wish.",
+            "lead": "In short: check the fabric, the pattern and size breakdown, and the stitching and print quality; ask for a sample if you can and work with a manufacturer rather than a middleman. At Argent Tekstil, products are sold by series or by piece, with your own label if you wish.",
             "sections": [
                 ("1. Look at the fabric", [
                     "Fabric type and weight determine the feel, durability and season of the product. A heavier weight means a thicker fabric. Before buying, handle the fabric or ask for a sample.",
@@ -456,15 +456,15 @@ GUIDES = [
                     "If you are buying branded products, ask how the application is done. We apply 8-pass printing and double pressing, and embroidery and printing are approved on a sample before series production.",
                 ]),
                 ("5. Do not forget labels and packing", [
-                    "If you will sell under your own brand, woven labels and packing matter. We can attach your own label to stock products, and we also bag items individually for e-commerce.",
+                    "If you will sell under your own brand, woven labels and packing matter. We can attach your own label to the products, and we also bag items individually for e-commerce.",
                 ]),
                 ("6. Work with a manufacturer", [
                     "Working with a manufacturer rather than a middleman means your questions go straight to the team that makes the product. Argent Tekstil has produced in its own workshop since 2009 with a capacity of about 15,000 pieces per month.",
                 ]),
             ],
             "faq": [
-                ("Can I buy ready stock by series or by piece?", "Yes. We sell stock products by series or by piece. The way of sale depends on the product."),
-                ("Can I use my own label on a wholesale order?", "Yes. We attach your woven label to stock products and deliver them as your brand’s products."),
+                ("Can I buy by series or by piece?", "Yes. We sell products by series or by piece. The way of sale depends on the product."),
+                ("Can I use my own label on a wholesale order?", "Yes. We attach your woven label and deliver the products as your brand’s products."),
                 ("What do you make besides t-shirts and sweatshirts?", "We make polo shirts, hoodies, joggers, shorts, sets, pyjamas and staff uniforms."),
             ],
             "cta_text": "Our Products page",

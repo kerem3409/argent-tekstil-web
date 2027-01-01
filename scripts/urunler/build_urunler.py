@@ -19,18 +19,19 @@ COLOR_IMG = {"polo-yaka": "assets/images/katalog/polo-{k}.webp", "sifir-yaka": "
              "ah-102": "assets/images/products/ah-102/ah-102-{k}.webp",
              "as-101": "assets/images/products/as-101/as-101-{k}.webp",
              "as-102": "assets/images/products/as-102/as-102-{k}.webp"}
+# "stock", "fast" ve status["stokta"] boşsa sitede stok ibaresi gösterilmez (şu an stok satışı yok).
 UI = {
-    "tr": {"all": "Tümü", "cats": "Kategoriler", "open": "{p} detayını aç", "close": "Kapat", "stock": "Stokta", "colours": "{n} renk",
-           "colour": "Renk", "share": "Paylaş", "copied": "Bağlantı kopyalandı", "status": {"stokta": "Stokta", "az": "Az kaldı", "tukendi": "Tükendi"},
-           "series": "Seri", "pcs": "{n} adet", "min": "En az {s} seri veya {p} adet", "min_pcs": "En az {p} adet", "fast": "Stoktan hızlı teslim",
+    "tr": {"all": "Tümü", "cats": "Kategoriler", "open": "{p} detayını aç", "close": "Kapat", "stock": "", "colours": "{n} renk",
+           "colour": "Renk", "share": "Paylaş", "copied": "Bağlantı kopyalandı", "status": {"stokta": "", "az": "Az kaldı", "tukendi": "Tükendi"},
+           "series": "Seri", "pcs": "{n} adet", "min": "En az {s} seri veya {p} adet", "min_pcs": "En az {p} adet", "fast": "",
            "wa_stock": "Fiyat ve Sipariş İçin WhatsApp’tan Yazın", "wa_quote": "WhatsApp’tan Teklif İsteyin", "form": "Teklif formunu doldurun",
-           "msg_stock": "Merhaba, stoktaki \"{p}\" ürününü {c} renginde almak istiyorum. Fiyat ve stok bilgisi alabilir miyim?",
+           "msg_stock": "Merhaba, \"{p}\" ürününü {c} renginde almak istiyorum. Fiyat bilgisi alabilir miyim?",
            "msg_quote": "Merhaba, \"{p}\" için teklif almak istiyorum."},
-    "en": {"all": "All", "cats": "Categories", "open": "Open {p} details", "close": "Close", "stock": "In stock", "colours": "{n} colours",
-           "colour": "Colour", "share": "Share", "copied": "Link copied", "status": {"stokta": "In stock", "az": "Low stock", "tukendi": "Sold out"},
-           "series": "Pack", "pcs": "{n} pcs", "min": "Minimum {s} pack or {p} pieces", "min_pcs": "Minimum {p} pieces", "fast": "Fast delivery from stock",
+    "en": {"all": "All", "cats": "Categories", "open": "Open {p} details", "close": "Close", "stock": "", "colours": "{n} colours",
+           "colour": "Colour", "share": "Share", "copied": "Link copied", "status": {"stokta": "", "az": "Low stock", "tukendi": "Sold out"},
+           "series": "Pack", "pcs": "{n} pcs", "min": "Minimum {s} pack or {p} pieces", "min_pcs": "Minimum {p} pieces", "fast": "",
            "wa_stock": "Message Us on WhatsApp for Price & Order", "wa_quote": "Request a Quote on WhatsApp", "form": "Fill in the quote form",
-           "msg_stock": "Hello, I'd like to buy the in-stock \"{p}\" in {c}. Could you share the price and availability?",
+           "msg_stock": "Hello, I'd like to buy the \"{p}\" in {c}. Could you share the price?",
            "msg_quote": "Hello, I'd like a quote for \"{p}\"."},
 }
 COLOR_THUMBS = {
@@ -181,7 +182,7 @@ def block(lang):
             if first: cover = first["img"]
             dots = "".join(f'<span class="kc-dot" style="--c:{E(c["hex"])}" title="{E(L(c, "name", lang))}"></span>' for c in cols[:8])
             meta = f'<span class="kc-card__meta"><span class="kc-dots">{dots}</span><span class="kc-count">{E(u["colours"].format(n=len(cols)))}</span></span>'
-        badge = f'<span class="uk-badge">{u["stock"]}</span>' if s else ""
+        badge = f'<span class="uk-badge">{u["stock"]}</span>' if s and u["stock"] else ""
         cards += (f'<article class="kc-card uk-card" data-cat="{E(p["grup"])}" data-id="{E(p["id"])}" id="{E(p["id"])}">'
                   f'<button class="kc-card__btn" type="button" aria-label="{E(u["open"].format(p=name))}">'
                   f'<span class="kc-card__media">{badge}<img src="{E(cover)}" alt="{E(name)}" width="600" height="720" loading="lazy" decoding="async"></span>'

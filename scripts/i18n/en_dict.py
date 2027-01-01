@@ -44,12 +44,12 @@ T = {
 
 "HAZIR STOK": "READY STOCK",
 "Hazır Stok": "Ready Stock",
-"Tişört, sweatshirt, alt giyim, takım ve personel kıyafeti üretimi ile hazır stoktan hızlı teslim. Ürün gruplarımızı ve güncel stoklarımızı inceleyin.": "T-shirt, sweatshirt, bottoms, set and staff uniform manufacturing, plus fast delivery from ready stock. Explore our product groups and current stock.",
+"Tişört, sweatshirt, alt giyim, takım ve personel kıyafeti üretimi. Modellerimizi, renkleri ve ürün gruplarımızı inceleyin.": "T-shirt, sweatshirt, bottoms, set and staff uniform manufacturing. Explore our styles, colours and product groups.",
 "Ürettiğimiz ürün grupları ve hazır stoklarımız. Seçtiğiniz modeli kumaş, kalıp, renk ve marka detaylarına göre üretelim ya da stokta olanları beklemeden teslim edelim.": "The product groups we manufacture, and our ready stock. We can manufacture your chosen model to your fabric, fit, colour and branding requirements, or deliver what’s in stock without the wait.",
 "ÜRÜNLERİMİZ": "OUR PRODUCTS",
 "Ürettiğimiz Ürün Grupları": "Product Groups We Manufacture",
 "Ürünlerimiz": "Products",
-"Ürünlerimiz: Üretim ve Hazır Stok | Argent Tekstil": "Products: Manufacturing and Ready Stock | Argent Tekstil",
+"Ürünlerimiz: Tişört ve Sweatshirt Üretimi | Argent Tekstil": "Products: T-Shirt and Sweatshirt Manufacturing | Argent Tekstil",
 
 'Hazır stoklarımızdaki ürünleri renk ve bedenleriyle inceleyin. İlgilendiğiniz ürün için WhatsApp’tan bize yazın; stok, fiyat ve teslim bilgisini hemen iletelim.': 'Browse the products in our ready stock by colour and size. Message us on WhatsApp about the product you’re interested in and we’ll send stock, price and delivery details right away.',
 'Ürünü inceleyin': 'Browse the product',
@@ -597,7 +597,7 @@ T = {
 "Seri üretimden önce numune hazırlıyor musunuz?": "Do you make samples before bulk production?",
 "Evet. Seri üretime geçmeden önce numune hazırlıyoruz; kalıp, ölçü, kumaş ve uygulama detayları numune üzerinde birlikte kontrol edilip onaylanır.": "Yes. We make a sample before bulk production; pattern, measurements, fabric and application details are checked and approved together on the sample.",
 "Teslim süresi ne kadar?": "What is the lead time?",
-"Teslim süresi; sipariş adedine, modele, kumaş temin süresine ve uygulamalara göre belirlenir. Size özel süre teklif aşamasında netleştirilir. Stoklu ürünlerimizde üretim süresi beklemeniz gerekmez.": "Lead time depends on order quantity, style, fabric sourcing time and applications. Your lead time is confirmed at the quotation stage. For stock products there is no production lead time.",
+"Teslim süresi; sipariş adedine, modele, kumaş temin süresine ve uygulamalara göre belirlenir. Size özel süre teklif aşamasında netleştirilir.": "Lead time depends on order quantity, style, fabric sourcing time and applications. Your lead time is confirmed at the quotation stage.",
 "Kendi markamın etiketiyle üretim yapıyor musunuz?": "Can you produce under my own brand label?",
 "Evet. Private label üretimde ürünler sizin markanızla hazırlanır: dokuma etiket, sallama kartı, logo uygulaması ve ambalaj detaylarını birlikte planlıyoruz.": "Yes. In private label production, products are made under your brand: we plan woven labels, hang tags, logo application and packaging together.",
 "Logo baskısı veya nakışı yapılabiliyor mu?": "Can you print or embroider our logo?",
@@ -750,7 +750,7 @@ T = {
 "ARGENT KURUMSAL GİYİM": "ARGENT CORPORATE WEAR",
 "Aracı Değil, Üreticiyiz": "A Manufacturer, Not a Middleman",
 "Argent Kurumsal Giyim | Logolu Personel Kıyafetleri Üretimi": "Argent Corporate Wear | Branded Staff Uniform Manufacturing",
-"Argent Kurumsal Giyim: 2009’dan bu yana kendi atölyemizde, işletmelere nakışlı ve baskılı logolu personel kıyafetleri üretiyoruz. Stoktan 10 adetten itibaren.": "Argent Corporate Wear: since 2009 we have produced embroidered and printed branded staff uniforms in our own workshop. From 10 pieces on stock items.",
+"Argent Kurumsal Giyim: 2009’dan bu yana kendi atölyemizde, işletmelere nakışlı ve baskılı logolu personel kıyafetleri üretiyoruz. Hazır koleksiyonda 10 adetten itibaren.": "Argent Corporate Wear: since 2009 we have produced embroidered and printed branded staff uniforms in our own workshop. From 10 pieces in the ready collection.",
 "Atölyede katlanmış lacivert poloların üstünde oturan maskot kedi Mona": "Mona, our mascot cat, sitting on folded navy polos in the workshop",
 "Atölyeyi Gezin": "Tour the Workshop",
 "BURASI BİR ATÖLYE": "THIS IS A WORKSHOP",
@@ -824,8 +824,8 @@ T = {
 "Sorunuzu kıyafetinizi üreten ekibe sorar, kararları birlikte verirsiniz.": "You ask the team that makes your uniforms and decide together.",
 "Soğuk depoya ve sürekli harekete uygun, dayanıklı ürünler.": "Durable items suited to cold storage and constant movement.",
 "Stoktaki ürünlere işlenen logolu siparişler 4 iş günü içinde kargoya verilir.": "Branded orders on stock items ship within 4 business days.",
-"Stoktaki ürünlere logo işlenen siparişler 4 iş günü içinde kargoya verilir. Özel üretimde süre adede ve kumaşa göre teklifte netleşir.": "Orders with your logo on stock items ship within 4 business days. For custom production, lead time depends on quantity and fabric and is confirmed in the quote.",
-"Stoktaki ürünlere logo işlenen siparişler 4 iş günü içinde kargoya verilir. Özel üretimde süre adede ve kumaşa göre teklifte netleşir. Türkiye’nin her yerine kargoyla gönderiyoruz.": "Orders with your logo on stock items ship within 4 business days. For custom production, lead time depends on quantity and fabric and is confirmed in the quote. We ship anywhere in Türkiye.",
+"Süre; ürüne, adede ve kumaşa göre teklifte netleşir.": "Lead time depends on the product, quantity and fabric and is confirmed in the quote.",
+"Süre; ürüne, adede ve kumaşa göre teklifte netleşir. Türkiye’nin her yerine kargoyla gönderiyoruz.": "Lead time depends on the product, quantity and fabric and is confirmed in the quote. We ship anywhere in Türkiye.",
 "Sıcak mutfağa, yoğun servise ve sık yıkamaya dayanıklı kıyafetler.": "Clothing that handles hot kitchens, busy service and frequent washing.",
 "Sık yıkanan, her gün temiz ve düzenli görünen personel kıyafetleri.": "Staff clothing that is washed often and looks clean and neat every day.",
 "Tek çatı": "One roof",
@@ -862,7 +862,7 @@ T = {
 "Ürünlerimiz": "Our Products",
 "Hazır koleksiyondan hızlıca seçin ya da ekibinize özel ürettirin.": "Choose quickly from our ready collection or have it made for your team.",
 "Hazır Koleksiyon": "Ready Collection",
-"Stoktan hızlıca teslim edilen ürünler. Bir ürüne dokunun; renklerini görün, tek tuşla teklif isteyin.": "Quick-delivery stock items. Tap a product to see its colours and request a quote in one tap.",
+"Bir ürüne dokunun; renklerini görün, tek tuşla teklif isteyin.": "Tap a product to see its colours and request a quote in one tap.",
 "ÖZEL ÜRETİM": "CUSTOM PRODUCTION",
 "Ekibinize özel üretim": "Made for your team",
 "Kumaşından gramajına, renginden modeline; 30 adetten itibaren kendi atölyemizde üretiyoruz.": "From fabric and weight to colour and model; we produce in our own workshop from 30 pieces.",
@@ -922,9 +922,9 @@ T = {
 "Stoktaki ürünlerden seri veya adetle hızlı alım": "Fast purchase from stock, by pack or by piece",
 "Nakış & Baskı": "Embroidery & Print",
 "Kendi atölyemizde": "In our own workshop",
-"markamızla da restoran, otel, fabrika, okul ve sağlık gibi farklı sektörlerdeki işletmelerin ekipleri için logolu kurumsal kıyafetler üretiyoruz. Kumaş seçiminden son paketlemeye kadar üretimin her aşamasını titizlikle yönetiyoruz. Stoktaki ürünlerimizle de hızlı teslimat imkânı sunuyoruz.": "we also make branded corporate wear for teams in restaurants, hotels, factories, schools, healthcare and other sectors. We carefully manage every stage of production, from fabric selection to final packing, and offer fast delivery from our stock.",
+"markamızla da restoran, otel, fabrika, okul ve sağlık gibi farklı sektörlerdeki işletmelerin ekipleri için logolu kurumsal kıyafetler üretiyoruz. Kumaş seçiminden son paketlemeye kadar üretimin her aşamasını titizlikle yönetiyoruz.": "we also make branded corporate wear for teams in restaurants, hotels, factories, schools, healthcare and other sectors. We carefully manage every stage of production, from fabric selection to final packing, and offer fast delivery from our stock.",
 "Giyim markalarına, e-ticaret satıcılarına, toptancılara ve perakendecilere üretim yapıyoruz.": "We manufacture for clothing brands, e-commerce sellers, wholesalers and retailers. Through",
-"Toptan alım (stoktan)": "Wholesale (from stock)",
+"Toptan alım (stoktan)": "Wholesale",
 "E-TİCARET SATICILARI": "E-COMMERCE SELLERS",
 "E-Ticaret Satıcıları İçin": "For E-Commerce Sellers",
 "Online satış yapıyorsanız kendi markanızla küçük başlayıp satışınıza göre büyüyebilirsiniz.": "If you sell online, you can start small with your own brand and grow with your sales.",
@@ -943,7 +943,7 @@ T = {
 "Teklif Alın →": "Get a Quote →",
 "Toptan Satış": "Wholesale",
 "ya da toptan satış; ihtiyacınıza göre çalışıyoruz.": "or wholesale; we work around your needs.",
-"Toptan satış (stoktan)": "Wholesale (from stock)",
+"Toptan satış": "Wholesale",
 "Kendi üretim tesisimizde tişört, sweatshirt, alt giyim ve personel kıyafetleri üretiyoruz. Kendi markanız için yeni bir koleksiyon, ekibiniz için iş kıyafeti ya da toptan satış; ihtiyacınıza göre çalışıyoruz.": "We manufacture T-shirts, sweatshirts, bottoms and staff uniforms in our own facility. A new collection for your brand, workwear for your team or wholesale purchases; we work around your needs.",
 "2009’dan bu yana giyim markalarına, e-ticaret satıcılarına ve işletmelere kumaştan pakete üretim yapıyoruz. Kesim, dikim, nakış, baskı ve paketlemeyi kendi tesisimizde tek ekiple yönetiyor, ayda 15.000 adet üretim kapasitesiyle çalışıyoruz.": "Since 2009 we have been manufacturing for clothing brands, e-commerce sellers and businesses, from fabric to finished, packed garment. We manage cutting, sewing, embroidery, printing and packing in our own facility with one team, with a production capacity of 15,000 pieces a month.",
 '3, 5 ya da 10 parçalık ilk koleksiyon için model ve kumaş seçilir.': 'Models and fabrics are chosen for a first collection of 3, 5 or 10 pieces.',
@@ -1013,14 +1013,14 @@ T = {
 'Atölyemiz: Kesim, Dikim, Nakış, Baskı | Argent Tekstil': 'Our Workshop: Cutting, Sewing, Embroidery, Printing | Argent Tekstil',
 'Kendi üretim tesisimizde, ihtiyacınıza göre komple üretim veya fason üretim hizmeti sunuyoruz.': 'In our own production facility, we offer full-package or contract (CMT) production according to your needs.',
 'Bir ürünün son kullanıcıyı memnun etmesi yalnızca dikişine değil; nakışına, etiketine ve ambalajına da bağlı. Yılların üretim tecrübesiyle bu detayları da aynı özenle, son kullanıcıyı düşünerek hazırlıyoruz.': 'Whether a product satisfies the end user depends not only on its stitching but also on its embroidery, labels and packaging. With years of production experience, we prepare these details with the same care, always keeping the end user in mind.',
-'Stoktaki ürünlerimizi kendi etiketinizle alabilirsiniz.': 'You can buy our stock products with your own label.',
+'Ürünlerimizi kendi etiketinizle alabilirsiniz.': 'You can buy our products with your own label.',
 'Seçtiğiniz ürünlere dokuma etiketinizi biz takıyor, markanızın ürünü olarak teslim ediyoruz.': "We attach your woven label to the products you choose and deliver them as your brand's products.",
-'Stoktaki ürünlerden seri veya adetle hızlı alım; isterseniz kendi etiketinizle': 'Fast purchase from stock by series or piece; with your own label if you like',
+'Modellerimizden seri veya adetle alım; isterseniz kendi etiketinizle': 'Buy our styles by series or piece; with your own label if you like',
 'Modeliniz belliyse numuneyle başlarız; değilse modellerimizden birlikte seçeriz. Stoktaki ürünlerimizi de kendi etiketinizle hemen alabilirsiniz. Kesimden paketlemeye kadar tüm üretim kendi atölyemizde, her aşamada kalite kontrolüyle yapılır. Ürünleriniz tek tek ya da seri halinde, istediğiniz şekilde paketlenip size teslim edilir.': 'If your model is decided, we start with a sample; if not, we choose from our models together. You can also get our stock products with your own label right away. All production, from cutting to packing, is done in our own workshop with quality control at every stage. Your products are packed individually or in series, as you prefer, and delivered to you.',
-'Stoktaki ürünlere kendi etiketimi taktırabilir miyim?': 'Can I have my own label attached to stock products?',
-'Evet. Stoktaki ürünlere dokuma etiketinizi biz takıyor, ürünleri markanızın ürünü olarak teslim ediyoruz.': "Yes. We attach your woven label to stock products and deliver them as your brand's products.",
-'Hazır ürünlerle hemen başlamak istiyorum': 'I want to start right away with ready products',
-'Stoktaki ürünlerimizi seçin, dokuma etiketinizi biz takalım; ürünler markanızın ürünü olarak size teslim edilsin. Etiketiniz yoksa onu da birlikte hazırlarız.': "Choose from our stock products and we attach your woven label; the products are delivered to you as your brand's products. If you don't have a label yet, we prepare it together.",
+'Modellerinize kendi etiketimi taktırabilir miyim?': 'Can I have my own label attached to your products?',
+'Evet. Dokuma etiketinizi biz takıyor, ürünleri markanızın ürünü olarak teslim ediyoruz.': "Yes. We attach your woven label and deliver the products as your brand's products.",
+'Hazır modellerle başlamak istiyorum': 'I want to start with ready styles',
+'Modellerimizden seçin, dokuma etiketinizi biz takalım; ürünler markanızın ürünü olarak size teslim edilsin. Etiketiniz yoksa onu da birlikte hazırlarız.': "Choose from our styles and we attach your woven label; the products are delivered to you as your brand's products. If you don't have a label yet, we prepare it together.",
 'Ürünlerimizi inceleyin': 'Explore our products',
 'Ürünleri Görün': 'See the Products',
 }
@@ -1028,12 +1028,12 @@ T = {
 # --- SSS genişletmesi (2026-12-07)
 T['Fiyatları nasıl belirliyorsunuz?'] = 'How do you determine prices?'
 T['Fiyat; ürün grubuna, kumaşa, adede ve nakış ya da baskı gibi uygulamalara göre değişir. Sitede fiyat yayınlamıyoruz; ürün, adet ve varsa logonuzu paylaştığınızda talebinize özel teklif veriyoruz.'] = 'Price varies by product group, fabric, quantity and applications such as embroidery or printing. We do not publish prices on the site; once you share the product, quantity and your logo if you have one, we give a quote for your specific request.'
-T['Hazır stoktaki ürünleri nasıl sipariş ederim?'] = 'How do I order products from ready stock?'
-T['Stoktaki ürünleri Ürünlerimiz sayfasındaki hazır stok bölümünde görebilirsiniz. Beğendiğiniz ürün için WhatsApp’tan bize yazarak seri ya da adet olarak sipariş verebilirsiniz. Satış şekli ürüne göre değişir.'] = 'You can see stocked products in the ready stock section of the Our Products page. For a product you like, write to us on WhatsApp and order by series or by piece. The way of sale depends on the product.'
+T['Ürünlerinizi nasıl sipariş ederim?'] = 'How do I order your products?'
+T['Modellerimizi Ürünlerimiz sayfasında görebilirsiniz. Beğendiğiniz ürün için WhatsApp’tan bize yazarak seri ya da adet olarak sipariş verebilirsiniz. Satış şekli ürüne göre değişir.'] = 'You can see our styles on the Our Products page. For a product you like, write to us on WhatsApp and order by series or by piece. The way of sale depends on the product.'
 T['Hangi şehirlere gönderim yapıyorsunuz?'] = 'Which cities do you ship to?'
 T['Siparişleri kargoyla Türkiye’nin her yerine gönderiyoruz.'] = 'We ship orders by cargo to everywhere in Turkey.'
 T['Ürünleri doğrudan müşterilerime gönderiyor musunuz?'] = 'Do you ship products directly to my customers?'
-T['Hayır. Ürünler size, yani markanıza teslim edilir; müşterilerinize gönderimi siz yönetirsiniz. Ürünleri istediğiniz şekilde, tek tek ya da seri halinde paketleyip teslim ediyoruz.'] = 'No. Products are delivered to you, meaning your brand; you manage delivery to your own customers. We pack products the way you prefer, individually or in series, and hand them over.'
+T['Evet. Siparişi bize iletirsiniz; ürünü markanızla paketler, sizin adınıza müşterinize kargoya veririz. Gönderim ücretini ayrıca bildiririz. İsterseniz ürünleri tek tek ya da seri halinde paketleyip size de teslim ederiz.'] = 'Yes. You send us the order; we pack the product under your brand and ship it to your customer on your behalf. The shipping fee is quoted separately. If you prefer, we pack the products individually or in series and deliver them to you.'
 T['Logomu ürün üzerinde önceden görebilir miyim?'] = 'Can I see my logo on the product beforehand?'
 T['Evet. Logonuzun ürün üzerinde nasıl duracağını gösteren dijital bir görsel gönderiyoruz. Siz onaylamadan işleme başlamıyoruz.'] = 'Yes. We send a digital image showing how your logo will look on the product. We do not start work until you approve it.'
 T['Pijama ve ev giyimi üretiyor musunuz?'] = 'Do you make pyjamas and homewear?'
@@ -1046,3 +1046,26 @@ T['Üretici misiniz, yoksa aracı mı?'] = 'Are you a manufacturer or a middlema
 T['Üreticiyiz. 2009’dan bu yana kesim, dikim, nakış, baskı, kalite kontrol ve paketlemeyi kendi tesisimizde yapıyoruz. Sorularınız ürünü üreten ekibe doğrudan gider.'] = 'We are a manufacturer. Since 2009 we have done cutting, sewing, embroidery, printing, quality control and packing in our own facility. Your questions go directly to the team that makes the product.'
 T["Rehber"] = "Guides"
 T["İlgili Rehberler"] = "Related Guides"
+
+# 2027-01: sözlükte eksik kaldığı için İngilizce sayfalarda Türkçe görünen metinler
+T["markamızla da restoran, otel, fabrika, okul ve sağlık gibi farklı sektörlerdeki işletmelerin ekipleri için logolu kurumsal kıyafetler üretiyoruz. Kumaş seçiminden paketlemeye kadar her siparişi tek ekip takip eder."] = "brand, we also produce branded corporate wear for teams in restaurants, hotels, factories, schools, healthcare and other sectors. One team follows every order from fabric selection to packing."
+T["Numune onaylanmadan seri üretime geçmiyoruz. Teslim tarihini baştan birlikte belirliyor, üretim boyunca düzenli bilgi veriyoruz."] = "We do not start bulk production until the sample is approved. We agree the delivery date with you at the start and keep you updated throughout production."
+T["Minimum sipariş adedi, numune süreci, teslim süresi, private label ve baskı-nakış hakkında Argent Tekstil’e sık sorulan soruların kısa ve net cevapları."] = "Short, clear answers about minimum order quantities, sampling, lead times, private label, printing and embroidery at Argent Tekstil."
+T["Ürünler sizin markanızla hazırlanır; dokuma etiket, sallama kartı, logo uygulaması ve ambalajı birlikte planlıyoruz. Ayrıntılar Kendi Markanız sayfasında."] = "Products are prepared under your brand; we plan woven labels, hang tags, logo application and packaging together. Details are on the Private Label page."
+T["Bir referans ürün, bir görsel ya da yalnızca bir fikir başlamak için yeterli. Nasıl ilerlediğimizi Kendi Markanız sayfasında anlattık."] = "A reference product, an image or just an idea is enough to start. We explain how we proceed on the Private Label page."
+T["Argent Tekstil | Private Label Tekstil Üretimi, Aydın"] = "Argent Tekstil | Private Label Apparel Manufacturer, Turkey"
+T["Argent Tekstil | Private Label Tekstil Üretimi · Aydın’dan Türkiye’nin Her Yerine"] = "Argent Tekstil | Private Label Apparel Manufacturer in Aydın, Turkey"
+T["Argent Tekstil KVKK aydınlatma metni: kişisel verilerinizin hangi amaçla işlendiği, kimlerle paylaşıldığı, saklama süresi ve KVKK kapsamındaki haklarınız."] = "Argent Tekstil privacy notice: why your personal data is processed, who it is shared with, how long it is kept and your rights under the KVKK."
+T["Teklif formu aracılığıyla paylaştığınız ad soyad, firma / marka adı, telefon numarası, konu seçiminiz ve mesaj içeriğiniz (mesajda belirttiğiniz ürün, adet gibi bilgiler dahil)."] = "The name, company / brand name, phone number, selected topic and message content you share through the quote form (including details in the message such as product and quantity)."
+T["Form, bilgilerinizi kendi cihazınızdaki WhatsApp uygulaması üzerinden bize iletir. Bu nedenle verileriniz, seçtiğiniz uygulamanın hizmet sağlayıcısının (WhatsApp / Meta Platforms) sunucularından geçebilir; bu sunucular yurt dışında bulunabilir. Verileriniz, yasal zorunluluklar dışında üçüncü kişilerle paylaşılmaz."] = "The form sends your information to us through the WhatsApp application on your own device. Your data may therefore pass through the servers of the service provider of the application you chose (WhatsApp / Meta Platforms); these servers may be located abroad. Your data is not shared with third parties except where required by law."
+T["İzin verirseniz Google Analytics 4, sayfa görüntülemelerini ve ziyaret istatistiklerini ölçmek için"] = "If you allow it, Google Analytics 4 may use the"
+T["ve"] = "and"
+T["çerezlerini kullanabilir. Ölçüm verileri Google LLC tarafından işlenebilir ve yurt dışındaki sunuculara aktarılabilir. Tarayıcınızda saklanan seçiminizi sayfa altındaki “Çerez tercihleri” düğmesinden değiştirebilirsiniz."] = "cookies to measure page views and visit statistics. Measurement data may be processed by Google LLC and transferred to servers abroad. Your choice is stored in your browser and can be changed with the “Cookie preferences” button at the bottom of the page."
+T["Google Gizlilik Politikası"] = "Google Privacy Policy"
+T[". Yazı tipleri ve görseller kendi sunucumuzdan yüklenir."] = ". Fonts and images are loaded from our own server."
+T["Kendi Markanız: Private Label Üretim | Argent Tekstil"] = "Private Label Apparel Manufacturing | Argent Tekstil"
+T["Kendi Markanız İçin Giyim Üretimi"] = "Apparel Manufacturing for Your Own Brand"
+T["Markanıza özel modeller geliştiriyor, numuneden paketlemeye kadar üretimi üstleniyoruz. Kumaşı, kalıbı, etiketi ve ambalajı markanıza göre birlikte belirliyoruz. Markanız hazırsa yalnızca üretimi yaparız; yeni başlıyorsanız logo ve etiket hazırlığında da destek oluruz."] = "We develop styles for your brand and handle production from sample to packing. We choose the fabric, pattern, labels and packaging with you to suit your brand. If your brand is ready, we do only the production; if you are just starting, we also help with the logo and labels."
+T["Minimum sipariş adedi ürün, model ve kumaşa göre değişir. İlk siparişiniz için gereken adedi teklifte netleştiririz. Satışınıza göre tekrar sipariş verebilirsiniz."] = "The minimum order quantity varies by product, style and fabric. We confirm the quantity needed for your first order in the quote. You can reorder as you sell."
+T["2009’dan bu yana edindiğimiz tekstil tecrübesiyle, farklı sektörlerdeki işletmelere personel kıyafeti üretiyoruz. Kumaşı, nakışı ve baskıyı kendi atölyemizde kontrol ediyoruz. Logonuz ürüne işlenmeden önce dijital önizlemesini onayınıza sunuyoruz. İyi bir iş kıyafeti, o işin koşullarına göre üretilir; bu yüzden ekibinizin nerede ve nasıl çalıştığını bilerek üretiyoruz."] = "With textile experience built since 2009, we produce staff clothing for businesses in different sectors. We check the fabric, embroidery and printing in our own workshop. Before your logo is applied to the garment, we send you a digital preview for approval. Good workwear is made for the conditions of the job, so we produce knowing where and how your team works."
+T["Restoran mutfağına önerdiğimiz kumaşla soğuk depoya önerdiğimiz kumaş aynı değildir. Ürünü ekibinizin çalıştığı ortama göre seçiyoruz."] = "The fabric we recommend for a restaurant kitchen is not the one we recommend for a cold warehouse. We choose the product to suit where your team works."

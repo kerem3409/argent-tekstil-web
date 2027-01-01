@@ -71,7 +71,7 @@
     cur.id = id; cur.ci = null;
     shareLabel(ui.share);
     $('uk-d-cat').textContent = cur.cat;
-    $('uk-d-name').innerHTML = esc(cur.ad) + (cur.stok ? ` <span class="uk-badge uk-badge--inline">${esc(ui.stock)}</span>` : '');
+    $('uk-d-name').innerHTML = esc(cur.ad) + (cur.stok && ui.stock ? ` <span class="uk-badge uk-badge--inline">${esc(ui.stock)}</span>` : '');
     $('uk-d-desc').textContent = cur.aciklama;
     $('uk-d-specs').innerHTML = cur.oz.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     $('uk-d-note').textContent = cur.not || ''; $('uk-d-note').hidden = !cur.not;
@@ -92,7 +92,7 @@
       // Seri şartı yoksa (yalnızca adet bazlı satış) seri bilgisi gösterilmez, sadece en az adet yazılır
       const bySeries = !!s.minS;
       const minTxt = bySeries ? ui.min.replace('{s}', s.minS).replace('{p}', s.minP || 10) : ui.min_pcs.replace('{p}', s.minP || 10);
-      $('uk-d-sinfo').innerHTML = (bySeries ? `<li><b>${esc(ui.series)}:</b> ${esc(s.seri)} (${esc(ui.pcs.replace('{n}', s.adet))})</li>` : '') + `<li>${esc(minTxt)}</li><li>${esc(ui.fast)}</li>`;
+      $('uk-d-sinfo').innerHTML = (bySeries ? `<li><b>${esc(ui.series)}:</b> ${esc(s.seri)} (${esc(ui.pcs.replace('{n}', s.adet))})</li>` : '') + `<li>${esc(minTxt)}</li>` + (ui.fast ? `<li>${esc(ui.fast)}</li>` : '');
       $('uk-d-wa').textContent = ui.wa_stock;
       show(cur.imgs[0].src, cur.imgs[0].alt);
       setColor(Math.min(Math.max(ci, 0), s.renk.length - 1));

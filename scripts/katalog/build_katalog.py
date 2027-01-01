@@ -210,7 +210,7 @@ def pdf_html():
       <div class="terms">
         <div><b>10+</b><span>Hazır koleksiyondan logolu ürün; beden ve renkler karışık olabilir.</span></div>
         <div><b>30+</b><span>Size özel üretim: kumaş, gramaj, renk ve model sizin seçiminiz.</span></div>
-        <div><b>4 gün</b><span>Stoktaki ürünlere logo işlenen siparişler 4 iş günü içinde kargoda.</span></div>
+        
         <div><b>Önizleme</b><span>Logonuzun ürün üzerindeki dijital görselini onayınıza sunarız.</span></div>
       </div>
       <div class="contact">
@@ -258,7 +258,7 @@ def pdf_html():
     .qual{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
     .qual img{width:100%;height:52mm;object-fit:cover;border-radius:3mm}
     .qual h3{font-size:13pt;margin:3mm 0 1.5mm}.qual p{font-size:9pt;line-height:1.5;color:#4a4f5c}
-    .terms{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:8mm}
+    .terms{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:8mm}
     .terms div{background:#fff;border:1px solid #e7dfcf;border-radius:3mm;padding:4mm}
     .terms b{display:block;font-family:'Manrope';font-size:17pt;color:#e0913f}.terms span{font-size:9pt;color:#4a4f5c;line-height:1.45}
     .contact{display:flex;justify-content:space-between;align-items:center;gap:8mm;margin-top:8mm;background:#1f2c4d;color:#fff;border-radius:4mm;padding:7mm}
